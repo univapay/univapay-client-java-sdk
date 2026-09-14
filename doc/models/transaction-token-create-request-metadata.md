@@ -17,7 +17,7 @@ A free-form dictionary for custom metadata.
 | `UnivapayCustomerId` | `UUID` | Optional | Customer ID. | UUID getUnivapayCustomerId() | setUnivapayCustomerId(UUID univapayCustomerId) |
 | `UnivapayName` | `String` | Optional | Consumer name passed to payment processors that require it (e.g., konbini, bank transfer). | String getUnivapayName() | setUnivapayName(String univapayName) |
 | `UnivapayPhoneNumber` | `String` | Optional | Consumer phone number passed to payment processors that require it. | String getUnivapayPhoneNumber() | setUnivapayPhoneNumber(String univapayPhoneNumber) |
-| `AdditionalProperties` | [`Map<String, TransactionTokenCreateMetadataProps>`](../../doc/models/containers/transaction-token-create-metadata-props.md) | Optional | Transaction Token Create Metadata Props schema. | TransactionTokenCreateMetadataProps getAdditionalProperty(String key) | additionalProperty(String key, TransactionTokenCreateMetadataProps value) |
+| `AdditionalProperties` | [`Map<String, TransactionTokenCreateMetadataProps>`](../../doc/models/containers/transaction-token-create-metadata-props.md) | Optional | Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract. | TransactionTokenCreateMetadataProps getAdditionalProperty(String key) | additionalProperty(String key, TransactionTokenCreateMetadataProps value) |
 
 ## Example
 

@@ -20,6 +20,7 @@ import io.apimatic.core.annotations.TypeCombinator.TypeCombinatorCase;
 import io.apimatic.core.annotations.TypeCombinator.TypeCombinatorStringCase;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * This is a container class for any-of types.
@@ -34,6 +35,15 @@ public abstract class TransactionTokenMetadataAdditionalProperties {
      */
     public static TransactionTokenMetadataAdditionalProperties fromString(String string) {
         return string == null ? null : new StringCase(string);
+    }
+
+    /**
+     * This is Number case.
+     * @param number int value for number.
+     * @return The NumberCase object.
+     */
+    public static TransactionTokenMetadataAdditionalProperties fromNumber(int number) {
+        return new NumberCase(number);
     }
 
     /**
@@ -55,6 +65,16 @@ public abstract class TransactionTokenMetadataAdditionalProperties {
     }
 
     /**
+     * This is List of GenericMetadataArrayItem case.
+     * @param listOfGenericMetadataArrayItem List of GenericMetadataArrayItem value for listOfGenericMetadataArrayItem.
+     * @return The ListOfGenericMetadataArrayItemCase object.
+     */
+    public static TransactionTokenMetadataAdditionalProperties fromListOfGenericMetadataArrayItem(
+            List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) {
+        return listOfGenericMetadataArrayItem == null ? null : new ListOfGenericMetadataArrayItemCase(listOfGenericMetadataArrayItem);
+    }
+
+    /**
      * Method to match from the provided any-of cases.
      * @param <R> The type to return after applying callback.
      * @param cases The any-of type cases callback.
@@ -69,9 +89,13 @@ public abstract class TransactionTokenMetadataAdditionalProperties {
     public interface Cases<R> {
         R string(String string);
 
+        R number(int number);
+
         R precision(double precision);
 
         R mBoolean(boolean mBoolean);
+
+        R listOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem);
     }
 
     /**
@@ -106,6 +130,40 @@ public abstract class TransactionTokenMetadataAdditionalProperties {
         @Override
         public String toString() {
             return string.toString();
+        }
+    }
+
+    /**
+     * This is a implementation class for NumberCase.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None.class)
+    @TypeCombinatorCase(type = "int")
+    private static class NumberCase extends TransactionTokenMetadataAdditionalProperties {
+
+        @JsonValue
+        private int number;
+
+        NumberCase(int number) {
+            this.number = number;
+        }
+
+        @Override
+        public <R> R match(Cases<R> cases) {
+            return cases.number(this.number);
+        }
+
+        @JsonCreator
+        private NumberCase(JsonNode jsonNode) throws IOException {
+            if (jsonNode.isInt()) {
+                this.number = ApiHelper.deserialize(jsonNode, Integer.class);
+            } else {
+                throw new IllegalArgumentException();
+            }
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(number);
         }
     }
 
@@ -176,6 +234,40 @@ public abstract class TransactionTokenMetadataAdditionalProperties {
             return String.valueOf(mBoolean);
         }
     }
+    // PATCHED (saved customization): the generator names this case positionally, `Case4`,
+    // because the list element is a $ref'd type rather than a primitive. Renamed for
+    // consistency with the sibling cases. Private — no consumer impact.
+
+    /**
+     * This is a implementation class for ListOfGenericMetadataArrayItemCase.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None.class)
+    @TypeCombinatorCase(type = "List<GenericMetadataArrayItem>")
+    private static class ListOfGenericMetadataArrayItemCase extends TransactionTokenMetadataAdditionalProperties {
+
+        @JsonValue
+        private List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem;
+
+        ListOfGenericMetadataArrayItemCase(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) {
+            this.listOfGenericMetadataArrayItem = listOfGenericMetadataArrayItem;
+        }
+
+        @Override
+        public <R> R match(Cases<R> cases) {
+            return cases.listOfGenericMetadataArrayItem(this.listOfGenericMetadataArrayItem);
+        }
+
+        @JsonCreator
+        private ListOfGenericMetadataArrayItemCase(JsonNode jsonNode) throws IOException {
+            this.listOfGenericMetadataArrayItem = ApiHelper.deserializeArray(jsonNode,
+                GenericMetadataArrayItem[].class);
+        }
+
+        @Override
+        public String toString() {
+            return listOfGenericMetadataArrayItem.toString();
+        }
+    }
 
     /**
      * This is a custom deserializer class for TransactionTokenMetadataAdditionalProperties.
@@ -188,8 +280,8 @@ public abstract class TransactionTokenMetadataAdditionalProperties {
                 throws IOException, JsonProcessingException {
             ObjectCodec oc = jp.getCodec();
             JsonNode node = oc.readTree(jp);
-            return ApiHelper.deserialize(node, Arrays.asList(StringCase.class, PrecisionCase.class,
-                    BooleanCase.class), false);
+            return ApiHelper.deserialize(node, Arrays.asList(StringCase.class, NumberCase.class,
+                    PrecisionCase.class, BooleanCase.class, ListOfGenericMetadataArrayItemCase.class), false);
         }
     }
 

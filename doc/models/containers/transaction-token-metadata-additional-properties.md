@@ -1,7 +1,7 @@
 
 # Transaction Token Metadata Additional Properties
 
-Transaction Token Metadata Additional Properties schema.
+Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract.
 
 ## Class Name
 
@@ -12,8 +12,10 @@ Transaction Token Metadata Additional Properties schema.
 | Type | Factory Method |
 |  --- | --- |
 | `String` | TransactionTokenMetadataAdditionalProperties.fromString(String string) |
+| `int` | TransactionTokenMetadataAdditionalProperties.fromNumber(int number) |
 | `double` | TransactionTokenMetadataAdditionalProperties.fromPrecision(double precision) |
 | `boolean` | TransactionTokenMetadataAdditionalProperties.fromBoolean(boolean mBoolean) |
+| [`List<GenericMetadataArrayItem>`](../../../doc/models/containers/generic-metadata-array-item.md) | TransactionTokenMetadataAdditionalProperties.fromListOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) |
 
 ## String
 
@@ -27,6 +29,18 @@ TransactionTokenMetadataAdditionalProperties.fromString(
     )
 ```
 
+## int
+
+### Initialization Code
+
+#### Example
+
+```java
+TransactionTokenMetadataAdditionalProperties.fromNumber(
+        10
+    )
+```
+
 ## double
 
 ### Initialization Code
@@ -35,7 +49,7 @@ TransactionTokenMetadataAdditionalProperties.fromString(
 
 ```java
 TransactionTokenMetadataAdditionalProperties.fromPrecision(
-        10D
+        10.5D
     )
 ```
 
@@ -48,6 +62,25 @@ TransactionTokenMetadataAdditionalProperties.fromPrecision(
 ```java
 TransactionTokenMetadataAdditionalProperties.fromBoolean(
         true
+    )
+```
+
+## List<GenericMetadataArrayItem>
+
+### Initialization Code
+
+#### Example
+
+```java
+TransactionTokenMetadataAdditionalProperties.fromListOfGenericMetadataArrayItem(
+        Arrays.asList(
+            GenericMetadataArrayItem.fromString(
+                "sale"
+            ),
+            GenericMetadataArrayItem.fromString(
+                "promo"
+            )
+        )
     )
 ```
 

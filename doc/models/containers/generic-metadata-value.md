@@ -12,9 +12,10 @@ Allowed values for metadata properties. Values may be a string, number, boolean,
 | Type | Factory Method |
 |  --- | --- |
 | `String` | GenericMetadataValue.fromString(String string) |
+| `int` | GenericMetadataValue.fromNumber(int number) |
 | `double` | GenericMetadataValue.fromPrecision(double precision) |
 | `boolean` | GenericMetadataValue.fromBoolean(boolean mBoolean) |
-| `List<Object>` | GenericMetadataValue.fromListOfObject(List<Object> listOfObject) |
+| [`List<GenericMetadataArrayItem>`](../../../doc/models/containers/generic-metadata-array-item.md) | GenericMetadataValue.fromListOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) |
 
 ## String
 
@@ -28,6 +29,18 @@ GenericMetadataValue.fromString(
     )
 ```
 
+## int
+
+### Initialization Code
+
+#### Example
+
+```java
+GenericMetadataValue.fromNumber(
+        10
+    )
+```
+
 ## double
 
 ### Initialization Code
@@ -36,7 +49,7 @@ GenericMetadataValue.fromString(
 
 ```java
 GenericMetadataValue.fromPrecision(
-        10D
+        10.5D
     )
 ```
 
@@ -52,17 +65,21 @@ GenericMetadataValue.fromBoolean(
     )
 ```
 
-## List<Object>
+## List<GenericMetadataArrayItem>
 
 ### Initialization Code
 
 #### Example
 
 ```java
-GenericMetadataValue.fromListOfObject(
+GenericMetadataValue.fromListOfGenericMetadataArrayItem(
         Arrays.asList(
-            ApiHelper.deserialize("\"sale\""),
-            ApiHelper.deserialize("\"promo\"")
+            GenericMetadataArrayItem.fromString(
+                "sale"
+            ),
+            GenericMetadataArrayItem.fromString(
+                "promo"
+            )
         )
     )
 ```

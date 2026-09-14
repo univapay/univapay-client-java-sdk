@@ -20,9 +20,10 @@ import io.apimatic.core.annotations.TypeCombinator.TypeCombinatorCase;
 import io.apimatic.core.annotations.TypeCombinator.TypeCombinatorStringCase;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 /**
- * This is a container class for one-of types.
+ * This is a container class for any-of types.
  */
 @JsonDeserialize(using = TransactionTokenCreateMetadataProps.TransactionTokenCreateMetadataPropsDeserializer.class)
 public abstract class TransactionTokenCreateMetadataProps {
@@ -37,12 +38,12 @@ public abstract class TransactionTokenCreateMetadataProps {
     }
 
     /**
-     * This is Boolean case.
-     * @param mBoolean boolean value for mBoolean.
-     * @return The BooleanCase object.
+     * This is Number case.
+     * @param number int value for number.
+     * @return The NumberCase object.
      */
-    public static TransactionTokenCreateMetadataProps fromBoolean(boolean mBoolean) {
-        return new BooleanCase(mBoolean);
+    public static TransactionTokenCreateMetadataProps fromNumber(int number) {
+        return new NumberCase(number);
     }
 
     /**
@@ -55,23 +56,46 @@ public abstract class TransactionTokenCreateMetadataProps {
     }
 
     /**
-     * Method to match from the provided one-of cases.
+     * This is Boolean case.
+     * @param mBoolean boolean value for mBoolean.
+     * @return The BooleanCase object.
+     */
+    public static TransactionTokenCreateMetadataProps fromBoolean(boolean mBoolean) {
+        return new BooleanCase(mBoolean);
+    }
+
+    /**
+     * This is List of GenericMetadataArrayItem case.
+     * @param listOfGenericMetadataArrayItem List of GenericMetadataArrayItem value for listOfGenericMetadataArrayItem.
+     * @return The ListOfGenericMetadataArrayItemCase object.
+     */
+    public static TransactionTokenCreateMetadataProps fromListOfGenericMetadataArrayItem(
+            List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) {
+        return listOfGenericMetadataArrayItem == null ? null : new ListOfGenericMetadataArrayItemCase(listOfGenericMetadataArrayItem);
+    }
+
+    /**
+     * Method to match from the provided any-of cases.
      * @param <R> The type to return after applying callback.
-     * @param cases The one-of type cases callback.
-     * @return The one-of matched case.
+     * @param cases The any-of type cases callback.
+     * @return The any-of matched case.
      */
     public abstract <R> R match(Cases<R> cases);
 
     /**
-     * This is interface for one-of cases.
+     * This is interface for any-of cases.
      * @param <R> The type to return after applying callback.
      */
     public interface Cases<R> {
         R string(String string);
 
-        R mBoolean(boolean mBoolean);
+        R number(int number);
 
         R precision(double precision);
+
+        R mBoolean(boolean mBoolean);
+
+        R listOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem);
     }
 
     /**
@@ -110,28 +134,28 @@ public abstract class TransactionTokenCreateMetadataProps {
     }
 
     /**
-     * This is a implementation class for BooleanCase.
+     * This is a implementation class for NumberCase.
      */
     @JsonDeserialize(using = JsonDeserializer.None.class)
-    @TypeCombinatorCase(type = "boolean")
-    private static class BooleanCase extends TransactionTokenCreateMetadataProps {
+    @TypeCombinatorCase(type = "int")
+    private static class NumberCase extends TransactionTokenCreateMetadataProps {
 
         @JsonValue
-        private boolean mBoolean;
+        private int number;
 
-        BooleanCase(boolean mBoolean) {
-            this.mBoolean = mBoolean;
+        NumberCase(int number) {
+            this.number = number;
         }
 
         @Override
         public <R> R match(Cases<R> cases) {
-            return cases.mBoolean(this.mBoolean);
+            return cases.number(this.number);
         }
 
         @JsonCreator
-        private BooleanCase(JsonNode jsonNode) throws IOException {
-            if (jsonNode.isBoolean()) {
-                this.mBoolean = ApiHelper.deserialize(jsonNode, Boolean.class);
+        private NumberCase(JsonNode jsonNode) throws IOException {
+            if (jsonNode.isInt()) {
+                this.number = ApiHelper.deserialize(jsonNode, Integer.class);
             } else {
                 throw new IllegalArgumentException();
             }
@@ -139,7 +163,7 @@ public abstract class TransactionTokenCreateMetadataProps {
 
         @Override
         public String toString() {
-            return String.valueOf(mBoolean);
+            return String.valueOf(number);
         }
     }
 
@@ -178,6 +202,74 @@ public abstract class TransactionTokenCreateMetadataProps {
     }
 
     /**
+     * This is a implementation class for BooleanCase.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None.class)
+    @TypeCombinatorCase(type = "boolean")
+    private static class BooleanCase extends TransactionTokenCreateMetadataProps {
+
+        @JsonValue
+        private boolean mBoolean;
+
+        BooleanCase(boolean mBoolean) {
+            this.mBoolean = mBoolean;
+        }
+
+        @Override
+        public <R> R match(Cases<R> cases) {
+            return cases.mBoolean(this.mBoolean);
+        }
+
+        @JsonCreator
+        private BooleanCase(JsonNode jsonNode) throws IOException {
+            if (jsonNode.isBoolean()) {
+                this.mBoolean = ApiHelper.deserialize(jsonNode, Boolean.class);
+            } else {
+                throw new IllegalArgumentException();
+            }
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(mBoolean);
+        }
+    }
+    // PATCHED (saved customization): the generator names this case positionally, `Case4`,
+    // because the list element is a $ref'd type rather than a primitive. Renamed for
+    // consistency with the sibling cases. Private — no consumer impact.
+
+    /**
+     * This is a implementation class for ListOfGenericMetadataArrayItemCase.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None.class)
+    @TypeCombinatorCase(type = "List<GenericMetadataArrayItem>")
+    private static class ListOfGenericMetadataArrayItemCase extends TransactionTokenCreateMetadataProps {
+
+        @JsonValue
+        private List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem;
+
+        ListOfGenericMetadataArrayItemCase(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) {
+            this.listOfGenericMetadataArrayItem = listOfGenericMetadataArrayItem;
+        }
+
+        @Override
+        public <R> R match(Cases<R> cases) {
+            return cases.listOfGenericMetadataArrayItem(this.listOfGenericMetadataArrayItem);
+        }
+
+        @JsonCreator
+        private ListOfGenericMetadataArrayItemCase(JsonNode jsonNode) throws IOException {
+            this.listOfGenericMetadataArrayItem = ApiHelper.deserializeArray(jsonNode,
+                GenericMetadataArrayItem[].class);
+        }
+
+        @Override
+        public String toString() {
+            return listOfGenericMetadataArrayItem.toString();
+        }
+    }
+
+    /**
      * This is a custom deserializer class for TransactionTokenCreateMetadataProps.
      */
     protected static class TransactionTokenCreateMetadataPropsDeserializer
@@ -188,8 +280,8 @@ public abstract class TransactionTokenCreateMetadataProps {
                 throws IOException, JsonProcessingException {
             ObjectCodec oc = jp.getCodec();
             JsonNode node = oc.readTree(jp);
-            return ApiHelper.deserialize(node, Arrays.asList(StringCase.class, BooleanCase.class,
-                    PrecisionCase.class), true);
+            return ApiHelper.deserialize(node, Arrays.asList(StringCase.class, NumberCase.class,
+                    PrecisionCase.class, BooleanCase.class, ListOfGenericMetadataArrayItemCase.class), false);
         }
     }
 

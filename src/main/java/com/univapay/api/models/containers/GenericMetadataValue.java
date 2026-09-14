@@ -38,6 +38,15 @@ public abstract class GenericMetadataValue {
     }
 
     /**
+     * This is Number case.
+     * @param number int value for number.
+     * @return The NumberCase object.
+     */
+    public static GenericMetadataValue fromNumber(int number) {
+        return new NumberCase(number);
+    }
+
+    /**
      * This is Precision case.
      * @param precision double value for precision.
      * @return The PrecisionCase object.
@@ -56,12 +65,13 @@ public abstract class GenericMetadataValue {
     }
 
     /**
-     * This is List of Object case.
-     * @param listOfObject List of Object value for listOfObject.
-     * @return The ListOfObjectCase object.
+     * This is List of GenericMetadataArrayItem case.
+     * @param listOfGenericMetadataArrayItem List of GenericMetadataArrayItem value for listOfGenericMetadataArrayItem.
+     * @return The ListOfGenericMetadataArrayItemCase object.
      */
-    public static GenericMetadataValue fromListOfObject(List<Object> listOfObject) {
-        return listOfObject == null ? null : new ListOfObjectCase(listOfObject);
+    public static GenericMetadataValue fromListOfGenericMetadataArrayItem(
+            List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) {
+        return listOfGenericMetadataArrayItem == null ? null : new ListOfGenericMetadataArrayItemCase(listOfGenericMetadataArrayItem);
     }
 
     /**
@@ -79,11 +89,13 @@ public abstract class GenericMetadataValue {
     public interface Cases<R> {
         R string(String string);
 
+        R number(int number);
+
         R precision(double precision);
 
         R mBoolean(boolean mBoolean);
 
-        R listOfObject(List<Object> listOfObject);
+        R listOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem);
     }
 
     /**
@@ -118,6 +130,40 @@ public abstract class GenericMetadataValue {
         @Override
         public String toString() {
             return string.toString();
+        }
+    }
+
+    /**
+     * This is a implementation class for NumberCase.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None.class)
+    @TypeCombinatorCase(type = "int")
+    private static class NumberCase extends GenericMetadataValue {
+
+        @JsonValue
+        private int number;
+
+        NumberCase(int number) {
+            this.number = number;
+        }
+
+        @Override
+        public <R> R match(Cases<R> cases) {
+            return cases.number(this.number);
+        }
+
+        @JsonCreator
+        private NumberCase(JsonNode jsonNode) throws IOException {
+            if (jsonNode.isInt()) {
+                this.number = ApiHelper.deserialize(jsonNode, Integer.class);
+            } else {
+                throw new IllegalArgumentException();
+            }
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(number);
         }
     }
 
@@ -188,35 +234,38 @@ public abstract class GenericMetadataValue {
             return String.valueOf(mBoolean);
         }
     }
+    // PATCHED (saved customization): the generator names this case positionally, `Case4`,
+    // because the list element is a $ref'd type rather than a primitive. Renamed for
+    // consistency with the sibling cases. Private — no consumer impact.
 
     /**
-     * This is a implementation class for ListOfObjectCase.
+     * This is a implementation class for ListOfGenericMetadataArrayItemCase.
      */
     @JsonDeserialize(using = JsonDeserializer.None.class)
-    @TypeCombinatorCase(type = "List<Object>")
-    private static class ListOfObjectCase extends GenericMetadataValue {
+    @TypeCombinatorCase(type = "List<GenericMetadataArrayItem>")
+    private static class ListOfGenericMetadataArrayItemCase extends GenericMetadataValue {
 
         @JsonValue
-        private List<Object> listOfObject;
+        private List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem;
 
-        ListOfObjectCase(List<Object> listOfObject) {
-            this.listOfObject = listOfObject;
+        ListOfGenericMetadataArrayItemCase(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) {
+            this.listOfGenericMetadataArrayItem = listOfGenericMetadataArrayItem;
         }
 
         @Override
         public <R> R match(Cases<R> cases) {
-            return cases.listOfObject(this.listOfObject);
+            return cases.listOfGenericMetadataArrayItem(this.listOfGenericMetadataArrayItem);
         }
 
         @JsonCreator
-        private ListOfObjectCase(JsonNode jsonNode) throws IOException {
-            this.listOfObject = ApiHelper.deserializeArray(jsonNode,
-                Object[].class);
+        private ListOfGenericMetadataArrayItemCase(JsonNode jsonNode) throws IOException {
+            this.listOfGenericMetadataArrayItem = ApiHelper.deserializeArray(jsonNode,
+                GenericMetadataArrayItem[].class);
         }
 
         @Override
         public String toString() {
-            return listOfObject.toString();
+            return listOfGenericMetadataArrayItem.toString();
         }
     }
 
@@ -231,8 +280,8 @@ public abstract class GenericMetadataValue {
                 throws IOException, JsonProcessingException {
             ObjectCodec oc = jp.getCodec();
             JsonNode node = oc.readTree(jp);
-            return ApiHelper.deserialize(node, Arrays.asList(StringCase.class, PrecisionCase.class,
-                    BooleanCase.class, ListOfObjectCase.class), false);
+            return ApiHelper.deserialize(node, Arrays.asList(StringCase.class, NumberCase.class,
+                    PrecisionCase.class, BooleanCase.class, ListOfGenericMetadataArrayItemCase.class), false);
         }
     }
 

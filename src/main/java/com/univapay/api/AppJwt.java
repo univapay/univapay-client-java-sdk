@@ -113,17 +113,49 @@ public final class AppJwt {
      * merchant-level token arriving here is not a broken token -- it is simply
      * not scoped to a store.
      *
-     * @param  storeId The store id read from the token, or null when it carries none.
+     * @param  storeId  The store id read from the token, or null when it carries none.
+     * @param  shortcut The calling shortcut's signature, e.g. {@code getCharge(chargeId)}.
+     * @param  explicit The explicit-store call to fall back to, including the
+     *                  controller it lives on.
      * @return storeId, when it is present.
      * @throws IllegalStateException when storeId is null.
      */
-    public static UUID requireStoreId(UUID storeId) {
+    public static UUID requireStoreId(UUID storeId, String shortcut, String explicit) {
         if (storeId == null) {
             throw new IllegalStateException(
-                    "getCharge(chargeId) requires a store-level App Token: the configured token "
+                    shortcut + " requires a store-level App Token: the configured token "
                     + "carries no usable \"store_id\" claim. Use a store-level App Token, or call "
-                    + "getCharge(storeId, chargeId) on ChargesApi with an explicit store id.");
+                    + explicit + " with an explicit store id.");
         }
         return storeId;
+    }
+
+    /**
+     * Asserts that a merchant id was resolvable from the configured app token.
+     *
+     * <p>The store guard's sibling, for the one shortcut whose endpoint is
+     * scoped by both ids ({@code listSubscriptionCharges}). Every app token --
+     * merchant-level or store-level -- carries a {@code merchant_id}, so unlike
+     * the store guard this is not a case callers are expected to hit: it fires
+     * only for a token that could not be decoded at all, and exists so that
+     * failure surfaces locally instead of as a request to
+     * {@code /merchants/null/...}.
+     *
+     * @param  merchantId The merchant id read from the token, or null.
+     * @param  shortcut   The calling shortcut's signature.
+     * @param  explicit   The explicit-ids call to fall back to, including the
+     *                    controller it lives on.
+     * @return merchantId, when it is present.
+     * @throws IllegalStateException when merchantId is null.
+     */
+    public static UUID requireMerchantId(UUID merchantId, String shortcut, String explicit) {
+        if (merchantId == null) {
+            // Same rule as the store guard: nothing about the token or its claims.
+            throw new IllegalStateException(
+                    shortcut + " requires an App Token carrying a merchant: the configured token "
+                    + "carries no usable \"merchant_id\" claim. Use a valid App Token, or call "
+                    + explicit + " with an explicit merchant id.");
+        }
+        return merchantId;
     }
 }

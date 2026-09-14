@@ -1,7 +1,7 @@
 
 # Transaction Token Create Metadata Props
 
-Transaction Token Create Metadata Props schema.
+Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract.
 
 ## Class Name
 
@@ -12,8 +12,10 @@ Transaction Token Create Metadata Props schema.
 | Type | Factory Method |
 |  --- | --- |
 | `String` | TransactionTokenCreateMetadataProps.fromString(String string) |
-| `boolean` | TransactionTokenCreateMetadataProps.fromBoolean(boolean mBoolean) |
+| `int` | TransactionTokenCreateMetadataProps.fromNumber(int number) |
 | `double` | TransactionTokenCreateMetadataProps.fromPrecision(double precision) |
+| `boolean` | TransactionTokenCreateMetadataProps.fromBoolean(boolean mBoolean) |
+| [`List<GenericMetadataArrayItem>`](../../../doc/models/containers/generic-metadata-array-item.md) | TransactionTokenCreateMetadataProps.fromListOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) |
 
 ## String
 
@@ -24,6 +26,30 @@ Transaction Token Create Metadata Props schema.
 ```java
 TransactionTokenCreateMetadataProps.fromString(
         "sale"
+    )
+```
+
+## int
+
+### Initialization Code
+
+#### Example
+
+```java
+TransactionTokenCreateMetadataProps.fromNumber(
+        10
+    )
+```
+
+## double
+
+### Initialization Code
+
+#### Example
+
+```java
+TransactionTokenCreateMetadataProps.fromPrecision(
+        10.5D
     )
 ```
 
@@ -39,15 +65,22 @@ TransactionTokenCreateMetadataProps.fromBoolean(
     )
 ```
 
-## double
+## List<GenericMetadataArrayItem>
 
 ### Initialization Code
 
 #### Example
 
 ```java
-TransactionTokenCreateMetadataProps.fromPrecision(
-        10D
+TransactionTokenCreateMetadataProps.fromListOfGenericMetadataArrayItem(
+        Arrays.asList(
+            GenericMetadataArrayItem.fromString(
+                "sale"
+            ),
+            GenericMetadataArrayItem.fromString(
+                "promo"
+            )
+        )
     )
 ```
 
