@@ -23,8 +23,8 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 | `Currency` | `String` | Optional | ISO 4217 currency code. | String getCurrency() | setCurrency(String currency) |
 | `Amount` | `Integer` | Optional | Total charge amount in minor currency units. | Integer getAmount() | setAmount(Integer amount) |
 | `AmountDifference` | `Integer` | Optional | Difference between paid and expected amount (positive = over, negative = under). | Integer getAmountDifference() | setAmountDifference(Integer amountDifference) |
-| `TokenMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. | GenericMetadata getTokenMetadata() | setTokenMetadata(GenericMetadata tokenMetadata) |
-| `ChargeMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. | GenericMetadata getChargeMetadata() | setChargeMetadata(GenericMetadata chargeMetadata) |
+| `TokenMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. | GenericMetadata getTokenMetadata() | setTokenMetadata(GenericMetadata tokenMetadata) |
+| `ChargeMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. | GenericMetadata getChargeMetadata() | setChargeMetadata(GenericMetadata chargeMetadata) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 
 ## Example
@@ -34,6 +34,7 @@ import com.univapay.api.DateTimeHelper;
 import com.univapay.api.models.BankTransferPaymentStatus;
 import com.univapay.api.models.BankTransferStatusData;
 import com.univapay.api.models.GenericMetadata;
+import com.univapay.api.models.containers.GenericMetadataValue;
 import java.util.UUID;
 
 BankTransferStatusData bankTransferStatusData = new BankTransferStatusData.Builder()
@@ -48,10 +49,14 @@ BankTransferStatusData bankTransferStatusData = new BankTransferStatusData.Build
     .amount(1000)
     .amountDifference(0)
     .tokenMetadata(new GenericMetadata.Builder()
-        .orderId("12345")
+        .orderId(GenericMetadataValue.fromString(
+            "12345"
+        ))
         .build())
     .chargeMetadata(new GenericMetadata.Builder()
-        .orderId("order_12345")
+        .orderId(GenericMetadataValue.fromString(
+            "order_12345"
+        ))
         .build())
     .build();
 ```

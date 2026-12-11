@@ -157,7 +157,7 @@ public class DirectDebitApiTest extends BaseApiTest {
 
     /**
      * Retrieves the key dates for the debit cycle currently in progress, based on the merchant's
-     * configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide
+     * configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide
      * whether transfers can still be registered or edited this month.
      * @throws Throwable exception if occurs.
      */
@@ -195,7 +195,7 @@ public class DirectDebitApiTest extends BaseApiTest {
         assertTrue("Response body does not match in keys", 
                 TestHelper.isJsonObjectProperSubsetOf(
                 "{\"merchant_bank_account_transfer_date\":\"2026-03-14\",\"merchant_bank_account_re"
-                + "gistration_deadline\":\"2026-02-20\",\"merchant_bank_transfer_upload_deadline\":"
+                + "gistration_deadline\":\"2026-02-20\",\"merchant_bank_account_upload_deadline\":"
                 + "\"2026-03-04\",\"platform_result_registration_date\":\"2026-03-24\",\"platform_s"
                 + "cheduled_payout\":\"2026-03-31\"}",
                 TestHelper.convertStreamToString(httpResponse.getResponse().getRawBody()), 
@@ -316,8 +316,8 @@ public class DirectDebitApiTest extends BaseApiTest {
         assertNotNull("Response is null", 
                 httpResponse.getResponse());
         // Test response code
-        assertEquals("Status is not 200", 
-                200, httpResponse.getResponse().getStatusCode());
+        assertEquals("Status is not 201", 
+                201, httpResponse.getResponse().getStatusCode());
 
         // Test headers
         Map<String, String> headers = new LinkedHashMap<String, String>();
@@ -577,8 +577,8 @@ public class DirectDebitApiTest extends BaseApiTest {
         assertNotNull("Response is null", 
                 httpResponse.getResponse());
         // Test response code
-        assertEquals("Status is not 200", 
-                200, httpResponse.getResponse().getStatusCode());
+        assertEquals("Status is not 201", 
+                201, httpResponse.getResponse().getStatusCode());
 
         // Test headers
         Map<String, String> headers = new LinkedHashMap<String, String>();

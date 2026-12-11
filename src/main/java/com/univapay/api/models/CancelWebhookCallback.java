@@ -8,10 +8,8 @@ package com.univapay.api.models;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -41,32 +39,20 @@ public class CancelWebhookCallback {
 
     /**
      * Initialization constructor.
+     * @param  event  CancelEvent value for event.
      * @param  id  UUID value for id.
      * @param  createdOn  LocalDateTime value for createdOn.
-     * @param  event  CancelEvent value for event.
      * @param  data  Cancel value for data.
      */
     public CancelWebhookCallback(
+            CancelEvent event,
             UUID id,
             LocalDateTime createdOn,
-            CancelEvent event,
             Cancel data) {
         this.event = event;
         this.id = id;
         this.createdOn = createdOn;
         this.data = data;
-    }
-
-    /**
-     * Initialization constructor.
-     * @param  id  UUID value for id.
-     * @param  createdOn  LocalDateTime value for createdOn.
-     */
-    @JsonCreator
-    protected CancelWebhookCallback(
-            @JsonProperty("id") UUID id,
-            @JsonProperty("created_on") LocalDateTime createdOn) {
-        this(id, createdOn, null, null);
     }
 
     /**
@@ -96,6 +82,7 @@ public class CancelWebhookCallback {
      * @return Returns the UUID
      */
     @JsonGetter("id")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public UUID getId() {
         return id;
     }
@@ -116,6 +103,7 @@ public class CancelWebhookCallback {
      * @return Returns the LocalDateTime
      */
     @JsonGetter("created_on")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = DateTimeHelper.Rfc8601DateTimeSerializer.class)
     public LocalDateTime getCreatedOn() {
         return createdOn;
@@ -191,8 +179,9 @@ public class CancelWebhookCallback {
      */
     @Override
     public String toString() {
-        return "CancelWebhookCallback [" + "id=" + id + ", createdOn=" + createdOn + ", event="
-                + event + ", data=" + data + ", additionalProperties=" + additionalProperties + "]";
+        return "CancelWebhookCallback [" + "event=" + event + ", id=" + id + ", createdOn="
+                + createdOn + ", data=" + data + ", additionalProperties=" + additionalProperties
+                + "]";
     }
 
     /**
@@ -201,8 +190,10 @@ public class CancelWebhookCallback {
      * @return a new {@link CancelWebhookCallback.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder(id, createdOn)
+        Builder builder = new Builder()
                 .event(getEvent())
+                .id(getId())
+                .createdOn(getCreatedOn())
                 .data(getData());
         builder.additionalProperties = additionalProperties;
         return builder;
@@ -212,27 +203,23 @@ public class CancelWebhookCallback {
      * Class to build instances of {@link CancelWebhookCallback}.
      */
     public static class Builder {
+        private CancelEvent event;
         private UUID id;
         private LocalDateTime createdOn;
-        private CancelEvent event;
         private Cancel data;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
 
-        /**
-         * Initialization constructor.
-         */
-        public Builder() {
-        }
+
 
         /**
-         * Initialization constructor.
-         * @param  id  UUID value for id.
-         * @param  createdOn  LocalDateTime value for createdOn.
+         * Setter for event.
+         * @param  event  CancelEvent value for event.
+         * @return Builder
          */
-        public Builder(UUID id, LocalDateTime createdOn) {
-            this.id = id;
-            this.createdOn = createdOn;
+        public Builder event(CancelEvent event) {
+            this.event = event;
+            return this;
         }
 
         /**
@@ -252,16 +239,6 @@ public class CancelWebhookCallback {
          */
         public Builder createdOn(LocalDateTime createdOn) {
             this.createdOn = createdOn;
-            return this;
-        }
-
-        /**
-         * Setter for event.
-         * @param  event  CancelEvent value for event.
-         * @return Builder
-         */
-        public Builder event(CancelEvent event) {
-            this.event = event;
             return this;
         }
 
@@ -292,7 +269,7 @@ public class CancelWebhookCallback {
          */
         public CancelWebhookCallback build() {
             CancelWebhookCallback model =
-                    new CancelWebhookCallback(id, createdOn, event, data);
+                    new CancelWebhookCallback(event, id, createdOn, data);
             model.additionalProperties = additionalProperties;
             return model;
         }

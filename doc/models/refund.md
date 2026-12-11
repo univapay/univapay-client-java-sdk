@@ -23,7 +23,7 @@ Represents a refund issued against a charge.
 | `Reason` | [`RefundReasonResponse`](../../doc/models/refund-reason-response.md) | Optional | Refund reason returned by the API, or `null` when unset. | RefundReasonResponse getReason() | setReason(RefundReasonResponse reason) |
 | `Message` | `String` | Optional | Optional free-text note about the refund. | String getMessage() | setMessage(String message) |
 | `Error` | [`PaymentError`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. | PaymentError getError() | setError(PaymentError error) |
-| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. | GenericMetadata getMetadata() | setMetadata(GenericMetadata metadata) |
+| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. | GenericMetadata getMetadata() | setMetadata(GenericMetadata metadata) |
 | `Mode` | [`ChargeMode`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. | ChargeMode getMode() | setMode(ChargeMode mode) |
 | `CreatedOn` | `LocalDateTime` | Optional | Timestamp when the resource was created. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
 | `UpdatedOn` | `LocalDateTime` | Optional | Timestamp when the resource was last updated. | LocalDateTime getUpdatedOn() | setUpdatedOn(LocalDateTime updatedOn) |
@@ -61,9 +61,15 @@ Refund refund = new Refund.Builder()
     .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
         .build())
     .metadata(new GenericMetadata.Builder()
-        .orderId("12345")
-        .univapayName("univapay-name8")
-        .univapayPhoneNumber("univapay-phone-number2")
+        .orderId(GenericMetadataValue.fromString(
+            "12345"
+        ))
+        .univapayName(GenericMetadataValue.fromString(
+            "String9"
+        ))
+        .univapayPhoneNumber(GenericMetadataValue.fromString(
+            "String3"
+        ))
     .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
             "String4"
         ))

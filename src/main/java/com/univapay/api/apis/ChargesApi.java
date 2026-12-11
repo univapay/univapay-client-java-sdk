@@ -105,7 +105,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -319,7 +319,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -540,7 +540,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -638,7 +638,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -745,7 +745,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -790,7 +790,10 @@ public final class ChargesApi extends BaseApi {
      * Captures a previously authorized charge (where `capture` was set to false during creation).
      * The capture amount must be less than or equal to the authorized amount, and the currency must
      * match. The request body — and both of its fields — is optional: if omitted entirely, the full
-     * outstanding authorized amount (in the originally requested currency) is captured.
+     * outstanding authorized amount (in the originally requested currency) is captured. Partial
+     * capture (an amount lower than the authorized amount) is available only where it is enabled;
+     * otherwise the request is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field.
+     * Bank transfer charges always allow it.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  id  Required parameter: The unique identifier of the resource.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
@@ -813,7 +816,10 @@ public final class ChargesApi extends BaseApi {
      * Captures a previously authorized charge (where `capture` was set to false during creation).
      * The capture amount must be less than or equal to the authorized amount, and the currency must
      * match. The request body — and both of its fields — is optional: if omitted entirely, the full
-     * outstanding authorized amount (in the originally requested currency) is captured.
+     * outstanding authorized amount (in the originally requested currency) is captured. Partial
+     * capture (an amount lower than the authorized amount) is available only where it is enabled;
+     * otherwise the request is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field.
+     * Bank transfer charges always allow it.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  id  Required parameter: The unique identifier of the resource.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
@@ -860,7 +866,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -955,7 +961,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1058,7 +1064,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1155,7 +1161,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1270,7 +1276,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1375,7 +1381,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1495,7 +1501,7 @@ public final class ChargesApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

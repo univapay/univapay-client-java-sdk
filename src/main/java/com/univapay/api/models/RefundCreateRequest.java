@@ -57,7 +57,7 @@ public class RefundCreateRequest {
     /**
      * Getter for Amount.
      * Amount to refund in the smallest currency unit. Must be greater than 0 and not exceed the
-     * charged amount. Partial refunds are supported for most payment methods.
+     * charge's `charged_amount`. Partial refunds are supported for most payment methods.
      * @return Returns the int
      */
     @JsonGetter("amount")
@@ -68,7 +68,7 @@ public class RefundCreateRequest {
     /**
      * Setter for Amount.
      * Amount to refund in the smallest currency unit. Must be greater than 0 and not exceed the
-     * charged amount. Partial refunds are supported for most payment methods.
+     * charge's `charged_amount`. Partial refunds are supported for most payment methods.
      * @param amount Value for int
      */
     @JsonSetter("amount")
@@ -78,7 +78,9 @@ public class RefundCreateRequest {
 
     /**
      * Getter for Currency.
-     * ISO-4217 currency code. Must exactly match the currency of the original charge.
+     * ISO-4217 currency code. Must exactly match the charge's `charged_currency`. For a
+     * currency-converted charge this is the currency the charge was processed in, not the
+     * `requested_currency`.
      * @return Returns the String
      */
     @JsonGetter("currency")
@@ -88,7 +90,9 @@ public class RefundCreateRequest {
 
     /**
      * Setter for Currency.
-     * ISO-4217 currency code. Must exactly match the currency of the original charge.
+     * ISO-4217 currency code. Must exactly match the charge's `charged_currency`. For a
+     * currency-converted charge this is the currency the charge was processed in, not the
+     * `requested_currency`.
      * @param currency Value for String
      */
     @JsonSetter("currency")
@@ -144,7 +148,11 @@ public class RefundCreateRequest {
 
     /**
      * Getter for Metadata.
-     * A free-form dictionary for custom metadata.
+     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
+     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
+     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * numbers may be returned as numbers, even when sent as strings, so read every value as
+     * `GenericMetadataValue`.
      * @return Returns the GenericMetadata
      */
     @JsonGetter("metadata")
@@ -155,7 +163,11 @@ public class RefundCreateRequest {
 
     /**
      * Setter for Metadata.
-     * A free-form dictionary for custom metadata.
+     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
+     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
+     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * numbers may be returned as numbers, even when sent as strings, so read every value as
+     * `GenericMetadataValue`.
      * @param metadata Value for GenericMetadata
      */
     @JsonSetter("metadata")

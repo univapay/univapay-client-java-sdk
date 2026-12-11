@@ -30,7 +30,7 @@ CompletableFuture<ApiResponse<WebhookList>> listWebhooksAsync(
     final Integer limit,
     final UUID cursor,
     final CursorDirectionQuery cursorDirection,
-    final Boolean active)
+    final WebhookActiveFilter active)
 ```
 
 ## Authentication
@@ -45,7 +45,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 | `limit` | `Integer` | Query, Optional | Maximum number of resources to return in one page.<br><br>**Default**: `10`<br><br>**Constraints**: `<= 100` |
 | `cursor` | `UUID` | Query, Optional | Cursor pointing to the resource after which pagination should continue. |
 | `cursorDirection` | [`CursorDirectionQuery`](../../doc/models/cursor-direction-query.md) | Query, Optional | Pagination direction relative to the supplied cursor.<br><br>**Default**: `CursorDirectionQuery.DESC` |
-| `active` | `Boolean` | Query, Optional | Filter by active status. |
+| `active` | [`WebhookActiveFilter`](../../doc/models/webhook-active-filter.md) | Query, Optional | Filter by active status.<br><br>**Default**: `WebhookActiveFilter.ACTIVE` |
 
 ## Response Type
 
@@ -60,7 +60,7 @@ UUID storeId = UUID.fromString("0cab399b-5621-425b-993b-f8507eba1e78");
 Integer limit = 10;
 UUID cursor = UUID.fromString("3541d4fa-596d-428e-8a36-f274e1b3d505");
 CursorDirectionQuery cursorDirection = CursorDirectionQuery.ASC;
-Boolean active = true;
+WebhookActiveFilter active = WebhookActiveFilter.ACTIVE;
 
 webhooksApi.listWebhooksAsync(storeId, limit, cursor, cursorDirection, active).thenAccept(result -> {
     // TODO success callback handler

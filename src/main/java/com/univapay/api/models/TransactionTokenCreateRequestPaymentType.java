@@ -26,9 +26,7 @@ public enum TransactionTokenCreateRequestPaymentType {
 
     QR_SCAN,
 
-    QR_MERCHANT,
-
-    PAIDY;
+    QR_MERCHANT;
 
     private static TreeMap<String, TransactionTokenCreateRequestPaymentType> valueMap = new TreeMap<>();
     private String value;
@@ -40,7 +38,6 @@ public enum TransactionTokenCreateRequestPaymentType {
         BANK_TRANSFER.value = "bank_transfer";
         QR_SCAN.value = "qr_scan";
         QR_MERCHANT.value = "qr_merchant";
-        PAIDY.value = "paidy";
 
         valueMap.put("card", CARD);
         valueMap.put("online", ONLINE);
@@ -48,7 +45,6 @@ public enum TransactionTokenCreateRequestPaymentType {
         valueMap.put("bank_transfer", BANK_TRANSFER);
         valueMap.put("qr_scan", QR_SCAN);
         valueMap.put("qr_merchant", QR_MERCHANT);
-        valueMap.put("paidy", PAIDY);
     }
 
     /**

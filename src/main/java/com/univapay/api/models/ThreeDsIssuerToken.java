@@ -24,7 +24,7 @@ public class ThreeDsIssuerToken {
     private String paymentType;
     private String issuerToken;
     private String callMethod;
-    private OptionalNullable<IssuerTokenPayload> payload;
+    private OptionalNullable<Object> payload;
     private String contentType;
     private AdditionalProperties<Object> additionalProperties = 
             new AdditionalProperties<Object>(this.getClass());
@@ -43,14 +43,14 @@ public class ThreeDsIssuerToken {
      * @param  issuerToken  String value for issuerToken.
      * @param  callMethod  String value for callMethod.
      * @param  contentType  String value for contentType.
-     * @param  payload  IssuerTokenPayload value for payload.
+     * @param  payload  Object value for payload.
      */
     public ThreeDsIssuerToken(
             String paymentType,
             String issuerToken,
             String callMethod,
             String contentType,
-            IssuerTokenPayload payload) {
+            Object payload) {
         this.paymentType = paymentType;
         this.issuerToken = issuerToken;
         this.callMethod = callMethod;
@@ -64,11 +64,11 @@ public class ThreeDsIssuerToken {
      * @param  issuerToken  String value for issuerToken.
      * @param  callMethod  String value for callMethod.
      * @param  contentType  String value for contentType.
-     * @param  payload  IssuerTokenPayload value for payload.
+     * @param  payload  Object value for payload.
      */
 
     protected ThreeDsIssuerToken(String paymentType, String issuerToken, String callMethod,
-            String contentType, OptionalNullable<IssuerTokenPayload> payload) {
+            String contentType, OptionalNullable<Object> payload) {
         this.paymentType = paymentType;
         this.issuerToken = issuerToken;
         this.callMethod = callMethod;
@@ -142,12 +142,12 @@ public class ThreeDsIssuerToken {
      * `call_method` is `http_post`. When present, this JSON must be converted by the client to
      * match the expected `content_type` (e.g., transformed into an
      * `application/x-www-form-urlencoded` string) before sending the POST request.
-     * @return Returns the Internal IssuerTokenPayload
+     * @return Returns the Internal Object
      */
     @JsonGetter("payload")
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = OptionalNullable.Serializer.class)
-    protected OptionalNullable<IssuerTokenPayload> internalGetPayload() {
+    protected OptionalNullable<Object> internalGetPayload() {
         return this.payload;
     }
 
@@ -157,9 +157,9 @@ public class ThreeDsIssuerToken {
      * `call_method` is `http_post`. When present, this JSON must be converted by the client to
      * match the expected `content_type` (e.g., transformed into an
      * `application/x-www-form-urlencoded` string) before sending the POST request.
-     * @return Returns the IssuerTokenPayload
+     * @return Returns the Object
      */
-    public IssuerTokenPayload getPayload() {
+    public Object getPayload() {
         return OptionalNullable.getFrom(payload);
     }
 
@@ -169,10 +169,10 @@ public class ThreeDsIssuerToken {
      * `call_method` is `http_post`. When present, this JSON must be converted by the client to
      * match the expected `content_type` (e.g., transformed into an
      * `application/x-www-form-urlencoded` string) before sending the POST request.
-     * @param payload Value for IssuerTokenPayload
+     * @param payload Value for Object
      */
     @JsonSetter("payload")
-    public void setPayload(IssuerTokenPayload payload) {
+    public void setPayload(Object payload) {
         this.payload = OptionalNullable.of(payload);
     }
 
@@ -272,7 +272,7 @@ public class ThreeDsIssuerToken {
         private String issuerToken;
         private String callMethod = "http_post";
         private String contentType;
-        private OptionalNullable<IssuerTokenPayload> payload;
+        private OptionalNullable<Object> payload;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
 
@@ -339,10 +339,10 @@ public class ThreeDsIssuerToken {
 
         /**
          * Setter for payload.
-         * @param  payload  IssuerTokenPayload value for payload.
+         * @param  payload  Object value for payload.
          * @return Builder
          */
-        public Builder payload(IssuerTokenPayload payload) {
+        public Builder payload(Object payload) {
             this.payload = OptionalNullable.of(payload);
             return this;
         }

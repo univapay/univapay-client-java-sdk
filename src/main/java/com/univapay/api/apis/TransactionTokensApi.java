@@ -99,7 +99,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -240,7 +240,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -388,7 +388,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -488,7 +488,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -611,7 +611,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -703,7 +703,7 @@ public final class TransactionTokensApi extends BaseApi {
                                 .shouldEncode(true))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -816,7 +816,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -907,7 +907,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1014,7 +1014,7 @@ public final class TransactionTokensApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

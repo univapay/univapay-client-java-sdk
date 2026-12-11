@@ -453,7 +453,7 @@ public abstract class TokenParsingResult {
         private List<Map<String, Class<? extends TokenParsingResult>>> registry =
                 Arrays.asList(Collections.singletonMap("token_created", TokenCreatedCase.class),
                         Collections.singletonMap("token_updated", TokenUpdatedCase.class),
-                        Collections.singletonMap("token_three_d_s_updated", TokenThreeDsUpdatedCase.class),
+                        Collections.singletonMap("token_three_ds_updated", TokenThreeDsUpdatedCase.class),
                         Collections.singletonMap("token_cvv_auth_updated", TokenCvvAuthUpdatedCase.class),
                         Collections.singletonMap("token_cvv_auth_check_updated", TokenCvvAuthCheckUpdatedCase.class),
                         Collections.singletonMap("token_replaced", TokenReplacedCase.class),

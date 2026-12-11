@@ -125,7 +125,7 @@ public final class RefundsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -236,7 +236,7 @@ public final class RefundsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -347,7 +347,7 @@ public final class RefundsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -389,7 +389,8 @@ public final class RefundsApi extends BaseApi {
     }
 
     /**
-     * Updates metadata, message, or reason on an existing refund.
+     * Updates metadata, message, or reason on an existing refund. A reason change that is not
+     * allowed is rejected with `INVALID_REFUND_REASON`.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  chargeId  Required parameter: The unique identifier of the charge.
      * @param  id  Required parameter: The unique identifier of the resource.
@@ -410,7 +411,8 @@ public final class RefundsApi extends BaseApi {
     }
 
     /**
-     * Updates metadata, message, or reason on an existing refund.
+     * Updates metadata, message, or reason on an existing refund. A reason change that is not
+     * allowed is rejected with `INVALID_REFUND_REASON`.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  chargeId  Required parameter: The unique identifier of the charge.
      * @param  id  Required parameter: The unique identifier of the resource.
@@ -461,7 +463,7 @@ public final class RefundsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

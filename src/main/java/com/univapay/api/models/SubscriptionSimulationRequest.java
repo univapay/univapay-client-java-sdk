@@ -157,8 +157,7 @@ public class SubscriptionSimulationRequest {
 
     /**
      * Getter for Period.
-     * Billing frequency for the simulated schedule. Includes `bimonthly`, which is not offered on
-     * `SubscriptionPeriod` for live subscription creation.
+     * Billing frequency for the simulated schedule. Same values as `SubscriptionPeriod`.
      * @return Returns the SubscriptionSimulationPeriod
      */
     @JsonGetter("period")
@@ -169,8 +168,7 @@ public class SubscriptionSimulationRequest {
 
     /**
      * Setter for Period.
-     * Billing frequency for the simulated schedule. Includes `bimonthly`, which is not offered on
-     * `SubscriptionPeriod` for live subscription creation.
+     * Billing frequency for the simulated schedule. Same values as `SubscriptionPeriod`.
      * @param period Value for SubscriptionSimulationPeriod
      */
     @JsonSetter("period")

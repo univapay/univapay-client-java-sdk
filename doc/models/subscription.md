@@ -27,7 +27,7 @@ The Subscription object represents a recurring payment schedule.
 | `FirstChargeCaptureAfter` | `String` | Optional | ISO-8601 Duration (e.g., P3D). | String getFirstChargeCaptureAfter() | setFirstChargeCaptureAfter(String firstChargeCaptureAfter) |
 | `FirstChargeAuthorizationOnly` | `Boolean` | Optional | Whether the first charge is authorization-only. | Boolean getFirstChargeAuthorizationOnly() | setFirstChargeAuthorizationOnly(Boolean firstChargeAuthorizationOnly) |
 | `Status` | [`SubscriptionStatus`](../../doc/models/subscription-status.md) | Optional | Subscription Status schema. | SubscriptionStatus getStatus() | setStatus(SubscriptionStatus status) |
-| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. | GenericMetadata getMetadata() | setMetadata(GenericMetadata metadata) |
+| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. | GenericMetadata getMetadata() | setMetadata(GenericMetadata metadata) |
 | `Mode` | [`ChargeMode`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. | ChargeMode getMode() | setMode(ChargeMode mode) |
 | `CreatedOn` | `LocalDateTime` | Optional | Timestamp when the resource was created. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
 | `ThreeDs` | [`SubscriptionThreeDs`](../../doc/models/subscription-three-ds.md) | Optional | 3-D Secure configuration and redirect details applied to the subscription's payments. | SubscriptionThreeDs getThreeDs() | setThreeDs(SubscriptionThreeDs threeDs) |
@@ -85,9 +85,15 @@ Subscription subscription = new Subscription.Builder()
     .firstChargeAuthorizationOnly(false)
     .status(SubscriptionStatus.CURRENT)
     .metadata(new GenericMetadata.Builder()
-        .orderId("12345")
-        .univapayName("univapay-name8")
-        .univapayPhoneNumber("univapay-phone-number2")
+        .orderId(GenericMetadataValue.fromString(
+            "12345"
+        ))
+        .univapayName(GenericMetadataValue.fromString(
+            "String9"
+        ))
+        .univapayPhoneNumber(GenericMetadataValue.fromString(
+            "String3"
+        ))
     .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
             "String4"
         ))

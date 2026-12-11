@@ -55,7 +55,12 @@ public final class SubscriptionsApi extends BaseApi {
     }
 
     /**
-     * Creates a new subscription.
+     * Creates a new subscription. The token's payment method must be allowed for the subscription:
+     * with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise
+     * `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
+     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
+     * `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
      *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
      * @param  body  Optional parameter: Create Subscription request
@@ -70,7 +75,12 @@ public final class SubscriptionsApi extends BaseApi {
     }
 
     /**
-     * Creates a new subscription.
+     * Creates a new subscription. The token's payment method must be allowed for the subscription:
+     * with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise
+     * `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
+     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
+     * `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
      *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
      * @param  body  Optional parameter: Create Subscription request
@@ -106,7 +116,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -115,21 +125,21 @@ public final class SubscriptionsApi extends BaseApi {
                         .nullify404(false)
                         .localErrorCase("400",
                                  ErrorCase.setTemplate("HTTP 400 Bad Request: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new ApiErrorException(reason, context)))
                         .localErrorCase("401",
                                  ErrorCase.setTemplate("HTTP 401 Unauthorized: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new ApiErrorException(reason, context)))
                         .localErrorCase("403",
                                  ErrorCase.setTemplate("HTTP 403 Forbidden: {$response.body#/code}",
+                                (reason, context) -> new ApiErrorException(reason, context)))
+                        .localErrorCase("429",
+                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("404",
                                  ErrorCase.setTemplate("HTTP 404 Not Found: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("409",
                                  ErrorCase.setTemplate("HTTP 409 Conflict: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("429",
-                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("500",
                                  ErrorCase.setTemplate("HTTP 500 Server Error: {$response.body#/code}",
@@ -229,7 +239,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -238,21 +248,21 @@ public final class SubscriptionsApi extends BaseApi {
                         .nullify404(false)
                         .localErrorCase("400",
                                  ErrorCase.setTemplate("HTTP 400 Bad Request: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new ApiErrorException(reason, context)))
                         .localErrorCase("401",
                                  ErrorCase.setTemplate("HTTP 401 Unauthorized: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new ApiErrorException(reason, context)))
                         .localErrorCase("403",
                                  ErrorCase.setTemplate("HTTP 403 Forbidden: {$response.body#/code}",
+                                (reason, context) -> new ApiErrorException(reason, context)))
+                        .localErrorCase("429",
+                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("404",
                                  ErrorCase.setTemplate("HTTP 404 Not Found: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("409",
                                  ErrorCase.setTemplate("HTTP 409 Conflict: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("429",
-                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("500",
                                  ErrorCase.setTemplate("HTTP 500 Server Error: {$response.body#/code}",
@@ -326,7 +336,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -457,7 +467,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -466,21 +476,21 @@ public final class SubscriptionsApi extends BaseApi {
                         .nullify404(false)
                         .localErrorCase("400",
                                  ErrorCase.setTemplate("HTTP 400 Bad Request: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new ApiErrorException(reason, context)))
                         .localErrorCase("401",
                                  ErrorCase.setTemplate("HTTP 401 Unauthorized: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
+                                (reason, context) -> new ApiErrorException(reason, context)))
                         .localErrorCase("403",
                                  ErrorCase.setTemplate("HTTP 403 Forbidden: {$response.body#/code}",
+                                (reason, context) -> new ApiErrorException(reason, context)))
+                        .localErrorCase("429",
+                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("404",
                                  ErrorCase.setTemplate("HTTP 404 Not Found: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("409",
                                  ErrorCase.setTemplate("HTTP 409 Conflict: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("429",
-                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
                                 (reason, context) -> new ApiException(reason, context)))
                         .localErrorCase("500",
                                  ErrorCase.setTemplate("HTTP 500 Server Error: {$response.body#/code}",
@@ -564,7 +574,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -667,7 +677,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -774,7 +784,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -864,7 +874,7 @@ public final class SubscriptionsApi extends BaseApi {
                                 .shouldEncode(true))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -978,7 +988,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1076,7 +1086,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1200,7 +1210,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1291,7 +1301,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1418,7 +1428,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1545,7 +1555,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1658,7 +1668,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1760,7 +1770,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1805,7 +1815,12 @@ public final class SubscriptionsApi extends BaseApi {
      * Replaces the payment method (transaction token) used for a subscription. Useful when a card
      * expires or a customer wants to switch payment methods. The new token must belong to the same
      * store, be active, and match the subscription's processing mode (live/test). One-time tokens
-     * are not accepted; use a recurring or subscription token.
+     * are not accepted; use a recurring or subscription token. The token's payment method must be
+     * allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be
+     * one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
+     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
+     * `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  subscriptionId  Required parameter: The unique identifier of the subscription.
      * @param  body  Required parameter: Request payload for replacing a subscription payment token.
@@ -1828,7 +1843,12 @@ public final class SubscriptionsApi extends BaseApi {
      * Replaces the payment method (transaction token) used for a subscription. Useful when a card
      * expires or a customer wants to switch payment methods. The new token must belong to the same
      * store, be active, and match the subscription's processing mode (live/test). One-time tokens
-     * are not accepted; use a recurring or subscription token.
+     * are not accepted; use a recurring or subscription token. The token's payment method must be
+     * allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be
+     * one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
+     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
+     * `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  subscriptionId  Required parameter: The unique identifier of the subscription.
      * @param  body  Required parameter: Request payload for replacing a subscription payment token.
@@ -1875,7 +1895,7 @@ public final class SubscriptionsApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

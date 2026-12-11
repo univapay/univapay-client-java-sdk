@@ -20,7 +20,6 @@ import com.univapay.api.models.TokenCreateBankTransferData;
 import com.univapay.api.models.TokenCreateCardData;
 import com.univapay.api.models.TokenCreateKonbiniData;
 import com.univapay.api.models.TokenCreateOnlineData;
-import com.univapay.api.models.TokenCreatePaidyData;
 import com.univapay.api.models.TokenCreateQrMerchantData;
 import com.univapay.api.models.TokenCreateQrScanData;
 import io.apimatic.core.annotations.TypeCombinator.TypeCombinatorCase;
@@ -74,16 +73,6 @@ public abstract class TransactionTokenCreateRequestData {
     }
 
     /**
-     * This is TokenCreatePaidyData case.
-     * @param tokenCreatePaidyData TokenCreatePaidyData value for tokenCreatePaidyData.
-     * @return The TokenCreatePaidyDataCase object.
-     */
-    public static TransactionTokenCreateRequestData fromTokenCreatePaidyData(
-            TokenCreatePaidyData tokenCreatePaidyData) {
-        return tokenCreatePaidyData == null ? null : new TokenCreatePaidyDataCase(tokenCreatePaidyData);
-    }
-
-    /**
      * This is TokenCreateQrScanData case.
      * @param tokenCreateQrScanData TokenCreateQrScanData value for tokenCreateQrScanData.
      * @return The TokenCreateQrScanDataCase object.
@@ -123,8 +112,6 @@ public abstract class TransactionTokenCreateRequestData {
         R tokenCreateOnlineData(TokenCreateOnlineData tokenCreateOnlineData);
 
         R tokenCreateBankTransferData(TokenCreateBankTransferData tokenCreateBankTransferData);
-
-        R tokenCreatePaidyData(TokenCreatePaidyData tokenCreatePaidyData);
 
         R tokenCreateQrScanData(TokenCreateQrScanData tokenCreateQrScanData);
 
@@ -256,37 +243,6 @@ public abstract class TransactionTokenCreateRequestData {
     }
 
     /**
-     * This is a implementation class for TokenCreatePaidyDataCase.
-     */
-    @JsonDeserialize(using = JsonDeserializer.None.class)
-    @TypeCombinatorCase(type = "TokenCreatePaidyData")
-    private static class TokenCreatePaidyDataCase extends TransactionTokenCreateRequestData {
-
-        @JsonValue
-        private TokenCreatePaidyData tokenCreatePaidyData;
-
-        TokenCreatePaidyDataCase(TokenCreatePaidyData tokenCreatePaidyData) {
-            this.tokenCreatePaidyData = tokenCreatePaidyData;
-        }
-
-        @Override
-        public <R> R match(Cases<R> cases) {
-            return cases.tokenCreatePaidyData(this.tokenCreatePaidyData);
-        }
-
-        @JsonCreator
-        private TokenCreatePaidyDataCase(JsonNode jsonNode) throws IOException {
-            this.tokenCreatePaidyData = ApiHelper.deserialize(jsonNode,
-                TokenCreatePaidyData.class);
-        }
-
-        @Override
-        public String toString() {
-            return tokenCreatePaidyData.toString();
-        }
-    }
-
-    /**
      * This is a implementation class for TokenCreateQrScanDataCase.
      */
     @JsonDeserialize(using = JsonDeserializer.None.class)
@@ -361,8 +317,8 @@ public abstract class TransactionTokenCreateRequestData {
             JsonNode node = oc.readTree(jp);
             return ApiHelper.deserialize(node, Arrays.asList(TokenCreateCardDataCase.class,
                     TokenCreateKonbiniDataCase.class, TokenCreateOnlineDataCase.class,
-                    TokenCreateBankTransferDataCase.class, TokenCreatePaidyDataCase.class,
-                    TokenCreateQrScanDataCase.class, TokenCreateQrMerchantDataCase.class), false);
+                    TokenCreateBankTransferDataCase.class, TokenCreateQrScanDataCase.class,
+                    TokenCreateQrMerchantDataCase.class), false);
         }
     }
 

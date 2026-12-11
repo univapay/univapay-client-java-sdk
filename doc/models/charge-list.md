@@ -58,9 +58,15 @@ ChargeList chargeList = new ChargeList.Builder()
             .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
                 .build())
             .metadata(new GenericMetadata.Builder()
-                .orderId("ORD-2001")
-                .univapayName("univapay-name8")
-                .univapayPhoneNumber("univapay-phone-number2")
+                .orderId(GenericMetadataValue.fromString(
+                    "ORD-2001"
+                ))
+                .univapayName(GenericMetadataValue.fromString(
+                    "String9"
+                ))
+                .univapayPhoneNumber(GenericMetadataValue.fromString(
+                    "String3"
+                ))
             .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
                     "String4"
                 ))
@@ -90,9 +96,15 @@ ChargeList chargeList = new ChargeList.Builder()
             .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
                 .build())
             .metadata(new GenericMetadata.Builder()
-                .orderId("ORD-2002")
-                .univapayName("univapay-name8")
-                .univapayPhoneNumber("univapay-phone-number2")
+                .orderId(GenericMetadataValue.fromString(
+                    "ORD-2002"
+                ))
+                .univapayName(GenericMetadataValue.fromString(
+                    "String9"
+                ))
+                .univapayPhoneNumber(GenericMetadataValue.fromString(
+                    "String3"
+                ))
             .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
                     "String4"
                 ))

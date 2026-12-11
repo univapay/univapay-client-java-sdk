@@ -9,6 +9,7 @@ package com.univapay.api.models;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -37,13 +38,13 @@ public class WebhookCallbackEnvelope {
 
     /**
      * Initialization constructor.
-     * @param  id  UUID value for id.
      * @param  event  WebhookTrigger value for event.
+     * @param  id  UUID value for id.
      * @param  createdOn  LocalDateTime value for createdOn.
      */
     public WebhookCallbackEnvelope(
-            UUID id,
             WebhookTrigger event,
+            UUID id,
             LocalDateTime createdOn) {
         this.id = id;
         this.event = event;
@@ -56,6 +57,7 @@ public class WebhookCallbackEnvelope {
      * @return Returns the UUID
      */
     @JsonGetter("id")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public UUID getId() {
         return id;
     }
@@ -96,6 +98,7 @@ public class WebhookCallbackEnvelope {
      * @return Returns the LocalDateTime
      */
     @JsonGetter("created_on")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = DateTimeHelper.Rfc8601DateTimeSerializer.class)
     public LocalDateTime getCreatedOn() {
         return createdOn;
@@ -150,7 +153,7 @@ public class WebhookCallbackEnvelope {
      */
     @Override
     public String toString() {
-        return "WebhookCallbackEnvelope [" + "id=" + id + ", event=" + event + ", createdOn="
+        return "WebhookCallbackEnvelope [" + "event=" + event + ", id=" + id + ", createdOn="
                 + createdOn + ", additionalProperties=" + additionalProperties + "]";
     }
 
@@ -160,7 +163,9 @@ public class WebhookCallbackEnvelope {
      * @return a new {@link WebhookCallbackEnvelope.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder(id, event, createdOn);
+        Builder builder = new Builder(event)
+                .id(getId())
+                .createdOn(getCreatedOn());
         builder.additionalProperties = additionalProperties;
         return builder;
     }
@@ -169,8 +174,8 @@ public class WebhookCallbackEnvelope {
      * Class to build instances of {@link WebhookCallbackEnvelope}.
      */
     public static class Builder {
-        private UUID id;
         private WebhookTrigger event;
+        private UUID id;
         private LocalDateTime createdOn;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
@@ -183,24 +188,10 @@ public class WebhookCallbackEnvelope {
 
         /**
          * Initialization constructor.
-         * @param  id  UUID value for id.
          * @param  event  WebhookTrigger value for event.
-         * @param  createdOn  LocalDateTime value for createdOn.
          */
-        public Builder(UUID id, WebhookTrigger event, LocalDateTime createdOn) {
-            this.id = id;
+        public Builder(WebhookTrigger event) {
             this.event = event;
-            this.createdOn = createdOn;
-        }
-
-        /**
-         * Setter for id.
-         * @param  id  UUID value for id.
-         * @return Builder
-         */
-        public Builder id(UUID id) {
-            this.id = id;
-            return this;
         }
 
         /**
@@ -210,6 +201,16 @@ public class WebhookCallbackEnvelope {
          */
         public Builder event(WebhookTrigger event) {
             this.event = event;
+            return this;
+        }
+
+        /**
+         * Setter for id.
+         * @param  id  UUID value for id.
+         * @return Builder
+         */
+        public Builder id(UUID id) {
+            this.id = id;
             return this;
         }
 
@@ -240,7 +241,7 @@ public class WebhookCallbackEnvelope {
          */
         public WebhookCallbackEnvelope build() {
             WebhookCallbackEnvelope model =
-                    new WebhookCallbackEnvelope(id, event, createdOn);
+                    new WebhookCallbackEnvelope(event, id, createdOn);
             model.additionalProperties = additionalProperties;
             return model;
         }

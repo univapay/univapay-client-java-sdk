@@ -54,9 +54,15 @@ TransactionHistoryList transactionHistoryList = new TransactionHistoryList.Build
             .type(TransactionHistoryType.CHARGE)
             .status(TransactionHistoryStatus.SUCCESSFUL)
             .metadata(new GenericMetadata.Builder()
-                .orderId("order_id0")
-                .univapayName("univapay-name8")
-                .univapayPhoneNumber("univapay-phone-number2")
+                .orderId(GenericMetadataValue.fromString(
+                    "String1"
+                ))
+                .univapayName(GenericMetadataValue.fromString(
+                    "String9"
+                ))
+                .univapayPhoneNumber(GenericMetadataValue.fromString(
+                    "String3"
+                ))
             .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
                     "String4"
                 ))
@@ -103,9 +109,15 @@ TransactionHistoryList transactionHistoryList = new TransactionHistoryList.Build
             .type(TransactionHistoryType.REFUND)
             .status(TransactionHistoryStatus.SUCCESSFUL)
             .metadata(new GenericMetadata.Builder()
-                .orderId("order_id0")
-                .univapayName("univapay-name8")
-                .univapayPhoneNumber("univapay-phone-number2")
+                .orderId(GenericMetadataValue.fromString(
+                    "String1"
+                ))
+                .univapayName(GenericMetadataValue.fromString(
+                    "String9"
+                ))
+                .univapayPhoneNumber(GenericMetadataValue.fromString(
+                    "String3"
+                ))
             .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
                     "String4"
                 ))

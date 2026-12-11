@@ -17,13 +17,12 @@ Transaction Token Create Request Payment Type schema.
 | `BANK_TRANSFER` |
 | `QR_SCAN` |
 | `QR_MERCHANT` |
-| `PAIDY` |
 
 ## Example
 
 ```java
 import com.univapay.api.models.TransactionTokenCreateRequestPaymentType;
 
-TransactionTokenCreateRequestPaymentType transactionTokenCreateRequestPaymentType = TransactionTokenCreateRequestPaymentType.QR_SCAN;
+TransactionTokenCreateRequestPaymentType transactionTokenCreateRequestPaymentType = TransactionTokenCreateRequestPaymentType.KONBINI;
 ```
 

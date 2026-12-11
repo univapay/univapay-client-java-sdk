@@ -25,7 +25,7 @@ import java.util.Map;
 public class DirectDebitSchedule {
     private LocalDate merchantBankAccountTransferDate;
     private LocalDate merchantBankAccountRegistrationDeadline;
-    private LocalDate merchantBankTransferUploadDeadline;
+    private LocalDate merchantBankAccountUploadDeadline;
     private LocalDate platformResultRegistrationDate;
     private LocalDate platformScheduledPayout;
     private AdditionalProperties<Object> additionalProperties = 
@@ -42,20 +42,20 @@ public class DirectDebitSchedule {
      * @param  merchantBankAccountTransferDate  LocalDate value for merchantBankAccountTransferDate.
      * @param  merchantBankAccountRegistrationDeadline  LocalDate value for
      *         merchantBankAccountRegistrationDeadline.
-     * @param  merchantBankTransferUploadDeadline  LocalDate value for
-     *         merchantBankTransferUploadDeadline.
+     * @param  merchantBankAccountUploadDeadline  LocalDate value for
+     *         merchantBankAccountUploadDeadline.
      * @param  platformResultRegistrationDate  LocalDate value for platformResultRegistrationDate.
      * @param  platformScheduledPayout  LocalDate value for platformScheduledPayout.
      */
     public DirectDebitSchedule(
             LocalDate merchantBankAccountTransferDate,
             LocalDate merchantBankAccountRegistrationDeadline,
-            LocalDate merchantBankTransferUploadDeadline,
+            LocalDate merchantBankAccountUploadDeadline,
             LocalDate platformResultRegistrationDate,
             LocalDate platformScheduledPayout) {
         this.merchantBankAccountTransferDate = merchantBankAccountTransferDate;
         this.merchantBankAccountRegistrationDeadline = merchantBankAccountRegistrationDeadline;
-        this.merchantBankTransferUploadDeadline = merchantBankTransferUploadDeadline;
+        this.merchantBankAccountUploadDeadline = merchantBankAccountUploadDeadline;
         this.platformResultRegistrationDate = platformResultRegistrationDate;
         this.platformScheduledPayout = platformScheduledPayout;
     }
@@ -107,28 +107,28 @@ public class DirectDebitSchedule {
     }
 
     /**
-     * Getter for MerchantBankTransferUploadDeadline.
+     * Getter for MerchantBankAccountUploadDeadline.
      * The last date transfers can be registered or edited for this cycle (振替データアップロード期限). After
      * this, transfers lock.
      * @return Returns the LocalDate
      */
-    @JsonGetter("merchant_bank_transfer_upload_deadline")
+    @JsonGetter("merchant_bank_account_upload_deadline")
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = DateTimeHelper.SimpleDateSerializer.class)
-    public LocalDate getMerchantBankTransferUploadDeadline() {
-        return merchantBankTransferUploadDeadline;
+    public LocalDate getMerchantBankAccountUploadDeadline() {
+        return merchantBankAccountUploadDeadline;
     }
 
     /**
-     * Setter for MerchantBankTransferUploadDeadline.
+     * Setter for MerchantBankAccountUploadDeadline.
      * The last date transfers can be registered or edited for this cycle (振替データアップロード期限). After
      * this, transfers lock.
-     * @param merchantBankTransferUploadDeadline Value for LocalDate
+     * @param merchantBankAccountUploadDeadline Value for LocalDate
      */
-    @JsonSetter("merchant_bank_transfer_upload_deadline")
+    @JsonSetter("merchant_bank_account_upload_deadline")
     @JsonDeserialize(using = DateTimeHelper.SimpleDateDeserializer.class)
-    public void setMerchantBankTransferUploadDeadline(LocalDate merchantBankTransferUploadDeadline) {
-        this.merchantBankTransferUploadDeadline = merchantBankTransferUploadDeadline;
+    public void setMerchantBankAccountUploadDeadline(LocalDate merchantBankAccountUploadDeadline) {
+        this.merchantBankAccountUploadDeadline = merchantBankAccountUploadDeadline;
     }
 
     /**
@@ -217,8 +217,8 @@ public class DirectDebitSchedule {
     public String toString() {
         return "DirectDebitSchedule [" + "merchantBankAccountTransferDate="
                 + merchantBankAccountTransferDate + ", merchantBankAccountRegistrationDeadline="
-                + merchantBankAccountRegistrationDeadline + ", merchantBankTransferUploadDeadline="
-                + merchantBankTransferUploadDeadline + ", platformResultRegistrationDate="
+                + merchantBankAccountRegistrationDeadline + ", merchantBankAccountUploadDeadline="
+                + merchantBankAccountUploadDeadline + ", platformResultRegistrationDate="
                 + platformResultRegistrationDate + ", platformScheduledPayout="
                 + platformScheduledPayout + ", additionalProperties=" + additionalProperties + "]";
     }
@@ -232,7 +232,7 @@ public class DirectDebitSchedule {
         Builder builder = new Builder()
                 .merchantBankAccountTransferDate(getMerchantBankAccountTransferDate())
                 .merchantBankAccountRegistrationDeadline(getMerchantBankAccountRegistrationDeadline())
-                .merchantBankTransferUploadDeadline(getMerchantBankTransferUploadDeadline())
+                .merchantBankAccountUploadDeadline(getMerchantBankAccountUploadDeadline())
                 .platformResultRegistrationDate(getPlatformResultRegistrationDate())
                 .platformScheduledPayout(getPlatformScheduledPayout());
         builder.additionalProperties = additionalProperties;
@@ -245,7 +245,7 @@ public class DirectDebitSchedule {
     public static class Builder {
         private LocalDate merchantBankAccountTransferDate;
         private LocalDate merchantBankAccountRegistrationDeadline;
-        private LocalDate merchantBankTransferUploadDeadline;
+        private LocalDate merchantBankAccountUploadDeadline;
         private LocalDate platformResultRegistrationDate;
         private LocalDate platformScheduledPayout;
         private AdditionalProperties<Object> additionalProperties =
@@ -278,14 +278,14 @@ public class DirectDebitSchedule {
         }
 
         /**
-         * Setter for merchantBankTransferUploadDeadline.
-         * @param  merchantBankTransferUploadDeadline  LocalDate value for
-         *         merchantBankTransferUploadDeadline.
+         * Setter for merchantBankAccountUploadDeadline.
+         * @param  merchantBankAccountUploadDeadline  LocalDate value for
+         *         merchantBankAccountUploadDeadline.
          * @return Builder
          */
-        public Builder merchantBankTransferUploadDeadline(
-                LocalDate merchantBankTransferUploadDeadline) {
-            this.merchantBankTransferUploadDeadline = merchantBankTransferUploadDeadline;
+        public Builder merchantBankAccountUploadDeadline(
+                LocalDate merchantBankAccountUploadDeadline) {
+            this.merchantBankAccountUploadDeadline = merchantBankAccountUploadDeadline;
             return this;
         }
 
@@ -329,7 +329,7 @@ public class DirectDebitSchedule {
             DirectDebitSchedule model =
                     new DirectDebitSchedule(merchantBankAccountTransferDate,
                             merchantBankAccountRegistrationDeadline,
-                            merchantBankTransferUploadDeadline, platformResultRegistrationDate,
+                            merchantBankAccountUploadDeadline, platformResultRegistrationDate,
                             platformScheduledPayout);
             model.additionalProperties = additionalProperties;
             return model;

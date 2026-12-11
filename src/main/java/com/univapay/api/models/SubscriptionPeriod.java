@@ -24,6 +24,8 @@ public enum SubscriptionPeriod {
 
     MONTHLY,
 
+    BIMONTHLY,
+
     QUARTERLY,
 
     SEMIANNUALLY,
@@ -38,6 +40,7 @@ public enum SubscriptionPeriod {
         WEEKLY.value = "weekly";
         BIWEEKLY.value = "biweekly";
         MONTHLY.value = "monthly";
+        BIMONTHLY.value = "bimonthly";
         QUARTERLY.value = "quarterly";
         SEMIANNUALLY.value = "semiannually";
         ANNUALLY.value = "annually";
@@ -46,6 +49,7 @@ public enum SubscriptionPeriod {
         valueMap.put("weekly", WEEKLY);
         valueMap.put("biweekly", BIWEEKLY);
         valueMap.put("monthly", MONTHLY);
+        valueMap.put("bimonthly", BIMONTHLY);
         valueMap.put("quarterly", QUARTERLY);
         valueMap.put("semiannually", SEMIANNUALLY);
         valueMap.put("annually", ANNUALLY);

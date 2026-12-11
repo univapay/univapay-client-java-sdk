@@ -25,6 +25,7 @@ import com.univapay.api.models.CancelStatus;
 import com.univapay.api.models.CancelWebhookCallbackExtension;
 import com.univapay.api.models.ChargeMode;
 import com.univapay.api.models.GenericMetadata;
+import com.univapay.api.models.containers.GenericMetadataValue;
 import java.util.UUID;
 
 CancelWebhookCallbackExtension cancelWebhookCallbackExtension = new CancelWebhookCallbackExtension.Builder()
@@ -35,7 +36,9 @@ CancelWebhookCallbackExtension cancelWebhookCallbackExtension = new CancelWebhoo
         .status(CancelStatus.SUCCESSFUL)
         .error(null)
         .metadata(new GenericMetadata.Builder()
-            .orderId("order_12345")
+            .orderId(GenericMetadataValue.fromString(
+                "order_12345"
+            ))
             .build())
         .mode(ChargeMode.LIVE)
         .createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))

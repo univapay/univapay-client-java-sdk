@@ -24,6 +24,7 @@ import com.univapay.api.models.BankTransferPaymentStatus;
 import com.univapay.api.models.BankTransferStatusData;
 import com.univapay.api.models.BankTransferStatusWebhookCallbackExtension;
 import com.univapay.api.models.GenericMetadata;
+import com.univapay.api.models.containers.GenericMetadataValue;
 import java.util.UUID;
 
 BankTransferStatusWebhookCallbackExtension bankTransferStatusWebhookCallbackExtension = new BankTransferStatusWebhookCallbackExtension.Builder()
@@ -39,10 +40,14 @@ BankTransferStatusWebhookCallbackExtension bankTransferStatusWebhookCallbackExte
         .amount(1000)
         .amountDifference(0)
         .tokenMetadata(new GenericMetadata.Builder()
-            .orderId("12345")
+            .orderId(GenericMetadataValue.fromString(
+                "12345"
+            ))
             .build())
         .chargeMetadata(new GenericMetadata.Builder()
-            .orderId("order_12345")
+            .orderId(GenericMetadataValue.fromString(
+                "order_12345"
+            ))
             .build())
         .build())
     .build();

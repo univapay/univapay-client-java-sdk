@@ -334,7 +334,7 @@ refundsApi.getRefundAsync(storeId, chargeId, id, polling).thenAccept(result -> {
 
 # Update Refund
 
-Updates metadata, message, or reason on an existing refund.
+Updates metadata, message, or reason on an existing refund. A reason change that is not allowed is rejected with `INVALID_REFUND_REASON`.
 
 ```java
 CompletableFuture<ApiResponse<Refund>> updateRefundAsync(
@@ -373,7 +373,9 @@ UUID chargeId = UUID.fromString("6efb4e5c-690a-40f3-a4f1-0e19c5f84e98");
 UUID id = UUID.fromString("c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4");
 RefundUpdateRequest body = new RefundUpdateRequest.Builder()
     .metadata(new GenericMetadata.Builder()
-        .orderId("12345")
+        .orderId(GenericMetadataValue.fromString(
+            "12345"
+        ))
         .build())
     .message("Updated reason note")
     .build();

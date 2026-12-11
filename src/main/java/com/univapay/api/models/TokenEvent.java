@@ -16,18 +16,39 @@ import java.util.TreeMap;
  * TokenEvent to be used.
  */
 public enum TokenEvent {
+    /**
+     * `token_created` event.
+     */
     TOKEN_CREATED,
 
+    /**
+     * `token_updated` event.
+     */
     TOKEN_UPDATED,
 
+    /**
+     * `token_three_ds_updated` event.
+     */
     TOKEN_THREE_D_S_UPDATED,
 
+    /**
+     * `token_cvv_auth_updated` event.
+     */
     TOKEN_CVV_AUTH_UPDATED,
 
+    /**
+     * `token_cvv_auth_check_updated` event.
+     */
     TOKEN_CVV_AUTH_CHECK_UPDATED,
 
+    /**
+     * `token_replaced` event.
+     */
     TOKEN_REPLACED,
 
+    /**
+     * `recurring_token_deleted` event.
+     */
     RECURRING_TOKEN_DELETED;
 
     private static TreeMap<String, TokenEvent> valueMap = new TreeMap<>();
@@ -36,7 +57,7 @@ public enum TokenEvent {
     static {
         TOKEN_CREATED.value = "token_created";
         TOKEN_UPDATED.value = "token_updated";
-        TOKEN_THREE_D_S_UPDATED.value = "token_three_d_s_updated";
+        TOKEN_THREE_D_S_UPDATED.value = "token_three_ds_updated";
         TOKEN_CVV_AUTH_UPDATED.value = "token_cvv_auth_updated";
         TOKEN_CVV_AUTH_CHECK_UPDATED.value = "token_cvv_auth_check_updated";
         TOKEN_REPLACED.value = "token_replaced";
@@ -44,7 +65,7 @@ public enum TokenEvent {
 
         valueMap.put("token_created", TOKEN_CREATED);
         valueMap.put("token_updated", TOKEN_UPDATED);
-        valueMap.put("token_three_d_s_updated", TOKEN_THREE_D_S_UPDATED);
+        valueMap.put("token_three_ds_updated", TOKEN_THREE_D_S_UPDATED);
         valueMap.put("token_cvv_auth_updated", TOKEN_CVV_AUTH_UPDATED);
         valueMap.put("token_cvv_auth_check_updated", TOKEN_CVV_AUTH_CHECK_UPDATED);
         valueMap.put("token_replaced", TOKEN_REPLACED);

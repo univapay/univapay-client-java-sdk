@@ -15,6 +15,7 @@ Subscription Period schema.
 | `WEEKLY` |
 | `BIWEEKLY` |
 | `MONTHLY` |
+| `BIMONTHLY` |
 | `QUARTERLY` |
 | `SEMIANNUALLY` |
 | `ANNUALLY` |
@@ -24,6 +25,6 @@ Subscription Period schema.
 ```java
 import com.univapay.api.models.SubscriptionPeriod;
 
-SubscriptionPeriod subscriptionPeriod = SubscriptionPeriod.ANNUALLY;
+SubscriptionPeriod subscriptionPeriod = SubscriptionPeriod.DAILY;
 ```
 

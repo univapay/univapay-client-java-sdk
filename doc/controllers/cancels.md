@@ -172,7 +172,9 @@ UUID chargeId = UUID.fromString("6efb4e5c-690a-40f3-a4f1-0e19c5f84e98");
 String idempotencyKey = "f64be872-353d-4c3c-84cb-3dc617fe89f7";
 CancelCreateRequest body = new CancelCreateRequest.Builder()
     .metadata(new GenericMetadata.Builder()
-        .orderId("ORD-987")
+        .orderId(GenericMetadataValue.fromString(
+            "ORD-987"
+        ))
         .build())
     .build();
 
@@ -341,7 +343,9 @@ UUID chargeId = UUID.fromString("6efb4e5c-690a-40f3-a4f1-0e19c5f84e98");
 UUID id = UUID.fromString("c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4");
 CancelUpdateRequest body = new CancelUpdateRequest.Builder()
     .metadata(new GenericMetadata.Builder()
-        .orderId("12345")
+        .orderId(GenericMetadataValue.fromString(
+            "12345"
+        ))
         .build())
     .build();
 

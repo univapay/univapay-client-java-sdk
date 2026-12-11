@@ -15,6 +15,7 @@ import com.univapay.api.UnivapayClientSdkClient;
 import com.univapay.api.exceptions.ApiException;
 import com.univapay.api.models.CursorDirectionQuery;
 import com.univapay.api.models.Webhook;
+import com.univapay.api.models.WebhookActiveFilter;
 import com.univapay.api.models.WebhookCreateRequest;
 import com.univapay.api.models.WebhookEventList;
 import com.univapay.api.models.WebhookList;
@@ -71,7 +72,8 @@ public class WebhooksApiTest extends BaseApiTest {
                 "3541d4fa-596d-428e-8a36-f274e1b3d505");
         CursorDirectionQuery cursorDirection = CursorDirectionQuery.fromString(
                 "desc");
-        Boolean active = true;
+        WebhookActiveFilter active = WebhookActiveFilter.fromString(
+                "active");
 
         // Set callback and perform API call
         WebhookList result = null;

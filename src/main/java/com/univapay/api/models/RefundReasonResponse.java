@@ -24,6 +24,8 @@ public enum RefundReasonResponse {
 
     SYSTEM_FAILURE,
 
+    ADMIN_INITIATED_SILENT,
+
     CHARGEBACK,
 
     CHARGEBACK_FEE_EXEMPT,
@@ -38,6 +40,7 @@ public enum RefundReasonResponse {
         FRAUD.value = "fraud";
         CUSTOMER_REQUEST.value = "customer_request";
         SYSTEM_FAILURE.value = "system_failure";
+        ADMIN_INITIATED_SILENT.value = "admin_initiated_silent";
         CHARGEBACK.value = "chargeback";
         CHARGEBACK_FEE_EXEMPT.value = "chargeback_fee_exempt";
         CHARGEBACK_REVERSE.value = "chargeback_reverse";
@@ -46,6 +49,7 @@ public enum RefundReasonResponse {
         valueMap.put("fraud", FRAUD);
         valueMap.put("customer_request", CUSTOMER_REQUEST);
         valueMap.put("system_failure", SYSTEM_FAILURE);
+        valueMap.put("admin_initiated_silent", ADMIN_INITIATED_SILENT);
         valueMap.put("chargeback", CHARGEBACK);
         valueMap.put("chargeback_fee_exempt", CHARGEBACK_FEE_EXEMPT);
         valueMap.put("chargeback_reverse", CHARGEBACK_REVERSE);

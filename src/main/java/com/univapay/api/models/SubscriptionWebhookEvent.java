@@ -41,16 +41,16 @@ public class SubscriptionWebhookEvent {
 
     /**
      * Initialization constructor.
-     * @param  id  UUID value for id.
      * @param  event  SubscriptionEvent value for event.
-     * @param  createdOn  LocalDateTime value for createdOn.
+     * @param  id  UUID value for id.
      * @param  data  Subscription value for data.
+     * @param  createdOn  LocalDateTime value for createdOn.
      */
     public SubscriptionWebhookEvent(
-            UUID id,
             SubscriptionEvent event,
-            LocalDateTime createdOn,
-            Subscription data) {
+            UUID id,
+            Subscription data,
+            LocalDateTime createdOn) {
         this.id = id;
         this.event = event;
         this.data = data;
@@ -59,16 +59,12 @@ public class SubscriptionWebhookEvent {
 
     /**
      * Initialization constructor.
-     * @param  id  UUID value for id.
      * @param  event  SubscriptionEvent value for event.
-     * @param  createdOn  LocalDateTime value for createdOn.
      */
     @JsonCreator
     protected SubscriptionWebhookEvent(
-            @JsonProperty("id") UUID id,
-            @JsonProperty("event") SubscriptionEvent event,
-            @JsonProperty("created_on") LocalDateTime createdOn) {
-        this(id, event, createdOn, null);
+            @JsonProperty("event") SubscriptionEvent event) {
+        this(event, null, null, null);
     }
 
     /**
@@ -77,6 +73,7 @@ public class SubscriptionWebhookEvent {
      * @return Returns the UUID
      */
     @JsonGetter("id")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public UUID getId() {
         return id;
     }
@@ -142,6 +139,7 @@ public class SubscriptionWebhookEvent {
      * @return Returns the LocalDateTime
      */
     @JsonGetter("created_on")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = DateTimeHelper.Rfc8601DateTimeSerializer.class)
     public LocalDateTime getCreatedOn() {
         return createdOn;
@@ -196,8 +194,8 @@ public class SubscriptionWebhookEvent {
      */
     @Override
     public String toString() {
-        return "SubscriptionWebhookEvent [" + "id=" + id + ", event=" + event + ", createdOn="
-                + createdOn + ", data=" + data + ", additionalProperties=" + additionalProperties
+        return "SubscriptionWebhookEvent [" + "event=" + event + ", id=" + id + ", data=" + data
+                + ", createdOn=" + createdOn + ", additionalProperties=" + additionalProperties
                 + "]";
     }
 
@@ -207,8 +205,10 @@ public class SubscriptionWebhookEvent {
      * @return a new {@link SubscriptionWebhookEvent.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder(id, event, createdOn)
-                .data(getData());
+        Builder builder = new Builder(event)
+                .id(getId())
+                .data(getData())
+                .createdOn(getCreatedOn());
         builder.additionalProperties = additionalProperties;
         return builder;
     }
@@ -217,10 +217,10 @@ public class SubscriptionWebhookEvent {
      * Class to build instances of {@link SubscriptionWebhookEvent}.
      */
     public static class Builder {
-        private UUID id;
         private SubscriptionEvent event;
-        private LocalDateTime createdOn;
+        private UUID id;
         private Subscription data;
+        private LocalDateTime createdOn;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
 
@@ -232,24 +232,10 @@ public class SubscriptionWebhookEvent {
 
         /**
          * Initialization constructor.
-         * @param  id  UUID value for id.
          * @param  event  SubscriptionEvent value for event.
-         * @param  createdOn  LocalDateTime value for createdOn.
          */
-        public Builder(UUID id, SubscriptionEvent event, LocalDateTime createdOn) {
-            this.id = id;
+        public Builder(SubscriptionEvent event) {
             this.event = event;
-            this.createdOn = createdOn;
-        }
-
-        /**
-         * Setter for id.
-         * @param  id  UUID value for id.
-         * @return Builder
-         */
-        public Builder id(UUID id) {
-            this.id = id;
-            return this;
         }
 
         /**
@@ -263,12 +249,12 @@ public class SubscriptionWebhookEvent {
         }
 
         /**
-         * Setter for createdOn.
-         * @param  createdOn  LocalDateTime value for createdOn.
+         * Setter for id.
+         * @param  id  UUID value for id.
          * @return Builder
          */
-        public Builder createdOn(LocalDateTime createdOn) {
-            this.createdOn = createdOn;
+        public Builder id(UUID id) {
+            this.id = id;
             return this;
         }
 
@@ -279,6 +265,16 @@ public class SubscriptionWebhookEvent {
          */
         public Builder data(Subscription data) {
             this.data = data;
+            return this;
+        }
+
+        /**
+         * Setter for createdOn.
+         * @param  createdOn  LocalDateTime value for createdOn.
+         * @return Builder
+         */
+        public Builder createdOn(LocalDateTime createdOn) {
+            this.createdOn = createdOn;
             return this;
         }
 
@@ -299,7 +295,7 @@ public class SubscriptionWebhookEvent {
          */
         public SubscriptionWebhookEvent build() {
             SubscriptionWebhookEvent model =
-                    new SubscriptionWebhookEvent(id, event, createdOn, data);
+                    new SubscriptionWebhookEvent(event, id, data, createdOn);
             model.additionalProperties = additionalProperties;
             return model;
         }

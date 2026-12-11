@@ -14,7 +14,7 @@ Request payload for creating a transaction token, which represents a payment met
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
 | `PaymentType` | [`TransactionTokenCreateRequestPaymentType`](../../doc/models/transaction-token-create-request-payment-type.md) | Required | Transaction Token Create Request Payment Type schema. | TransactionTokenCreateRequestPaymentType getPaymentType() | setPaymentType(TransactionTokenCreateRequestPaymentType paymentType) |
-| `Type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Transaction Token Create Request Type schema. | TransactionTokenCreateRequestType getType() | setType(TransactionTokenCreateRequestType type) |
+| `Type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Token type to create. The allowed values depend on `payment_type`: `card` and `konbini` accept all three types; `bank_transfer` accepts `one_time` and `recurring` only; `online`, `qr_scan` and `qr_merchant` accept `one_time` only. Any other combination is rejected with `INVALID_TOKEN_TYPE` on the `type` field. | TransactionTokenCreateRequestType getType() | setType(TransactionTokenCreateRequestType type) |
 | `Email` | `String` | Optional | Customer email address. | String getEmail() | setEmail(String email) |
 | `UsageLimit` | `String` | Optional | Usage limit applied to the token. | String getUsageLimit() | setUsageLimit(String usageLimit) |
 | `IpAddress` | `String` | Optional | Consumer's IPv4 address. **Required** when `data.brand` is `we_chat_online` and `data.call_method` is `web` or `http_get`. | String getIpAddress() | setIpAddress(String ipAddress) |

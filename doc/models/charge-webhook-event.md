@@ -13,10 +13,10 @@ Webhook envelope for charge lifecycle events. Fired as `charge_updated` whenever
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `Id` | `UUID` | Required | Unique ID of this webhook delivery. | UUID getId() | setId(UUID id) |
+| `Id` | `UUID` | Optional | Unique ID of this webhook delivery. | UUID getId() | setId(UUID id) |
 | `Event` | [`ChargeEvent`](../../doc/models/charge-event.md) | Required | Event type discriminator — `charge_updated` or `charge_finished`. | ChargeEvent getEvent() | setEvent(ChargeEvent event) |
 | `Data` | [`Charge`](../../doc/models/charge.md) | Optional | Charge resource returned by the payments API. | Charge getData() | setData(Charge data) |
-| `CreatedOn` | `LocalDateTime` | Required | Timestamp when the event was fired. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
+| `CreatedOn` | `LocalDateTime` | Optional | Timestamp when the event was fired. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 
 ## Example
@@ -32,10 +32,9 @@ import com.univapay.api.models.ChargeWebhookEvent;
 import java.util.UUID;
 
 ChargeWebhookEvent chargeWebhookEvent = new ChargeWebhookEvent.Builder(
-    UUID.fromString("11ef0000-0000-4000-8000-000000000001"),
-    ChargeEvent.CHARGE_UPDATED,
-    DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z")
+    ChargeEvent.CHARGE_UPDATED
 )
+.id(UUID.fromString("11ef0000-0000-4000-8000-000000000001"))
 .data(new Charge.Builder()
         .id(UUID.fromString("6efb4e5c-690a-40f3-a4f1-0e19c5f84e98"))
         .storeId(UUID.fromString("11edf541-c42d-653c-8c3d-dfe0a55f95c0"))
@@ -54,6 +53,7 @@ ChargeWebhookEvent chargeWebhookEvent = new ChargeWebhookEvent.Builder(
         .mode(ChargeMode.TEST)
         .createdOn(DateTimeHelper.fromRfc8601DateTime("2024-06-26T01:51:30.000000Z"))
         .build())
+.createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))
 .build();
 ```
 

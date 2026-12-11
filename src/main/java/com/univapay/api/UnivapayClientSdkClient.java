@@ -69,6 +69,7 @@ import com.univapay.api.models.TransactionHistoryServiceProvider;
 import com.univapay.api.models.TransactionHistoryStatus;
 import com.univapay.api.models.TransactionHistoryType;
 import com.univapay.api.models.TransactionTokenActiveFilter;
+import com.univapay.api.models.WebhookActiveFilter;
 import com.univapay.api.models.TransactionTokenList;
 import com.univapay.api.models.TransactionTokenListType;
 import com.univapay.api.models.TransactionTokenUpdateRequest;
@@ -116,7 +117,7 @@ public final class UnivapayClientSdkClient implements Configuration {
 
     private static final CompatibilityFactory compatibilityFactory = new CompatibilityFactoryImpl();
 
-    private static String userAgent = "Java-SDK/1.2.3 (OS: {os-info}, Engine: {engine}/{engine-version})";
+    private static String userAgent = "Java-SDK/1.2.4 (OS: {os-info}, Engine: {engine}/{engine-version})";
 
     /**
      * Current API environment.
@@ -2846,7 +2847,7 @@ public final class UnivapayClientSdkClient implements Configuration {
             final Integer limit,
             final UUID cursor,
             final CursorDirectionQuery cursorDirection,
-            final Boolean active)
+            final WebhookActiveFilter active)
             throws ApiException, IOException {
         final UUID storeId = requireStore(
                 "listWebhooks(limit, cursor)",
@@ -2865,7 +2866,7 @@ public final class UnivapayClientSdkClient implements Configuration {
             final Integer limit,
             final UUID cursor,
             final CursorDirectionQuery cursorDirection,
-            final Boolean active) {
+            final WebhookActiveFilter active) {
         final UUID storeId = requireStore(
                 "listWebhooks(limit, cursor)",
                 "listWebhooks(storeId, ...) on WebhooksApi");

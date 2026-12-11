@@ -26,6 +26,7 @@ import com.univapay.api.models.Refund;
 import com.univapay.api.models.RefundReasonResponse;
 import com.univapay.api.models.RefundStatus;
 import com.univapay.api.models.RefundWebhookCallbackExtension;
+import com.univapay.api.models.containers.GenericMetadataValue;
 import java.util.UUID;
 
 RefundWebhookCallbackExtension refundWebhookCallbackExtension = new RefundWebhookCallbackExtension.Builder()
@@ -41,7 +42,9 @@ RefundWebhookCallbackExtension refundWebhookCallbackExtension = new RefundWebhoo
         .message("Customer returned item")
         .error(null)
         .metadata(new GenericMetadata.Builder()
-            .orderId("order_12345")
+            .orderId(GenericMetadataValue.fromString(
+                "order_12345"
+            ))
             .build())
         .mode(ChargeMode.LIVE)
         .createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))

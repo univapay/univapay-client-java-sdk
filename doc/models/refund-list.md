@@ -54,9 +54,15 @@ RefundList refundList = new RefundList.Builder()
             .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
                 .build())
             .metadata(new GenericMetadata.Builder()
-                .orderId("order_id0")
-                .univapayName("univapay-name8")
-                .univapayPhoneNumber("univapay-phone-number2")
+                .orderId(GenericMetadataValue.fromString(
+                    "String1"
+                ))
+                .univapayName(GenericMetadataValue.fromString(
+                    "String9"
+                ))
+                .univapayPhoneNumber(GenericMetadataValue.fromString(
+                    "String3"
+                ))
             .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
                     "String4"
                 ))
@@ -83,9 +89,15 @@ RefundList refundList = new RefundList.Builder()
             .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
                 .build())
             .metadata(new GenericMetadata.Builder()
-                .orderId("ORD-1002")
-                .univapayName("univapay-name8")
-                .univapayPhoneNumber("univapay-phone-number2")
+                .orderId(GenericMetadataValue.fromString(
+                    "ORD-1002"
+                ))
+                .univapayName(GenericMetadataValue.fromString(
+                    "String9"
+                ))
+                .univapayPhoneNumber(GenericMetadataValue.fromString(
+                    "String3"
+                ))
             .additionalProperty("exampleAdditionalProperty", GenericMetadataValue.fromString(
                     "String4"
                 ))

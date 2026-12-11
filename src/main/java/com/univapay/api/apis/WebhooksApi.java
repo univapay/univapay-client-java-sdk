@@ -14,6 +14,7 @@ import com.univapay.api.http.request.HttpMethod;
 import com.univapay.api.http.response.ApiResponse;
 import com.univapay.api.models.CursorDirectionQuery;
 import com.univapay.api.models.Webhook;
+import com.univapay.api.models.WebhookActiveFilter;
 import com.univapay.api.models.WebhookCreateRequest;
 import com.univapay.api.models.WebhookEventList;
 import com.univapay.api.models.WebhookList;
@@ -60,7 +61,7 @@ public final class WebhooksApi extends BaseApi {
             final Integer limit,
             final UUID cursor,
             final CursorDirectionQuery cursorDirection,
-            final Boolean active) throws ApiException, IOException {
+            final WebhookActiveFilter active) throws ApiException, IOException {
         return prepareListWebhooksRequest(storeId, limit, cursor, cursorDirection,
                 active).execute();
     }
@@ -82,7 +83,7 @@ public final class WebhooksApi extends BaseApi {
             final Integer limit,
             final UUID cursor,
             final CursorDirectionQuery cursorDirection,
-            final Boolean active) {
+            final WebhookActiveFilter active) {
         try {
             return prepareListWebhooksRequest(storeId, limit, cursor, cursorDirection,
             active).executeAsync();
@@ -99,7 +100,7 @@ public final class WebhooksApi extends BaseApi {
             final Integer limit,
             final UUID cursor,
             final CursorDirectionQuery cursorDirection,
-            final Boolean active) {
+            final WebhookActiveFilter active) {
         return new ApiCall.Builder<ApiResponse<WebhookList>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder
@@ -112,13 +113,13 @@ public final class WebhooksApi extends BaseApi {
                         .queryParam(param -> param.key("cursor_direction")
                                 .value((cursorDirection != null) ? cursorDirection.value() : "desc").isRequired(false))
                         .queryParam(param -> param.key("active")
-                                .value(active).isRequired(false))
+                                .value((active != null) ? active.value() : "active").isRequired(false))
                         .templateParam(param -> param.key("storeId").value(storeId)
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -222,7 +223,7 @@ public final class WebhooksApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -311,7 +312,7 @@ public final class WebhooksApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -420,7 +421,7 @@ public final class WebhooksApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.PATCH))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -508,7 +509,7 @@ public final class WebhooksApi extends BaseApi {
                                 .shouldEncode(true))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -624,7 +625,7 @@ public final class WebhooksApi extends BaseApi {
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
                                 .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.UNINDEXED)
+                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

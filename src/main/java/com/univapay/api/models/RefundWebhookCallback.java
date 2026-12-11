@@ -8,10 +8,8 @@ package com.univapay.api.models;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -41,32 +39,20 @@ public class RefundWebhookCallback {
 
     /**
      * Initialization constructor.
+     * @param  event  RefundEvent value for event.
      * @param  id  UUID value for id.
      * @param  createdOn  LocalDateTime value for createdOn.
-     * @param  event  RefundEvent value for event.
      * @param  data  Refund value for data.
      */
     public RefundWebhookCallback(
+            RefundEvent event,
             UUID id,
             LocalDateTime createdOn,
-            RefundEvent event,
             Refund data) {
         this.event = event;
         this.id = id;
         this.createdOn = createdOn;
         this.data = data;
-    }
-
-    /**
-     * Initialization constructor.
-     * @param  id  UUID value for id.
-     * @param  createdOn  LocalDateTime value for createdOn.
-     */
-    @JsonCreator
-    protected RefundWebhookCallback(
-            @JsonProperty("id") UUID id,
-            @JsonProperty("created_on") LocalDateTime createdOn) {
-        this(id, createdOn, null, null);
     }
 
     /**
@@ -96,6 +82,7 @@ public class RefundWebhookCallback {
      * @return Returns the UUID
      */
     @JsonGetter("id")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public UUID getId() {
         return id;
     }
@@ -116,6 +103,7 @@ public class RefundWebhookCallback {
      * @return Returns the LocalDateTime
      */
     @JsonGetter("created_on")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = DateTimeHelper.Rfc8601DateTimeSerializer.class)
     public LocalDateTime getCreatedOn() {
         return createdOn;
@@ -191,8 +179,9 @@ public class RefundWebhookCallback {
      */
     @Override
     public String toString() {
-        return "RefundWebhookCallback [" + "id=" + id + ", createdOn=" + createdOn + ", event="
-                + event + ", data=" + data + ", additionalProperties=" + additionalProperties + "]";
+        return "RefundWebhookCallback [" + "event=" + event + ", id=" + id + ", createdOn="
+                + createdOn + ", data=" + data + ", additionalProperties=" + additionalProperties
+                + "]";
     }
 
     /**
@@ -201,8 +190,10 @@ public class RefundWebhookCallback {
      * @return a new {@link RefundWebhookCallback.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder(id, createdOn)
+        Builder builder = new Builder()
                 .event(getEvent())
+                .id(getId())
+                .createdOn(getCreatedOn())
                 .data(getData());
         builder.additionalProperties = additionalProperties;
         return builder;
@@ -212,27 +203,23 @@ public class RefundWebhookCallback {
      * Class to build instances of {@link RefundWebhookCallback}.
      */
     public static class Builder {
+        private RefundEvent event;
         private UUID id;
         private LocalDateTime createdOn;
-        private RefundEvent event;
         private Refund data;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
 
-        /**
-         * Initialization constructor.
-         */
-        public Builder() {
-        }
+
 
         /**
-         * Initialization constructor.
-         * @param  id  UUID value for id.
-         * @param  createdOn  LocalDateTime value for createdOn.
+         * Setter for event.
+         * @param  event  RefundEvent value for event.
+         * @return Builder
          */
-        public Builder(UUID id, LocalDateTime createdOn) {
-            this.id = id;
-            this.createdOn = createdOn;
+        public Builder event(RefundEvent event) {
+            this.event = event;
+            return this;
         }
 
         /**
@@ -252,16 +239,6 @@ public class RefundWebhookCallback {
          */
         public Builder createdOn(LocalDateTime createdOn) {
             this.createdOn = createdOn;
-            return this;
-        }
-
-        /**
-         * Setter for event.
-         * @param  event  RefundEvent value for event.
-         * @return Builder
-         */
-        public Builder event(RefundEvent event) {
-            this.event = event;
             return this;
         }
 
@@ -292,7 +269,7 @@ public class RefundWebhookCallback {
          */
         public RefundWebhookCallback build() {
             RefundWebhookCallback model =
-                    new RefundWebhookCallback(id, createdOn, event, data);
+                    new RefundWebhookCallback(event, id, createdOn, data);
             model.additionalProperties = additionalProperties;
             return model;
         }

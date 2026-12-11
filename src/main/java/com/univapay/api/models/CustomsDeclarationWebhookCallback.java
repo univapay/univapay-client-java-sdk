@@ -8,10 +8,8 @@ package com.univapay.api.models;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -41,32 +39,20 @@ public class CustomsDeclarationWebhookCallback {
 
     /**
      * Initialization constructor.
+     * @param  event  CustomsDeclarationEvent value for event.
      * @param  id  UUID value for id.
      * @param  createdOn  LocalDateTime value for createdOn.
-     * @param  event  CustomsDeclarationEvent value for event.
      * @param  data  CustomsDeclarationWebhookData value for data.
      */
     public CustomsDeclarationWebhookCallback(
+            CustomsDeclarationEvent event,
             UUID id,
             LocalDateTime createdOn,
-            CustomsDeclarationEvent event,
             CustomsDeclarationWebhookData data) {
         this.event = event;
         this.id = id;
         this.createdOn = createdOn;
         this.data = data;
-    }
-
-    /**
-     * Initialization constructor.
-     * @param  id  UUID value for id.
-     * @param  createdOn  LocalDateTime value for createdOn.
-     */
-    @JsonCreator
-    protected CustomsDeclarationWebhookCallback(
-            @JsonProperty("id") UUID id,
-            @JsonProperty("created_on") LocalDateTime createdOn) {
-        this(id, createdOn, null, null);
     }
 
     /**
@@ -96,6 +82,7 @@ public class CustomsDeclarationWebhookCallback {
      * @return Returns the UUID
      */
     @JsonGetter("id")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public UUID getId() {
         return id;
     }
@@ -116,6 +103,7 @@ public class CustomsDeclarationWebhookCallback {
      * @return Returns the LocalDateTime
      */
     @JsonGetter("created_on")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = DateTimeHelper.Rfc8601DateTimeSerializer.class)
     public LocalDateTime getCreatedOn() {
         return createdOn;
@@ -193,8 +181,8 @@ public class CustomsDeclarationWebhookCallback {
      */
     @Override
     public String toString() {
-        return "CustomsDeclarationWebhookCallback [" + "id=" + id + ", createdOn=" + createdOn
-                + ", event=" + event + ", data=" + data + ", additionalProperties="
+        return "CustomsDeclarationWebhookCallback [" + "event=" + event + ", id=" + id
+                + ", createdOn=" + createdOn + ", data=" + data + ", additionalProperties="
                 + additionalProperties + "]";
     }
 
@@ -204,8 +192,10 @@ public class CustomsDeclarationWebhookCallback {
      * @return a new {@link CustomsDeclarationWebhookCallback.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder(id, createdOn)
+        Builder builder = new Builder()
                 .event(getEvent())
+                .id(getId())
+                .createdOn(getCreatedOn())
                 .data(getData());
         builder.additionalProperties = additionalProperties;
         return builder;
@@ -215,27 +205,23 @@ public class CustomsDeclarationWebhookCallback {
      * Class to build instances of {@link CustomsDeclarationWebhookCallback}.
      */
     public static class Builder {
+        private CustomsDeclarationEvent event;
         private UUID id;
         private LocalDateTime createdOn;
-        private CustomsDeclarationEvent event;
         private CustomsDeclarationWebhookData data;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
 
-        /**
-         * Initialization constructor.
-         */
-        public Builder() {
-        }
+
 
         /**
-         * Initialization constructor.
-         * @param  id  UUID value for id.
-         * @param  createdOn  LocalDateTime value for createdOn.
+         * Setter for event.
+         * @param  event  CustomsDeclarationEvent value for event.
+         * @return Builder
          */
-        public Builder(UUID id, LocalDateTime createdOn) {
-            this.id = id;
-            this.createdOn = createdOn;
+        public Builder event(CustomsDeclarationEvent event) {
+            this.event = event;
+            return this;
         }
 
         /**
@@ -255,16 +241,6 @@ public class CustomsDeclarationWebhookCallback {
          */
         public Builder createdOn(LocalDateTime createdOn) {
             this.createdOn = createdOn;
-            return this;
-        }
-
-        /**
-         * Setter for event.
-         * @param  event  CustomsDeclarationEvent value for event.
-         * @return Builder
-         */
-        public Builder event(CustomsDeclarationEvent event) {
-            this.event = event;
             return this;
         }
 
@@ -295,7 +271,7 @@ public class CustomsDeclarationWebhookCallback {
          */
         public CustomsDeclarationWebhookCallback build() {
             CustomsDeclarationWebhookCallback model =
-                    new CustomsDeclarationWebhookCallback(id, createdOn, event, data);
+                    new CustomsDeclarationWebhookCallback(event, id, createdOn, data);
             model.additionalProperties = additionalProperties;
             return model;
         }

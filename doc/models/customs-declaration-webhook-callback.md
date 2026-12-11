@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a CustomsDeclaration resource.
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
 | `Event` | [`CustomsDeclarationEvent`](../../doc/models/customs-declaration-event.md) | Optional | Event type discriminator — always `customs_declaration_finished` for this callback. | CustomsDeclarationEvent getEvent() | setEvent(CustomsDeclarationEvent event) |
-| `Id` | `UUID` | Required | Unique ID of this webhook delivery. | UUID getId() | setId(UUID id) |
-| `CreatedOn` | `LocalDateTime` | Required | Timestamp when the event was fired. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
+| `Id` | `UUID` | Optional | Unique ID of this webhook delivery. | UUID getId() | setId(UUID id) |
+| `CreatedOn` | `LocalDateTime` | Optional | Timestamp when the event was fired. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
 | `Data` | [`CustomsDeclarationWebhookData`](../../doc/models/customs-declaration-webhook-data.md) | Optional | Customs declaration payload delivered in `customs_declaration_finished` webhooks. Platform-level deliveries may include `platform_id` and `updated_on`. | CustomsDeclarationWebhookData getData() | setData(CustomsDeclarationWebhookData data) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 
@@ -31,12 +31,11 @@ import com.univapay.api.models.CustomsDeclarationWebhookResult;
 import com.univapay.api.models.CustomsDeclarationWebhookStatus;
 import java.util.UUID;
 
-CustomsDeclarationWebhookCallback customsDeclarationWebhookCallback = new CustomsDeclarationWebhookCallback.Builder(
-    UUID.fromString("11ef0000-0000-4000-8000-000000000001"),
-    DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z")
-)
-.event(CustomsDeclarationEvent.CUSTOMS_DECLARATION_FINISHED)
-.data(new CustomsDeclarationWebhookData.Builder()
+CustomsDeclarationWebhookCallback customsDeclarationWebhookCallback = new CustomsDeclarationWebhookCallback.Builder()
+    .event(CustomsDeclarationEvent.CUSTOMS_DECLARATION_FINISHED)
+    .id(UUID.fromString("11ef0000-0000-4000-8000-000000000001"))
+    .createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))
+    .data(new CustomsDeclarationWebhookData.Builder()
         .id(UUID.fromString("11ef0000-0000-4000-8000-000000000040"))
         .chargeId(UUID.fromString("11ef0000-0000-4000-8000-000000000001"))
         .merchantId(UUID.fromString("11ef0000-0000-4000-8000-000000000020"))
@@ -58,6 +57,6 @@ CustomsDeclarationWebhookCallback customsDeclarationWebhookCallback = new Custom
         .status(CustomsDeclarationWebhookStatus.SUCCESSFUL)
         .createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))
         .build())
-.build();
+    .build();
 ```
 

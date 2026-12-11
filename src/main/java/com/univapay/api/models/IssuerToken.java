@@ -24,7 +24,7 @@ public class IssuerToken {
     private IssuerTokenPaymentType paymentType;
     private OptionalNullable<String> issuerToken;
     private OptionalNullable<IssuerTokenCallMethod> callMethod;
-    private OptionalNullable<IssuerTokenPayload> payload;
+    private OptionalNullable<Object> payload;
     private OptionalNullable<String> accountId;
     private OptionalNullable<String> branchCode;
     private OptionalNullable<String> branchName;
@@ -44,7 +44,7 @@ public class IssuerToken {
      * @param  paymentType  IssuerTokenPaymentType value for paymentType.
      * @param  issuerToken  String value for issuerToken.
      * @param  callMethod  IssuerTokenCallMethod value for callMethod.
-     * @param  payload  IssuerTokenPayload value for payload.
+     * @param  payload  Object value for payload.
      * @param  accountId  String value for accountId.
      * @param  branchCode  String value for branchCode.
      * @param  branchName  String value for branchName.
@@ -55,7 +55,7 @@ public class IssuerToken {
             IssuerTokenPaymentType paymentType,
             String issuerToken,
             IssuerTokenCallMethod callMethod,
-            IssuerTokenPayload payload,
+            Object payload,
             String accountId,
             String branchCode,
             String branchName,
@@ -77,7 +77,7 @@ public class IssuerToken {
      * @param  paymentType  IssuerTokenPaymentType value for paymentType.
      * @param  issuerToken  String value for issuerToken.
      * @param  callMethod  IssuerTokenCallMethod value for callMethod.
-     * @param  payload  IssuerTokenPayload value for payload.
+     * @param  payload  Object value for payload.
      * @param  accountId  String value for accountId.
      * @param  branchCode  String value for branchCode.
      * @param  branchName  String value for branchName.
@@ -86,10 +86,10 @@ public class IssuerToken {
      */
 
     protected IssuerToken(IssuerTokenPaymentType paymentType, OptionalNullable<String> issuerToken,
-            OptionalNullable<IssuerTokenCallMethod> callMethod,
-            OptionalNullable<IssuerTokenPayload> payload, OptionalNullable<String> accountId,
-            OptionalNullable<String> branchCode, OptionalNullable<String> branchName,
-            OptionalNullable<String> accountHolderName, OptionalNullable<String> accountNumber) {
+            OptionalNullable<IssuerTokenCallMethod> callMethod, OptionalNullable<Object> payload,
+            OptionalNullable<String> accountId, OptionalNullable<String> branchCode,
+            OptionalNullable<String> branchName, OptionalNullable<String> accountHolderName,
+            OptionalNullable<String> accountNumber) {
         this.paymentType = paymentType;
         this.issuerToken = issuerToken;
         this.callMethod = callMethod;
@@ -217,12 +217,12 @@ public class IssuerToken {
      * `call_method` is `http_post`. When present, this JSON must be converted by the client to
      * match the expected `content_type` (e.g., transformed into an
      * `application/x-www-form-urlencoded` string) before sending the POST request.
-     * @return Returns the Internal IssuerTokenPayload
+     * @return Returns the Internal Object
      */
     @JsonGetter("payload")
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = OptionalNullable.Serializer.class)
-    protected OptionalNullable<IssuerTokenPayload> internalGetPayload() {
+    protected OptionalNullable<Object> internalGetPayload() {
         return this.payload;
     }
 
@@ -232,9 +232,9 @@ public class IssuerToken {
      * `call_method` is `http_post`. When present, this JSON must be converted by the client to
      * match the expected `content_type` (e.g., transformed into an
      * `application/x-www-form-urlencoded` string) before sending the POST request.
-     * @return Returns the IssuerTokenPayload
+     * @return Returns the Object
      */
-    public IssuerTokenPayload getPayload() {
+    public Object getPayload() {
         return OptionalNullable.getFrom(payload);
     }
 
@@ -244,10 +244,10 @@ public class IssuerToken {
      * `call_method` is `http_post`. When present, this JSON must be converted by the client to
      * match the expected `content_type` (e.g., transformed into an
      * `application/x-www-form-urlencoded` string) before sending the POST request.
-     * @param payload Value for IssuerTokenPayload
+     * @param payload Value for Object
      */
     @JsonSetter("payload")
-    public void setPayload(IssuerTokenPayload payload) {
+    public void setPayload(Object payload) {
         this.payload = OptionalNullable.of(payload);
     }
 
@@ -528,7 +528,7 @@ public class IssuerToken {
         private IssuerTokenPaymentType paymentType;
         private OptionalNullable<String> issuerToken;
         private OptionalNullable<IssuerTokenCallMethod> callMethod;
-        private OptionalNullable<IssuerTokenPayload> payload;
+        private OptionalNullable<Object> payload;
         private OptionalNullable<String> accountId;
         private OptionalNullable<String> branchCode;
         private OptionalNullable<String> branchName;
@@ -601,10 +601,10 @@ public class IssuerToken {
 
         /**
          * Setter for payload.
-         * @param  payload  IssuerTokenPayload value for payload.
+         * @param  payload  Object value for payload.
          * @return Builder
          */
-        public Builder payload(IssuerTokenPayload payload) {
+        public Builder payload(Object payload) {
             this.payload = OptionalNullable.of(payload);
             return this;
         }

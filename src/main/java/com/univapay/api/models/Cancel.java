@@ -32,6 +32,7 @@ public class Cancel {
     private OptionalNullable<PaymentError> error;
     private GenericMetadata metadata;
     private ChargeMode mode;
+    private OptionalNullable<CancelReason> reason;
     private LocalDateTime createdOn;
     private LocalDateTime updatedOn;
     private AdditionalProperties<Object> additionalProperties = 
@@ -52,6 +53,7 @@ public class Cancel {
      * @param  error  PaymentError value for error.
      * @param  metadata  GenericMetadata value for metadata.
      * @param  mode  ChargeMode value for mode.
+     * @param  reason  CancelReason value for reason.
      * @param  createdOn  LocalDateTime value for createdOn.
      * @param  updatedOn  LocalDateTime value for updatedOn.
      */
@@ -63,6 +65,7 @@ public class Cancel {
             PaymentError error,
             GenericMetadata metadata,
             ChargeMode mode,
+            CancelReason reason,
             LocalDateTime createdOn,
             LocalDateTime updatedOn) {
         this.id = id;
@@ -72,6 +75,7 @@ public class Cancel {
         this.error = OptionalNullable.of(error);
         this.metadata = metadata;
         this.mode = mode;
+        this.reason = OptionalNullable.of(reason);
         this.createdOn = createdOn;
         this.updatedOn = updatedOn;
     }
@@ -85,13 +89,15 @@ public class Cancel {
      * @param  error  PaymentError value for error.
      * @param  metadata  GenericMetadata value for metadata.
      * @param  mode  ChargeMode value for mode.
+     * @param  reason  CancelReason value for reason.
      * @param  createdOn  LocalDateTime value for createdOn.
      * @param  updatedOn  LocalDateTime value for updatedOn.
      */
 
     protected Cancel(UUID id, UUID chargeId, UUID storeId, CancelStatus status,
             OptionalNullable<PaymentError> error, GenericMetadata metadata, ChargeMode mode,
-            LocalDateTime createdOn, LocalDateTime updatedOn) {
+            OptionalNullable<CancelReason> reason, LocalDateTime createdOn,
+            LocalDateTime updatedOn) {
         this.id = id;
         this.chargeId = chargeId;
         this.storeId = storeId;
@@ -99,6 +105,7 @@ public class Cancel {
         this.error = error;
         this.metadata = metadata;
         this.mode = mode;
+        this.reason = reason;
         this.createdOn = createdOn;
         this.updatedOn = updatedOn;
     }
@@ -228,7 +235,11 @@ public class Cancel {
 
     /**
      * Getter for Metadata.
-     * A free-form dictionary for custom metadata.
+     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
+     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
+     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * numbers may be returned as numbers, even when sent as strings, so read every value as
+     * `GenericMetadataValue`.
      * @return Returns the GenericMetadata
      */
     @JsonGetter("metadata")
@@ -239,7 +250,11 @@ public class Cancel {
 
     /**
      * Setter for Metadata.
-     * A free-form dictionary for custom metadata.
+     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
+     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
+     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * numbers may be returned as numbers, even when sent as strings, so read every value as
+     * `GenericMetadataValue`.
      * @param metadata Value for GenericMetadata
      */
     @JsonSetter("metadata")
@@ -266,6 +281,49 @@ public class Cancel {
     @JsonSetter("mode")
     public void setMode(ChargeMode mode) {
         this.mode = mode;
+    }
+
+    /**
+     * Internal Getter for Reason.
+     * Reason for the cancel, or `null` when none is recorded. Cancels created through the API have
+     * no reason.
+     * @return Returns the Internal CancelReason
+     */
+    @JsonGetter("reason")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonSerialize(using = OptionalNullable.Serializer.class)
+    protected OptionalNullable<CancelReason> internalGetReason() {
+        return this.reason;
+    }
+
+    /**
+     * Getter for Reason.
+     * Reason for the cancel, or `null` when none is recorded. Cancels created through the API have
+     * no reason.
+     * @return Returns the CancelReason
+     */
+    public CancelReason getReason() {
+        return OptionalNullable.getFrom(reason);
+    }
+
+    /**
+     * Setter for Reason.
+     * Reason for the cancel, or `null` when none is recorded. Cancels created through the API have
+     * no reason.
+     * @param reason Value for CancelReason
+     */
+    @JsonSetter("reason")
+    public void setReason(CancelReason reason) {
+        this.reason = OptionalNullable.of(reason);
+    }
+
+    /**
+     * UnSetter for Reason.
+     * Reason for the cancel, or `null` when none is recorded. Cancels created through the API have
+     * no reason.
+     */
+    public void unsetReason() {
+        reason = null;
     }
 
     /**
@@ -354,8 +412,8 @@ public class Cancel {
     public String toString() {
         return "Cancel [" + "id=" + id + ", chargeId=" + chargeId + ", storeId=" + storeId
                 + ", status=" + status + ", error=" + error + ", metadata=" + metadata + ", mode="
-                + mode + ", createdOn=" + createdOn + ", updatedOn=" + updatedOn
-                + ", additionalProperties=" + additionalProperties + "]";
+                + mode + ", reason=" + reason + ", createdOn=" + createdOn + ", updatedOn="
+                + updatedOn + ", additionalProperties=" + additionalProperties + "]";
     }
 
     /**
@@ -374,6 +432,7 @@ public class Cancel {
                 .createdOn(getCreatedOn())
                 .updatedOn(getUpdatedOn());
         builder.error = internalGetError();
+        builder.reason = internalGetReason();
         builder.additionalProperties = additionalProperties;
         return builder;
     }
@@ -389,6 +448,7 @@ public class Cancel {
         private OptionalNullable<PaymentError> error;
         private GenericMetadata metadata;
         private ChargeMode mode;
+        private OptionalNullable<CancelReason> reason;
         private LocalDateTime createdOn;
         private LocalDateTime updatedOn;
         private AdditionalProperties<Object> additionalProperties =
@@ -476,6 +536,25 @@ public class Cancel {
         }
 
         /**
+         * Setter for reason.
+         * @param  reason  CancelReason value for reason.
+         * @return Builder
+         */
+        public Builder reason(CancelReason reason) {
+            this.reason = OptionalNullable.of(reason);
+            return this;
+        }
+
+        /**
+         * UnSetter for reason.
+         * @return Builder
+         */
+        public Builder unsetReason() {
+            reason = null;
+            return this;
+        }
+
+        /**
          * Setter for createdOn.
          * @param  createdOn  LocalDateTime value for createdOn.
          * @return Builder
@@ -512,8 +591,8 @@ public class Cancel {
          */
         public Cancel build() {
             Cancel model =
-                    new Cancel(id, chargeId, storeId, status, error, metadata, mode, createdOn,
-                            updatedOn);
+                    new Cancel(id, chargeId, storeId, status, error, metadata, mode, reason,
+                            createdOn, updatedOn);
             model.additionalProperties = additionalProperties;
             return model;
         }

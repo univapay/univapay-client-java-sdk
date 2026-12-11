@@ -21,9 +21,9 @@ import java.util.Map;
  * This is a model class for GenericMetadata type.
  */
 public class GenericMetadata {
-    private String orderId;
-    private String univapayName;
-    private String univapayPhoneNumber;
+    private GenericMetadataValue orderId;
+    private GenericMetadataValue univapayName;
+    private GenericMetadataValue univapayPhoneNumber;
     private AdditionalProperties<GenericMetadataValue> additionalProperties = 
             new AdditionalProperties<GenericMetadataValue>(this.getClass());
 
@@ -35,14 +35,14 @@ public class GenericMetadata {
 
     /**
      * Initialization constructor.
-     * @param  orderId  String value for orderId.
-     * @param  univapayName  String value for univapayName.
-     * @param  univapayPhoneNumber  String value for univapayPhoneNumber.
+     * @param  orderId  GenericMetadataValue value for orderId.
+     * @param  univapayName  GenericMetadataValue value for univapayName.
+     * @param  univapayPhoneNumber  GenericMetadataValue value for univapayPhoneNumber.
      */
     public GenericMetadata(
-            String orderId,
-            String univapayName,
-            String univapayPhoneNumber) {
+            GenericMetadataValue orderId,
+            GenericMetadataValue univapayName,
+            GenericMetadataValue univapayPhoneNumber) {
         this.orderId = orderId;
         this.univapayName = univapayName;
         this.univapayPhoneNumber = univapayPhoneNumber;
@@ -50,64 +50,76 @@ public class GenericMetadata {
 
     /**
      * Getter for OrderId.
-     * Example of a custom metadata key.
-     * @return Returns the String
+     * Allowed values for metadata properties. Values may be a string, number, boolean, null, or an
+     * array of any of the above — but not a nested object; the server rejects metadata whose direct
+     * property values are JSON objects.
+     * @return Returns the GenericMetadataValue
      */
     @JsonGetter("order_id")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getOrderId() {
+    public GenericMetadataValue getOrderId() {
         return orderId;
     }
 
     /**
      * Setter for OrderId.
-     * Example of a custom metadata key.
-     * @param orderId Value for String
+     * Allowed values for metadata properties. Values may be a string, number, boolean, null, or an
+     * array of any of the above — but not a nested object; the server rejects metadata whose direct
+     * property values are JSON objects.
+     * @param orderId Value for GenericMetadataValue
      */
     @JsonSetter("order_id")
-    public void setOrderId(String orderId) {
+    public void setOrderId(GenericMetadataValue orderId) {
         this.orderId = orderId;
     }
 
     /**
      * Getter for UnivapayName.
-     * Consumer name passed to payment processors that require it (e.g., konbini, bank transfer).
-     * @return Returns the String
+     * Allowed values for metadata properties. Values may be a string, number, boolean, null, or an
+     * array of any of the above — but not a nested object; the server rejects metadata whose direct
+     * property values are JSON objects.
+     * @return Returns the GenericMetadataValue
      */
     @JsonGetter("univapay-name")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getUnivapayName() {
+    public GenericMetadataValue getUnivapayName() {
         return univapayName;
     }
 
     /**
      * Setter for UnivapayName.
-     * Consumer name passed to payment processors that require it (e.g., konbini, bank transfer).
-     * @param univapayName Value for String
+     * Allowed values for metadata properties. Values may be a string, number, boolean, null, or an
+     * array of any of the above — but not a nested object; the server rejects metadata whose direct
+     * property values are JSON objects.
+     * @param univapayName Value for GenericMetadataValue
      */
     @JsonSetter("univapay-name")
-    public void setUnivapayName(String univapayName) {
+    public void setUnivapayName(GenericMetadataValue univapayName) {
         this.univapayName = univapayName;
     }
 
     /**
      * Getter for UnivapayPhoneNumber.
-     * Consumer phone number passed to payment processors that require it.
-     * @return Returns the String
+     * Allowed values for metadata properties. Values may be a string, number, boolean, null, or an
+     * array of any of the above — but not a nested object; the server rejects metadata whose direct
+     * property values are JSON objects.
+     * @return Returns the GenericMetadataValue
      */
     @JsonGetter("univapay-phone-number")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getUnivapayPhoneNumber() {
+    public GenericMetadataValue getUnivapayPhoneNumber() {
         return univapayPhoneNumber;
     }
 
     /**
      * Setter for UnivapayPhoneNumber.
-     * Consumer phone number passed to payment processors that require it.
-     * @param univapayPhoneNumber Value for String
+     * Allowed values for metadata properties. Values may be a string, number, boolean, null, or an
+     * array of any of the above — but not a nested object; the server rejects metadata whose direct
+     * property values are JSON objects.
+     * @param univapayPhoneNumber Value for GenericMetadataValue
      */
     @JsonSetter("univapay-phone-number")
-    public void setUnivapayPhoneNumber(String univapayPhoneNumber) {
+    public void setUnivapayPhoneNumber(GenericMetadataValue univapayPhoneNumber) {
         this.univapayPhoneNumber = univapayPhoneNumber;
     }
 
@@ -173,9 +185,9 @@ public class GenericMetadata {
      * Class to build instances of {@link GenericMetadata}.
      */
     public static class Builder {
-        private String orderId;
-        private String univapayName;
-        private String univapayPhoneNumber;
+        private GenericMetadataValue orderId;
+        private GenericMetadataValue univapayName;
+        private GenericMetadataValue univapayPhoneNumber;
         private AdditionalProperties<GenericMetadataValue> additionalProperties =
                 new AdditionalProperties<GenericMetadataValue>();
 
@@ -183,30 +195,30 @@ public class GenericMetadata {
 
         /**
          * Setter for orderId.
-         * @param  orderId  String value for orderId.
+         * @param  orderId  GenericMetadataValue value for orderId.
          * @return Builder
          */
-        public Builder orderId(String orderId) {
+        public Builder orderId(GenericMetadataValue orderId) {
             this.orderId = orderId;
             return this;
         }
 
         /**
          * Setter for univapayName.
-         * @param  univapayName  String value for univapayName.
+         * @param  univapayName  GenericMetadataValue value for univapayName.
          * @return Builder
          */
-        public Builder univapayName(String univapayName) {
+        public Builder univapayName(GenericMetadataValue univapayName) {
             this.univapayName = univapayName;
             return this;
         }
 
         /**
          * Setter for univapayPhoneNumber.
-         * @param  univapayPhoneNumber  String value for univapayPhoneNumber.
+         * @param  univapayPhoneNumber  GenericMetadataValue value for univapayPhoneNumber.
          * @return Builder
          */
-        public Builder univapayPhoneNumber(String univapayPhoneNumber) {
+        public Builder univapayPhoneNumber(GenericMetadataValue univapayPhoneNumber) {
             this.univapayPhoneNumber = univapayPhoneNumber;
             return this;
         }
