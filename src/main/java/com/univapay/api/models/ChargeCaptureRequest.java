@@ -45,9 +45,7 @@ public class ChargeCaptureRequest {
     /**
      * Getter for Amount.
      * The amount to capture. Must be less than or equal to the authorized amount. If omitted, the
-     * full outstanding authorized amount is captured. An amount lower than the authorized amount is
-     * a partial capture and is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` where partial capture is
-     * not enabled.
+     * full outstanding authorized amount is captured.
      * @return Returns the Integer
      */
     @JsonGetter("amount")
@@ -59,9 +57,7 @@ public class ChargeCaptureRequest {
     /**
      * Setter for Amount.
      * The amount to capture. Must be less than or equal to the authorized amount. If omitted, the
-     * full outstanding authorized amount is captured. An amount lower than the authorized amount is
-     * a partial capture and is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` where partial capture is
-     * not enabled.
+     * full outstanding authorized amount is captured.
      * @param amount Value for Integer
      */
     @JsonSetter("amount")

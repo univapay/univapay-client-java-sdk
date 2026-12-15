@@ -64,9 +64,7 @@ public class RefundUpdateRequest {
 
     /**
      * Getter for Metadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @return Returns the GenericMetadata
@@ -79,9 +77,7 @@ public class RefundUpdateRequest {
 
     /**
      * Setter for Metadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @param metadata Value for GenericMetadata

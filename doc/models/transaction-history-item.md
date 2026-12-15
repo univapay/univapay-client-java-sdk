@@ -21,7 +21,7 @@ A single charge or refund row in the merchant's transaction history.
 | `AmountFormatted` | `Double` | Optional | Amount, formatted per the currency's display scale. | Double getAmountFormatted() | setAmountFormatted(Double amountFormatted) |
 | `Type` | [`TransactionHistoryType`](../../doc/models/transaction-history-type.md) | Optional | Whether this row represents a charge or a refund. | TransactionHistoryType getType() | setType(TransactionHistoryType type) |
 | `Status` | [`TransactionHistoryStatus`](../../doc/models/transaction-history-status.md) | Optional | Status of the underlying resource. Charge rows use the full set of values; refund rows only ever report `pending`, `successful`, `failed`, or `error`. | TransactionHistoryStatus getStatus() | setStatus(TransactionHistoryStatus status) |
-| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. | GenericMetadata getMetadata() | setMetadata(GenericMetadata metadata) |
+| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. | GenericMetadata getMetadata() | setMetadata(GenericMetadata metadata) |
 | `CreatedOn` | `LocalDateTime` | Optional | Timestamp when the underlying resource was created. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
 | `Mode` | [`TransactionHistoryMode`](../../doc/models/transaction-history-mode.md) | Optional | Environment mode: `live` and `test` reflect the credential used to authenticate, while `live_test` is reserved for privileged callers testing against live-mode data. | TransactionHistoryMode getMode() | setMode(TransactionHistoryMode mode) |
 | `MerchantName` | `String` | Optional | Merchant display name. | String getMerchantName() | setMerchantName(String merchantName) |
@@ -47,7 +47,6 @@ import com.univapay.api.models.TransactionHistoryMode;
 import com.univapay.api.models.TransactionHistoryPaymentType;
 import com.univapay.api.models.TransactionHistoryRefund;
 import com.univapay.api.models.TransactionHistoryRefundStatus;
-import com.univapay.api.models.TransactionHistoryServiceProvider;
 import com.univapay.api.models.TransactionHistoryStatus;
 import com.univapay.api.models.TransactionHistoryType;
 import com.univapay.api.models.TransactionHistoryUserData;
@@ -92,7 +91,7 @@ TransactionHistoryItem transactionHistoryItem = new TransactionHistoryItem.Build
         .customerName("customer_name8")
         .brand("visa")
         .gateway("test")
-        .serviceProvider(TransactionHistoryServiceProvider.CREDIT)
+        .serviceProvider("credit")
         .refunds(Arrays.asList(
             new TransactionHistoryRefund.Builder()
                 .refundId(UUID.fromString("11ef0000-0000-4000-8000-000000000010"))

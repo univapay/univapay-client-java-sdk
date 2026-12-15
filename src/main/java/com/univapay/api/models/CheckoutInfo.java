@@ -208,8 +208,8 @@ public class CheckoutInfo {
     /**
      * Getter for RecurringTokenPrivilege.
      * Level of recurring-charge privilege granted to transaction tokens created under this store:
-     * `none` disallows recurring use, `bounded` allows a limited number of recurring charges, and
-     * `infinite` allows unlimited recurring charges.
+     * `none` disallows recurring use, `bounded` allows a recurring token to be charged once per
+     * period (the token's `usage_limit`), and `infinite` allows unlimited recurring charges.
      * @return Returns the CheckoutRecurringTokenPrivilege
      */
     @JsonGetter("recurring_token_privilege")
@@ -221,8 +221,8 @@ public class CheckoutInfo {
     /**
      * Setter for RecurringTokenPrivilege.
      * Level of recurring-charge privilege granted to transaction tokens created under this store:
-     * `none` disallows recurring use, `bounded` allows a limited number of recurring charges, and
-     * `infinite` allows unlimited recurring charges.
+     * `none` disallows recurring use, `bounded` allows a recurring token to be charged once per
+     * period (the token's `usage_limit`), and `infinite` allows unlimited recurring charges.
      * @param recurringTokenPrivilege Value for CheckoutRecurringTokenPrivilege
      */
     @JsonSetter("recurring_token_privilege")

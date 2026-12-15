@@ -13,9 +13,7 @@ import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import io.apimatic.core.types.AdditionalProperties;
-import io.apimatic.core.types.OptionalNullable;
 import io.apimatic.core.utilities.ConversionHelper;
 import java.util.Map;
 
@@ -27,7 +25,7 @@ public class TokenCreateCardData {
     private String cardNumber;
     private String expMonth;
     private String expYear;
-    private OptionalNullable<String> cvv;
+    private String cvv;
     private String line1;
     private String line2;
     private String state;
@@ -48,10 +46,10 @@ public class TokenCreateCardData {
 
     /**
      * Initialization constructor.
+     * @param  cardholder  String value for cardholder.
      * @param  cardNumber  String value for cardNumber.
      * @param  expMonth  String value for expMonth.
      * @param  expYear  String value for expYear.
-     * @param  cardholder  String value for cardholder.
      * @param  cvv  String value for cvv.
      * @param  line1  String value for line1.
      * @param  line2  String value for line2.
@@ -64,10 +62,10 @@ public class TokenCreateCardData {
      * @param  threeDs  TokenCreateCardDataThreeDs value for threeDs.
      */
     public TokenCreateCardData(
+            String cardholder,
             String cardNumber,
             String expMonth,
             String expYear,
-            String cardholder,
             String cvv,
             String line1,
             String line2,
@@ -77,45 +75,6 @@ public class TokenCreateCardData {
             String zip,
             TokenCreatePhoneNumber phoneNumber,
             TokenCreateCardDataCvvAuthorize cvvAuthorize,
-            TokenCreateCardDataThreeDs threeDs) {
-        this.cardholder = cardholder;
-        this.cardNumber = cardNumber;
-        this.expMonth = expMonth;
-        this.expYear = expYear;
-        this.cvv = OptionalNullable.of(cvv);
-        this.line1 = line1;
-        this.line2 = line2;
-        this.state = state;
-        this.city = city;
-        this.country = country;
-        this.zip = zip;
-        this.phoneNumber = phoneNumber;
-        this.cvvAuthorize = cvvAuthorize;
-        this.threeDs = threeDs;
-    }
-
-    /**
-     * Initialization constructor.
-     * @param  cardNumber  String value for cardNumber.
-     * @param  expMonth  String value for expMonth.
-     * @param  expYear  String value for expYear.
-     * @param  cardholder  String value for cardholder.
-     * @param  cvv  String value for cvv.
-     * @param  line1  String value for line1.
-     * @param  line2  String value for line2.
-     * @param  state  String value for state.
-     * @param  city  String value for city.
-     * @param  country  String value for country.
-     * @param  zip  String value for zip.
-     * @param  phoneNumber  TokenCreatePhoneNumber value for phoneNumber.
-     * @param  cvvAuthorize  TokenCreateCardDataCvvAuthorize value for cvvAuthorize.
-     * @param  threeDs  TokenCreateCardDataThreeDs value for threeDs.
-     */
-
-    protected TokenCreateCardData(String cardNumber, String expMonth, String expYear,
-            String cardholder, OptionalNullable<String> cvv, String line1, String line2,
-            String state, String city, String country, String zip,
-            TokenCreatePhoneNumber phoneNumber, TokenCreateCardDataCvvAuthorize cvvAuthorize,
             TokenCreateCardDataThreeDs threeDs) {
         this.cardholder = cardholder;
         this.cardNumber = cardNumber;
@@ -135,18 +94,21 @@ public class TokenCreateCardData {
 
     /**
      * Initialization constructor.
+     * @param  cardholder  String value for cardholder.
      * @param  cardNumber  String value for cardNumber.
      * @param  expMonth  String value for expMonth.
      * @param  expYear  String value for expYear.
+     * @param  cvv  String value for cvv.
      */
     @JsonCreator
     protected TokenCreateCardData(
+            @JsonProperty("cardholder") String cardholder,
             @JsonProperty("card_number") String cardNumber,
             @JsonProperty("exp_month") String expMonth,
-            @JsonProperty("exp_year") String expYear) {
-        this(cardNumber, expMonth, expYear, null, OptionalNullable.of(null), null, null, null, null,
-                null, null, null, null, null);
-        unsetCvv();
+            @JsonProperty("exp_year") String expYear,
+            @JsonProperty("cvv") String cvv) {
+        this(cardholder, cardNumber, expMonth, expYear, cvv, null, null, null, null, null, null,
+                null, null, null);
     }
 
     /**
@@ -155,7 +117,6 @@ public class TokenCreateCardData {
      * @return Returns the String
      */
     @JsonGetter("cardholder")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     public String getCardholder() {
         return cardholder;
     }
@@ -231,42 +192,23 @@ public class TokenCreateCardData {
     }
 
     /**
-     * Internal Getter for Cvv.
-     * Card security code.
-     * @return Returns the Internal String
-     */
-    @JsonGetter("cvv")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonSerialize(using = OptionalNullable.Serializer.class)
-    protected OptionalNullable<String> internalGetCvv() {
-        return this.cvv;
-    }
-
-    /**
      * Getter for Cvv.
-     * Card security code.
+     * Card security code. Required unless the store's `allow_empty_cvv` setting is enabled.
      * @return Returns the String
      */
+    @JsonGetter("cvv")
     public String getCvv() {
-        return OptionalNullable.getFrom(cvv);
+        return cvv;
     }
 
     /**
      * Setter for Cvv.
-     * Card security code.
+     * Card security code. Required unless the store's `allow_empty_cvv` setting is enabled.
      * @param cvv Value for String
      */
     @JsonSetter("cvv")
     public void setCvv(String cvv) {
-        this.cvv = OptionalNullable.of(cvv);
-    }
-
-    /**
-     * UnSetter for Cvv.
-     * Card security code.
-     */
-    public void unsetCvv() {
-        cvv = null;
+        this.cvv = cvv;
     }
 
     /**
@@ -496,12 +438,12 @@ public class TokenCreateCardData {
      */
     @Override
     public String toString() {
-        return "TokenCreateCardData [" + "cardNumber=" + cardNumber + ", expMonth=" + expMonth
-                + ", expYear=" + expYear + ", cardholder=" + cardholder + ", cvv=" + cvv
-                + ", line1=" + line1 + ", line2=" + line2 + ", state=" + state + ", city=" + city
-                + ", country=" + country + ", zip=" + zip + ", phoneNumber=" + phoneNumber
-                + ", cvvAuthorize=" + cvvAuthorize + ", threeDs=" + threeDs
-                + ", additionalProperties=" + additionalProperties + "]";
+        return "TokenCreateCardData [" + "cardholder=" + cardholder + ", cardNumber=" + cardNumber
+                + ", expMonth=" + expMonth + ", expYear=" + expYear + ", cvv=" + cvv + ", line1="
+                + line1 + ", line2=" + line2 + ", state=" + state + ", city=" + city + ", country="
+                + country + ", zip=" + zip + ", phoneNumber=" + phoneNumber + ", cvvAuthorize="
+                + cvvAuthorize + ", threeDs=" + threeDs + ", additionalProperties="
+                + additionalProperties + "]";
     }
 
     /**
@@ -510,8 +452,7 @@ public class TokenCreateCardData {
      * @return a new {@link TokenCreateCardData.Builder} object
      */
     public Builder toBuilder() {
-        Builder builder = new Builder(cardNumber, expMonth, expYear)
-                .cardholder(getCardholder())
+        Builder builder = new Builder(cardholder, cardNumber, expMonth, expYear, cvv)
                 .line1(getLine1())
                 .line2(getLine2())
                 .state(getState())
@@ -521,7 +462,6 @@ public class TokenCreateCardData {
                 .phoneNumber(getPhoneNumber())
                 .cvvAuthorize(getCvvAuthorize())
                 .threeDs(getThreeDs());
-        builder.cvv = internalGetCvv();
         builder.additionalProperties = additionalProperties;
         return builder;
     }
@@ -530,11 +470,11 @@ public class TokenCreateCardData {
      * Class to build instances of {@link TokenCreateCardData}.
      */
     public static class Builder {
+        private String cardholder;
         private String cardNumber;
         private String expMonth;
         private String expYear;
-        private String cardholder;
-        private OptionalNullable<String> cvv;
+        private String cvv;
         private String line1;
         private String line2;
         private String state;
@@ -555,14 +495,29 @@ public class TokenCreateCardData {
 
         /**
          * Initialization constructor.
+         * @param  cardholder  String value for cardholder.
          * @param  cardNumber  String value for cardNumber.
          * @param  expMonth  String value for expMonth.
          * @param  expYear  String value for expYear.
+         * @param  cvv  String value for cvv.
          */
-        public Builder(String cardNumber, String expMonth, String expYear) {
+        public Builder(String cardholder, String cardNumber, String expMonth, String expYear,
+                String cvv) {
+            this.cardholder = cardholder;
             this.cardNumber = cardNumber;
             this.expMonth = expMonth;
             this.expYear = expYear;
+            this.cvv = cvv;
+        }
+
+        /**
+         * Setter for cardholder.
+         * @param  cardholder  String value for cardholder.
+         * @return Builder
+         */
+        public Builder cardholder(String cardholder) {
+            this.cardholder = cardholder;
+            return this;
         }
 
         /**
@@ -596,31 +551,12 @@ public class TokenCreateCardData {
         }
 
         /**
-         * Setter for cardholder.
-         * @param  cardholder  String value for cardholder.
-         * @return Builder
-         */
-        public Builder cardholder(String cardholder) {
-            this.cardholder = cardholder;
-            return this;
-        }
-
-        /**
          * Setter for cvv.
          * @param  cvv  String value for cvv.
          * @return Builder
          */
         public Builder cvv(String cvv) {
-            this.cvv = OptionalNullable.of(cvv);
-            return this;
-        }
-
-        /**
-         * UnSetter for cvv.
-         * @return Builder
-         */
-        public Builder unsetCvv() {
-            cvv = null;
+            this.cvv = cvv;
             return this;
         }
 
@@ -731,7 +667,7 @@ public class TokenCreateCardData {
          */
         public TokenCreateCardData build() {
             TokenCreateCardData model =
-                    new TokenCreateCardData(cardNumber, expMonth, expYear, cardholder, cvv, line1,
+                    new TokenCreateCardData(cardholder, cardNumber, expMonth, expYear, cvv, line1,
                             line2, state, city, country, zip, phoneNumber, cvvAuthorize, threeDs);
             model.additionalProperties = additionalProperties;
             return model;

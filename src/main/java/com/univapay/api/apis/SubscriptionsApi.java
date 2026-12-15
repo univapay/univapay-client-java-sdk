@@ -58,9 +58,8 @@ public final class SubscriptionsApi extends BaseApi {
      * Creates a new subscription. The token's payment method must be allowed for the subscription:
      * with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise
      * `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
-     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
-     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
-     * `PAYMENT_TYPE_NOT_ALLOWED`.
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens
+     * are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
      *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
      * @param  body  Optional parameter: Create Subscription request
@@ -78,9 +77,8 @@ public final class SubscriptionsApi extends BaseApi {
      * Creates a new subscription. The token's payment method must be allowed for the subscription:
      * with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise
      * `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
-     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
-     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
-     * `PAYMENT_TYPE_NOT_ALLOWED`.
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens
+     * are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
      *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
      * @param  body  Optional parameter: Create Subscription request
@@ -284,6 +282,9 @@ public final class SubscriptionsApi extends BaseApi {
      * Simulates the payment schedule that a subscription would follow, without creating a live
      * subscription or a transaction token. Returns a bare array of the scheduled payments that
      * would result from the given amount, currency, period (or cyclical period), and plan settings.
+     * Requires a store application token: the store is taken from the token, not the URL. Merchant
+     * application tokens are rejected with `403 INVALID_PERMISSIONS`; use the store-scoped Simulate
+     * Subscription Plan endpoint (`POST /stores/{storeId}/subscriptions/simulate_plan`) instead.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
      *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
      * @param  body  Optional parameter: Subscription Plan Simulation request
@@ -301,6 +302,9 @@ public final class SubscriptionsApi extends BaseApi {
      * Simulates the payment schedule that a subscription would follow, without creating a live
      * subscription or a transaction token. Returns a bare array of the scheduled payments that
      * would result from the given amount, currency, period (or cyclical period), and plan settings.
+     * Requires a store application token: the store is taken from the token, not the URL. Merchant
+     * application tokens are rejected with `403 INVALID_PERMISSIONS`; use the store-scoped Simulate
+     * Subscription Plan endpoint (`POST /stores/{storeId}/subscriptions/simulate_plan`) instead.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
      *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
      * @param  body  Optional parameter: Subscription Plan Simulation request
@@ -1128,9 +1132,8 @@ public final class SubscriptionsApi extends BaseApi {
     }
 
     /**
-     * Updates properties of a specific scheduled payment for a subscription. Can be used to change
-     * the due date when permitted, mark the payment as paid, schedule a termination status, or set
-     * a retry interval.
+     * Updates properties of a specific scheduled payment for a subscription. Can be used to mark
+     * the payment as paid, schedule a termination status, or set a retry interval.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  subscriptionId  Required parameter: The unique identifier of the subscription.
      * @param  paymentId  Required parameter: The unique identifier of the scheduled payment of a
@@ -1154,9 +1157,8 @@ public final class SubscriptionsApi extends BaseApi {
     }
 
     /**
-     * Updates properties of a specific scheduled payment for a subscription. Can be used to change
-     * the due date when permitted, mark the payment as paid, schedule a termination status, or set
-     * a retry interval.
+     * Updates properties of a specific scheduled payment for a subscription. Can be used to mark
+     * the payment as paid, schedule a termination status, or set a retry interval.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  subscriptionId  Required parameter: The unique identifier of the subscription.
      * @param  paymentId  Required parameter: The unique identifier of the scheduled payment of a
@@ -1818,9 +1820,8 @@ public final class SubscriptionsApi extends BaseApi {
      * are not accepted; use a recurring or subscription token. The token's payment method must be
      * allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be
      * one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
-     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
-     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
-     * `PAYMENT_TYPE_NOT_ALLOWED`.
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens
+     * are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  subscriptionId  Required parameter: The unique identifier of the subscription.
      * @param  body  Required parameter: Request payload for replacing a subscription payment token.
@@ -1846,9 +1847,8 @@ public final class SubscriptionsApi extends BaseApi {
      * are not accepted; use a recurring or subscription token. The token's payment method must be
      * allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be
      * one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
-     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple
-     * Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with
-     * `PAYMENT_TYPE_NOT_ALLOWED`.
+     * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card and Paidy tokens
+     * are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  subscriptionId  Required parameter: The unique identifier of the subscription.
      * @param  body  Required parameter: Request payload for replacing a subscription payment token.

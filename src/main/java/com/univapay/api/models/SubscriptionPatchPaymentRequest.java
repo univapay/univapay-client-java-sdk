@@ -11,20 +11,16 @@ import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.univapay.api.DateTimeHelper;
 import io.apimatic.core.types.AdditionalProperties;
 import io.apimatic.core.types.OptionalNullable;
 import io.apimatic.core.utilities.ConversionHelper;
-import java.time.LocalDate;
 import java.util.Map;
 
 /**
  * This is a model class for SubscriptionPatchPaymentRequest type.
  */
 public class SubscriptionPatchPaymentRequest {
-    private LocalDate dueDate;
     private Boolean isPaid;
     private OptionalNullable<SubscriptionTerminateWithStatus> terminateWithStatus;
     private OptionalNullable<String> retryInterval;
@@ -39,17 +35,14 @@ public class SubscriptionPatchPaymentRequest {
 
     /**
      * Initialization constructor.
-     * @param  dueDate  LocalDate value for dueDate.
      * @param  isPaid  Boolean value for isPaid.
      * @param  terminateWithStatus  SubscriptionTerminateWithStatus value for terminateWithStatus.
      * @param  retryInterval  String value for retryInterval.
      */
     public SubscriptionPatchPaymentRequest(
-            LocalDate dueDate,
             Boolean isPaid,
             SubscriptionTerminateWithStatus terminateWithStatus,
             String retryInterval) {
-        this.dueDate = dueDate;
         this.isPaid = isPaid;
         this.terminateWithStatus = OptionalNullable.of(terminateWithStatus);
         this.retryInterval = OptionalNullable.of(retryInterval);
@@ -57,44 +50,17 @@ public class SubscriptionPatchPaymentRequest {
 
     /**
      * Initialization constructor.
-     * @param  dueDate  LocalDate value for dueDate.
      * @param  isPaid  Boolean value for isPaid.
      * @param  terminateWithStatus  SubscriptionTerminateWithStatus value for terminateWithStatus.
      * @param  retryInterval  String value for retryInterval.
      */
 
-    protected SubscriptionPatchPaymentRequest(LocalDate dueDate, Boolean isPaid,
+    protected SubscriptionPatchPaymentRequest(Boolean isPaid,
             OptionalNullable<SubscriptionTerminateWithStatus> terminateWithStatus,
             OptionalNullable<String> retryInterval) {
-        this.dueDate = dueDate;
         this.isPaid = isPaid;
         this.terminateWithStatus = terminateWithStatus;
         this.retryInterval = retryInterval;
-    }
-
-    /**
-     * Getter for DueDate.
-     * New due date for this payment (YYYY-MM-DD). Only available to merchants with permission to
-     * edit payment dates.
-     * @return Returns the LocalDate
-     */
-    @JsonGetter("due_date")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonSerialize(using = DateTimeHelper.SimpleDateSerializer.class)
-    public LocalDate getDueDate() {
-        return dueDate;
-    }
-
-    /**
-     * Setter for DueDate.
-     * New due date for this payment (YYYY-MM-DD). Only available to merchants with permission to
-     * edit payment dates.
-     * @param dueDate Value for LocalDate
-     */
-    @JsonSetter("due_date")
-    @JsonDeserialize(using = DateTimeHelper.SimpleDateDeserializer.class)
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
     }
 
     /**
@@ -244,9 +210,9 @@ public class SubscriptionPatchPaymentRequest {
      */
     @Override
     public String toString() {
-        return "SubscriptionPatchPaymentRequest [" + "dueDate=" + dueDate + ", isPaid=" + isPaid
-                + ", terminateWithStatus=" + terminateWithStatus + ", retryInterval="
-                + retryInterval + ", additionalProperties=" + additionalProperties + "]";
+        return "SubscriptionPatchPaymentRequest [" + "isPaid=" + isPaid + ", terminateWithStatus="
+                + terminateWithStatus + ", retryInterval=" + retryInterval
+                + ", additionalProperties=" + additionalProperties + "]";
     }
 
     /**
@@ -256,7 +222,6 @@ public class SubscriptionPatchPaymentRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder()
-                .dueDate(getDueDate())
                 .isPaid(getIsPaid());
         builder.terminateWithStatus = internalGetTerminateWithStatus();
         builder.retryInterval = internalGetRetryInterval();
@@ -268,7 +233,6 @@ public class SubscriptionPatchPaymentRequest {
      * Class to build instances of {@link SubscriptionPatchPaymentRequest}.
      */
     public static class Builder {
-        private LocalDate dueDate;
         private Boolean isPaid;
         private OptionalNullable<SubscriptionTerminateWithStatus> terminateWithStatus;
         private OptionalNullable<String> retryInterval;
@@ -276,16 +240,6 @@ public class SubscriptionPatchPaymentRequest {
                 new AdditionalProperties<Object>();
 
 
-
-        /**
-         * Setter for dueDate.
-         * @param  dueDate  LocalDate value for dueDate.
-         * @return Builder
-         */
-        public Builder dueDate(LocalDate dueDate) {
-            this.dueDate = dueDate;
-            return this;
-        }
 
         /**
          * Setter for isPaid.
@@ -353,8 +307,7 @@ public class SubscriptionPatchPaymentRequest {
          */
         public SubscriptionPatchPaymentRequest build() {
             SubscriptionPatchPaymentRequest model =
-                    new SubscriptionPatchPaymentRequest(dueDate, isPaid, terminateWithStatus,
-                            retryInterval);
+                    new SubscriptionPatchPaymentRequest(isPaid, terminateWithStatus, retryInterval);
             model.additionalProperties = additionalProperties;
             return model;
         }

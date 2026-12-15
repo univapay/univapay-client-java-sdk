@@ -24,7 +24,6 @@ public class TokenCreateBankTransferData {
     private String brand;
     private String expirationPeriod;
     private String expirationTimeShift;
-    private String name;
     private AdditionalProperties<Object> additionalProperties = 
             new AdditionalProperties<Object>(this.getClass());
 
@@ -39,17 +38,14 @@ public class TokenCreateBankTransferData {
      * @param  brand  String value for brand.
      * @param  expirationPeriod  String value for expirationPeriod.
      * @param  expirationTimeShift  String value for expirationTimeShift.
-     * @param  name  String value for name.
      */
     public TokenCreateBankTransferData(
             String brand,
             String expirationPeriod,
-            String expirationTimeShift,
-            String name) {
+            String expirationTimeShift) {
         this.brand = brand;
         this.expirationPeriod = expirationPeriod;
         this.expirationTimeShift = expirationTimeShift;
-        this.name = name;
     }
 
     /**
@@ -59,7 +55,7 @@ public class TokenCreateBankTransferData {
     @JsonCreator
     protected TokenCreateBankTransferData(
             @JsonProperty("brand") String brand) {
-        this(brand, null, null, null);
+        this(brand, null, null);
     }
 
     /**
@@ -127,27 +123,6 @@ public class TokenCreateBankTransferData {
     }
 
     /**
-     * Getter for Name.
-     * The name of the customer initiating the transfer.
-     * @return Returns the String
-     */
-    @JsonGetter("name")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Setter for Name.
-     * The name of the customer initiating the transfer.
-     * @param name Value for String
-     */
-    @JsonSetter("name")
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
      * Hidden method for the serialization of additional properties.
      * @return The map of additionally set properties.
      */
@@ -186,8 +161,8 @@ public class TokenCreateBankTransferData {
     @Override
     public String toString() {
         return "TokenCreateBankTransferData [" + "brand=" + brand + ", expirationPeriod="
-                + expirationPeriod + ", expirationTimeShift=" + expirationTimeShift + ", name="
-                + name + ", additionalProperties=" + additionalProperties + "]";
+                + expirationPeriod + ", expirationTimeShift=" + expirationTimeShift
+                + ", additionalProperties=" + additionalProperties + "]";
     }
 
     /**
@@ -198,8 +173,7 @@ public class TokenCreateBankTransferData {
     public Builder toBuilder() {
         Builder builder = new Builder(brand)
                 .expirationPeriod(getExpirationPeriod())
-                .expirationTimeShift(getExpirationTimeShift())
-                .name(getName());
+                .expirationTimeShift(getExpirationTimeShift());
         builder.additionalProperties = additionalProperties;
         return builder;
     }
@@ -211,7 +185,6 @@ public class TokenCreateBankTransferData {
         private String brand;
         private String expirationPeriod;
         private String expirationTimeShift;
-        private String name;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
 
@@ -260,16 +233,6 @@ public class TokenCreateBankTransferData {
         }
 
         /**
-         * Setter for name.
-         * @param  name  String value for name.
-         * @return Builder
-         */
-        public Builder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        /**
          * Setter for additional property that are not in model fields.
          * @param name The name of the additional property.
          * @param value The Object value of the additional property.
@@ -286,8 +249,7 @@ public class TokenCreateBankTransferData {
          */
         public TokenCreateBankTransferData build() {
             TokenCreateBankTransferData model =
-                    new TokenCreateBankTransferData(brand, expirationPeriod, expirationTimeShift,
-                            name);
+                    new TokenCreateBankTransferData(brand, expirationPeriod, expirationTimeShift);
             model.additionalProperties = additionalProperties;
             return model;
         }

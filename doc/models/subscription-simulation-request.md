@@ -13,7 +13,7 @@ Request payload for simulating a subscription payment schedule without creating 
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `Amount` | `int` | Required | Amount to be charged in each cycle. Must be a positive integer.<br><br>**Constraints**: `>= 1` | int getAmount() | setAmount(int amount) |
+| `Amount` | `int` | Required | Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the plan's total amount. Must be a positive integer.<br><br>**Constraints**: `>= 1` | int getAmount() | setAmount(int amount) |
 | `Currency` | `String` | Required | ISO-4217 currency code. | String getCurrency() | setCurrency(String currency) |
 | `PaymentType` | [`TransactionTokenPaymentType`](../../doc/models/transaction-token-payment-type.md) | Required | Transaction Token Payment Type schema. | TransactionTokenPaymentType getPaymentType() | setPaymentType(TransactionTokenPaymentType paymentType) |
 | `InitialAmount` | `Integer` | Optional | Optional different amount for the first charge. Must be zero or greater.<br><br>**Constraints**: `>= 0` | Integer getInitialAmount() | setInitialAmount(Integer initialAmount) |

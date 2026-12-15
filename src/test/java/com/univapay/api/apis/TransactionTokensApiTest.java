@@ -14,7 +14,6 @@ import com.univapay.api.ApiHelper;
 import com.univapay.api.UnivapayClientSdkClient;
 import com.univapay.api.exceptions.ApiException;
 import com.univapay.api.models.CursorDirectionQuery;
-import com.univapay.api.models.EnableTokenThreeDsRequest;
 import com.univapay.api.models.ModeQuery;
 import com.univapay.api.models.ThreeDsIssuerToken;
 import com.univapay.api.models.TransactionTokenActiveFilter;
@@ -347,8 +346,9 @@ public class TransactionTokensApiTest extends BaseApiTest {
      * practice to create an entirely new transaction token using Univapay's frontend integrations
      * (**Link Form**, **Widget**, or **Inline Form**). This allows Univapay to securely handle the
      * customer's payment data without it ever touching your servers. --- **Legacy Usage:** Updates
-     * CVV, Address, Email, or Card Details. *Note: If updating only the CVV to resolve a
-     * `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not required.*.
+     * the CVV, cardholder name, billing address, phone number, email, or metadata. *Note: If
+     * updating only the CVV to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application
+     * token secret is not required.*.
      * @throws Throwable exception if occurs.
      */
     @Test
@@ -361,11 +361,10 @@ public class TransactionTokensApiTest extends BaseApiTest {
         String idempotencyKey = 
                 "f64be872-353d-4c3c-84cb-3dc617fe89f7";
         TransactionTokenUpdateRequest body = ApiHelper.deserialize(
-                "{\"email\":\"test.update@test.com\",\"data\":{\"cardholder\":\"TARO YAMADA\",\"car"
-                + "d_number\":\"4000020000000000\",\"exp_month\":12,\"exp_year\":2099,\"cvv\":\"123"
-                + "\",\"line1\":\"11111\",\"line2\":\"222\",\"state\":\"Tokyo\",\"city\":\"テスト区一丁目"
-                + "\",\"country\":\"JP\",\"zip\":\"1234567\",\"phone_number\":{\"country_code\":\"8"
-                + "1\",\"local_number\":\"08000000000\"}}}",
+                "{\"email\":\"test.update@test.com\",\"data\":{\"cardholder\":\"TARO YAMADA\",\"cvv"
+                + "\":\"123\",\"line1\":\"11111\",\"line2\":\"222\",\"state\":\"Tokyo\",\"city\":"
+                + "\"テスト区一丁目\",\"country\":\"JP\",\"zip\":\"1234567\",\"phone_number\":{\"country_c"
+                + "ode\":\"81\",\"local_number\":\"08000000000\"}}}",
                 TransactionTokenUpdateRequest.class);
 
         // Set callback and perform API call
@@ -446,139 +445,6 @@ public class TransactionTokensApiTest extends BaseApiTest {
         assertEquals("Status is not 204", 
                 204, httpResponse.getResponse().getStatusCode());
 
-    }
-
-    /**
-     * Enables 3-D Secure on an existing `recurring` transaction token that was created without it.
-     * Only applies to `recurring` tokens; returns an error if 3DS is already enabled. After calling
-     * this endpoint, poll the token until `data.three_ds.status` becomes `awaiting`, then use the
-     * token 3DS issuer token endpoint to complete authentication.
-     * @throws Throwable exception if occurs.
-     */
-    @Test
-    public void testTestEnableTokenThreeDs() throws Exception {
-        // Parameters for the API call
-        UUID storeId = UUID.fromString(
-                "0cab399b-5621-425b-993b-f8507eba1e78");
-        UUID id = UUID.fromString(
-                "c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4");
-        String idempotencyKey = 
-                "f64be872-353d-4c3c-84cb-3dc617fe89f7";
-        EnableTokenThreeDsRequest body = ApiHelper.deserialize(
-                "{\"redirect_endpoint\":\"https://univapay.com/3ds-redirect\"}",
-                EnableTokenThreeDsRequest.class);
-
-        // Set callback and perform API call
-        TransactionToken result = null;
-        try {
-            result = controller.enableTokenThreeDs(storeId, id, idempotencyKey, body).getResult();
-        } catch (ApiException e) {
-            // Empty block
-        }
-
-        // Test whether the response is null
-        assertNotNull("Response is null", 
-                httpResponse.getResponse());
-        // Test response code
-        assertEquals("Status is not 200", 
-                200, httpResponse.getResponse().getStatusCode());
-
-        // Test headers
-        Map<String, String> headers = new LinkedHashMap<String, String>();
-        headers.put("Content-Type", "application/json");
-        
-        assertTrue("Headers do not match", TestHelper.areHeadersProperSubsetOf(
-                headers, httpResponse.getResponse().getHeaders().asSimpleMap(), true));
-
-        // Test whether the captured response is as we expected
-        assertNotNull("Result does not exist", 
-                result);
-        assertTrue("Response body does not match in keys",
-                TestHelper.isProperSubsetOf(
-                "{\"id\":\"11f11e85-e9e9-b198-b990-c3a715943241\",\"store_id\":\"11f0e274-1e3b-4752"
-                + "-9513-33d3e07ede13\",\"email\":\"test@test.com\",\"payment_type\":\"card\",\"act"
-                + "ive\":true,\"mode\":\"live\",\"type\":\"recurring\",\"usage_limit\":null,\"confi"
-                + "rmed\":null,\"metadata\":{\"univapay-link-id\":\"11f11e85-1b45-dace-bf3d-cbcae52"
-                + "f65fc\",\"univapay-name\":\"test\",\"univapay-phone-number\":\"+81 08012341234"
-                + "\",\"items\":[\"productName: Cherry Ice Sandwich, price: 3080, quantity: 1\",\"p"
-                + "roductName: Shipping, price: 200, quantity: 1\"],\"order_no\":1,\"note\":null},"
-                + "\"created_on\":\"2026-03-13T02:39:52.908468Z\",\"updated_on\":\"2026-03-13T02:39"
-                + ":52.908468Z\",\"last_used_on\":null,\"data\":{\"card\":{\"cardholder\":\"TEST TE"
-                + "ST\",\"exp_month\":9,\"exp_year\":2026,\"card_bin\":\"424242\",\"last_four\":\"4"
-                + "24242\",\"brand\":\"visa\",\"card_type\":\"credit\",\"country\":\"JP\",\"categor"
-                + "y\":\"standard\",\"issuer\":\"issuer\",\"sub_brand\":\"none\"},\"billing\":{\"li"
-                + "ne1\":null,\"line2\":null,\"state\":null,\"city\":null,\"country\":null,\"zip\":"
-                + "null,\"phone_number\":{\"country_code\":81,\"local_number\":\"08012341234\"}},"
-                + "\"cvv_authorize\":{\"enabled\":false,\"status\":null,\"charge_id\":null,\"creden"
-                + "tials_id\":null,\"currency\":null},\"cvv_authorize_check\":{\"status\":null,\"ch"
-                + "arge_id\":null,\"date\":null},\"three_ds\":{\"enabled\":true,\"status\":\"pendin"
-                + "g\",\"redirect_endpoint\":\"https://univapay.com/redirect/index.html\",\"error"
-                + "\":null,\"exempted\":false}}}",
-                TestHelper.convertStreamToString(httpResponse.getResponse().getRawBody()), 
-                false, true, false));
-    }
-
-    /**
-     * Disables 3-D Secure on an existing `recurring` transaction token. Only applies to `recurring`
-     * tokens.
-     * @throws Throwable exception if occurs.
-     */
-    @Test
-    public void testTestDisableTokenThreeDs() throws Exception {
-        // Parameters for the API call
-        UUID storeId = UUID.fromString(
-                "0cab399b-5621-425b-993b-f8507eba1e78");
-        UUID id = UUID.fromString(
-                "c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4");
-
-        // Set callback and perform API call
-        TransactionToken result = null;
-        try {
-            result = controller.disableTokenThreeDs(storeId, id).getResult();
-        } catch (ApiException e) {
-            // Empty block
-        }
-
-        // Test whether the response is null
-        assertNotNull("Response is null", 
-                httpResponse.getResponse());
-        // Test response code
-        assertEquals("Status is not 200", 
-                200, httpResponse.getResponse().getStatusCode());
-
-        // Test headers
-        Map<String, String> headers = new LinkedHashMap<String, String>();
-        headers.put("Content-Type", "application/json");
-        
-        assertTrue("Headers do not match", TestHelper.areHeadersProperSubsetOf(
-                headers, httpResponse.getResponse().getHeaders().asSimpleMap(), true));
-
-        // Test whether the captured response is as we expected
-        assertNotNull("Result does not exist", 
-                result);
-        assertTrue("Response body does not match in keys",
-                TestHelper.isProperSubsetOf(
-                "{\"id\":\"11f11e85-e9e9-b198-b990-c3a715943241\",\"store_id\":\"11f0e274-1e3b-4752"
-                + "-9513-33d3e07ede13\",\"email\":\"test@test.com\",\"payment_type\":\"card\",\"act"
-                + "ive\":true,\"mode\":\"live\",\"type\":\"recurring\",\"usage_limit\":null,\"confi"
-                + "rmed\":null,\"metadata\":{\"univapay-link-id\":\"11f11e85-1b45-dace-bf3d-cbcae52"
-                + "f65fc\",\"univapay-name\":\"test\",\"univapay-phone-number\":\"+81 08012341234"
-                + "\",\"items\":[\"productName: Cherry Ice Sandwich, price: 3080, quantity: 1\",\"p"
-                + "roductName: Shipping, price: 200, quantity: 1\"],\"order_no\":1,\"note\":null},"
-                + "\"created_on\":\"2026-03-13T02:39:52.908468Z\",\"updated_on\":\"2026-03-13T02:39"
-                + ":52.908468Z\",\"last_used_on\":null,\"data\":{\"card\":{\"cardholder\":\"TEST TE"
-                + "ST\",\"exp_month\":9,\"exp_year\":2026,\"card_bin\":\"424242\",\"last_four\":\"4"
-                + "24242\",\"brand\":\"visa\",\"card_type\":\"credit\",\"country\":\"JP\",\"categor"
-                + "y\":\"standard\",\"issuer\":\"issuer\",\"sub_brand\":\"none\"},\"billing\":{\"li"
-                + "ne1\":null,\"line2\":null,\"state\":null,\"city\":null,\"country\":null,\"zip\":"
-                + "null,\"phone_number\":{\"country_code\":81,\"local_number\":\"08012341234\"}},"
-                + "\"cvv_authorize\":{\"enabled\":false,\"status\":null,\"charge_id\":null,\"creden"
-                + "tials_id\":null,\"currency\":null},\"cvv_authorize_check\":{\"status\":null,\"ch"
-                + "arge_id\":null,\"date\":null},\"three_ds\":{\"enabled\":true,\"status\":\"pendin"
-                + "g\",\"redirect_endpoint\":\"https://univapay.com/redirect/index.html\",\"error"
-                + "\":null,\"exempted\":false}}}",
-                TestHelper.convertStreamToString(httpResponse.getResponse().getRawBody()), 
-                false, true, false));
     }
 
     /**

@@ -57,10 +57,7 @@ import com.univapay.api.http.request.HttpRequest;
 import com.univapay.api.models.CancelCreateRequest;
 import com.univapay.api.models.ChargeCaptureRequest;
 import com.univapay.api.models.ChargeUpdateRequest;
-import com.univapay.api.models.CustomsDeclarationCreateRequest;
-import com.univapay.api.models.CustomsDeclarationPatchRequest;
 import com.univapay.api.models.CreateCustomerIdRequest;
-import com.univapay.api.models.EnableTokenThreeDsRequest;
 import com.univapay.api.models.TransactionTokenUpdateRequest;
 import com.univapay.api.models.WebhookCreateRequest;
 import com.univapay.api.models.WebhookUpdateRequest;
@@ -97,8 +94,6 @@ public class ClientStoreShortcutsTest {
             UUID.fromString("11ec8e24-f3c2-9d51-ae43-406f1f9d2c44");
     private static final UUID PAYMENT_ID =
             UUID.fromString("11ec8e24-04d3-ae62-bf54-5170209e3d55");
-    private static final UUID CUSTOMS_ID =
-            UUID.fromString("11ec8e24-15e4-bf73-c065-628131af4e66");
     private static final UUID TOKEN_ID =
             UUID.fromString("11ec8e24-26f5-c084-d176-739242b05f77");
     private static final UUID WEBHOOK_ID =
@@ -320,21 +315,6 @@ public class ClientStoreShortcutsTest {
                 CHARGE_PATH + "/bank_transfer_ledgers",
                 c -> c.listBankTransferLedgers(CHARGE_ID),
                 c -> c.listBankTransferLedgersAsync(CHARGE_ID)),
-            new Shortcut("createCustomsDeclaration", CHARGE_PATH + "/customs",
-                c -> c.createCustomsDeclaration(
-                        CHARGE_ID, new CustomsDeclarationCreateRequest(), null),
-                c -> c.createCustomsDeclarationAsync(
-                        CHARGE_ID, new CustomsDeclarationCreateRequest(), null)),
-            new Shortcut("getCustomsDeclaration",
-                CHARGE_PATH + "/customs/" + CUSTOMS_ID,
-                c -> c.getCustomsDeclaration(CHARGE_ID, CUSTOMS_ID, null),
-                c -> c.getCustomsDeclarationAsync(CHARGE_ID, CUSTOMS_ID, null)),
-            new Shortcut("patchCustomsDeclaration",
-                CHARGE_PATH + "/customs/" + CUSTOMS_ID,
-                c -> c.patchCustomsDeclaration(CHARGE_ID, CUSTOMS_ID,
-                        new CustomsDeclarationPatchRequest(), null),
-                c -> c.patchCustomsDeclarationAsync(CHARGE_ID, CUSTOMS_ID,
-                        new CustomsDeclarationPatchRequest(), null)),
 
             new Shortcut("listStoreTransactionTokens", STORE_PATH + "/tokens",
                 c -> c.listStoreTransactionTokens(null, null, null, null, null, null, null, null),
@@ -348,12 +328,6 @@ public class ClientStoreShortcutsTest {
             new Shortcut("deleteTransactionToken", TOKEN_PATH,
                 c -> c.deleteTransactionToken(TOKEN_ID),
                 c -> c.deleteTransactionTokenAsync(TOKEN_ID)),
-            new Shortcut("enableTokenThreeDs", TOKEN_PATH + "/three_ds",
-                c -> c.enableTokenThreeDs(TOKEN_ID, null, new EnableTokenThreeDsRequest()),
-                c -> c.enableTokenThreeDsAsync(TOKEN_ID, null, new EnableTokenThreeDsRequest())),
-            new Shortcut("disableTokenThreeDs", TOKEN_PATH + "/three_ds",
-                c -> c.disableTokenThreeDs(TOKEN_ID),
-                c -> c.disableTokenThreeDsAsync(TOKEN_ID)),
             new Shortcut("getTokenThreeDsIssuerToken", TOKEN_PATH + "/three_ds/issuer_token",
                 c -> c.getTokenThreeDsIssuerToken(TOKEN_ID),
                 c -> c.getTokenThreeDsIssuerTokenAsync(TOKEN_ID)),
@@ -392,7 +366,7 @@ public class ClientStoreShortcutsTest {
             assertFalse("duplicated row: " + shortcut.label, labels.contains(shortcut.label));
             labels.add(shortcut.label);
         }
-        assertTrue("table looks truncated", labels.size() >= 50);
+        assertTrue("table looks truncated", labels.size() >= 45);
     }
 
     // -- Delegation. These build a real request, so they need the mock server. --

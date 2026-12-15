@@ -15,7 +15,7 @@ Installment plan applied to the subscription, as returned by the API. Covers bot
 |  --- | --- | --- | --- | --- | --- |
 | `PlanType` | [`CombinedPlanType`](../../doc/models/combined-plan-type.md) | Optional | Plan type selector. | CombinedPlanType getPlanType() | setPlanType(CombinedPlanType planType) |
 | `FixedCycles` | [`CombinedInstallmentFixedCycles`](../../doc/models/combined-installment-fixed-cycles.md) | Optional | Number of installment cycles. Present when plan_type is fixed_cycles. | CombinedInstallmentFixedCycles getFixedCycles() | setFixedCycles(CombinedInstallmentFixedCycles fixedCycles) |
-| `FixedCyclesAmount` | `Integer` | Optional | Total target amount for the fixed_cycle_amount plan type, in the smallest currency unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key differs from `subscription_plan`'s singular `fixed_cycle_amount`. | Integer getFixedCyclesAmount() | setFixedCyclesAmount(Integer fixedCyclesAmount) |
+| `FixedCyclesAmount` | `Integer` | Optional | Amount charged in each cycle for the fixed_cycle_amount plan type, in the smallest currency unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key differs from `subscription_plan`'s singular `fixed_cycle_amount`. | Integer getFixedCyclesAmount() | setFixedCyclesAmount(Integer fixedCyclesAmount) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 
 ## Example

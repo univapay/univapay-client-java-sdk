@@ -21,7 +21,7 @@ Card payment settings.
 | `ForbiddenCardBrands` | `List<String>` | Optional | Card brands rejected by merchant policy. | List<String> getForbiddenCardBrands() | setForbiddenCardBrands(List<String> forbiddenCardBrands) |
 | `AllowedCountriesByIp` | `List<String>` | Optional | Source IP country codes allowed for card payments. | List<String> getAllowedCountriesByIp() | setAllowedCountriesByIp(List<String> allowedCountriesByIp) |
 | `ForeignCardsAllowed` | `Boolean` | Optional | Allows cards issued outside the primary operating country. | Boolean getForeignCardsAllowed() | setForeignCardsAllowed(Boolean foreignCardsAllowed) |
-| `FailOnNewEmail` | `Boolean` | Optional | Rejects card charges from previously unseen customer email addresses. | Boolean getFailOnNewEmail() | setFailOnNewEmail(Boolean failOnNewEmail) |
+| `FailOnNewEmail` | `Boolean` | Optional | Rejects a card charge when the same card was previously used with a different email address. | Boolean getFailOnNewEmail() | setFailOnNewEmail(Boolean failOnNewEmail) |
 | `CardLimit` | `Integer` | Optional | Maximum number of cards allowed per customer context. | Integer getCardLimit() | setCardLimit(Integer cardLimit) |
 | `AllowEmptyCvv` | `Boolean` | Optional | Allows card flows without providing a CVV. | Boolean getAllowEmptyCvv() | setAllowEmptyCvv(Boolean allowEmptyCvv) |
 | `OnlyDirectCurrency` | `Boolean` | Optional | Limits card processing to direct-settlement currencies only. | Boolean getOnlyDirectCurrency() | setOnlyDirectCurrency(Boolean onlyDirectCurrency) |

@@ -97,7 +97,7 @@ public class TransactionTokenCreateRequestMetadata {
 
     /**
      * Getter for UnivapayName.
-     * Consumer name passed to payment processors that require it (e.g., konbini, bank transfer).
+     * Consumer name.
      * @return Returns the String
      */
     @JsonGetter("univapay-name")
@@ -108,7 +108,7 @@ public class TransactionTokenCreateRequestMetadata {
 
     /**
      * Setter for UnivapayName.
-     * Consumer name passed to payment processors that require it (e.g., konbini, bank transfer).
+     * Consumer name.
      * @param univapayName Value for String
      */
     @JsonSetter("univapay-name")
@@ -118,7 +118,7 @@ public class TransactionTokenCreateRequestMetadata {
 
     /**
      * Getter for UnivapayPhoneNumber.
-     * Consumer phone number passed to payment processors that require it.
+     * Consumer phone number.
      * @return Returns the String
      */
     @JsonGetter("univapay-phone-number")
@@ -129,7 +129,7 @@ public class TransactionTokenCreateRequestMetadata {
 
     /**
      * Setter for UnivapayPhoneNumber.
-     * Consumer phone number passed to payment processors that require it.
+     * Consumer phone number.
      * @param univapayPhoneNumber Value for String
      */
     @JsonSetter("univapay-phone-number")

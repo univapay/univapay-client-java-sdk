@@ -92,8 +92,7 @@ public class TokenWebhookEvent {
     /**
      * Getter for Event.
      * Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`,
-     * `token_cvv_auth_updated`, `token_cvv_auth_check_updated`, `token_replaced`, or
-     * `recurring_token_deleted`.
+     * `token_cvv_auth_updated`, `token_replaced`, or `recurring_token_deleted`.
      * @return Returns the TokenEvent
      */
     @JsonGetter("event")
@@ -104,8 +103,7 @@ public class TokenWebhookEvent {
     /**
      * Setter for Event.
      * Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`,
-     * `token_cvv_auth_updated`, `token_cvv_auth_check_updated`, `token_replaced`, or
-     * `recurring_token_deleted`.
+     * `token_cvv_auth_updated`, `token_replaced`, or `recurring_token_deleted`.
      * @param event Value for TokenEvent
      */
     @JsonSetter("event")

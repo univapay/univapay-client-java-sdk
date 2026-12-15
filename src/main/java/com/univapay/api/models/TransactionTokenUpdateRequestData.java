@@ -21,9 +21,6 @@ import java.util.Map;
 public class TransactionTokenUpdateRequestData {
     private String cvv;
     private String cardholder;
-    private String cardNumber;
-    private Integer expMonth;
-    private Integer expYear;
     private String line1;
     private String line2;
     private String state;
@@ -44,9 +41,6 @@ public class TransactionTokenUpdateRequestData {
      * Initialization constructor.
      * @param  cvv  String value for cvv.
      * @param  cardholder  String value for cardholder.
-     * @param  cardNumber  String value for cardNumber.
-     * @param  expMonth  Integer value for expMonth.
-     * @param  expYear  Integer value for expYear.
      * @param  line1  String value for line1.
      * @param  line2  String value for line2.
      * @param  state  String value for state.
@@ -58,9 +52,6 @@ public class TransactionTokenUpdateRequestData {
     public TransactionTokenUpdateRequestData(
             String cvv,
             String cardholder,
-            String cardNumber,
-            Integer expMonth,
-            Integer expYear,
             String line1,
             String line2,
             String state,
@@ -70,9 +61,6 @@ public class TransactionTokenUpdateRequestData {
             TransactionTokenUpdateRequestDataPhoneNumber phoneNumber) {
         this.cvv = cvv;
         this.cardholder = cardholder;
-        this.cardNumber = cardNumber;
-        this.expMonth = expMonth;
-        this.expYear = expYear;
         this.line1 = line1;
         this.line2 = line2;
         this.state = state;
@@ -122,69 +110,6 @@ public class TransactionTokenUpdateRequestData {
     @JsonSetter("cardholder")
     public void setCardholder(String cardholder) {
         this.cardholder = cardholder;
-    }
-
-    /**
-     * Getter for CardNumber.
-     * Card number.
-     * @return Returns the String
-     */
-    @JsonGetter("card_number")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getCardNumber() {
-        return cardNumber;
-    }
-
-    /**
-     * Setter for CardNumber.
-     * Card number.
-     * @param cardNumber Value for String
-     */
-    @JsonSetter("card_number")
-    public void setCardNumber(String cardNumber) {
-        this.cardNumber = cardNumber;
-    }
-
-    /**
-     * Getter for ExpMonth.
-     * Card expiration month.
-     * @return Returns the Integer
-     */
-    @JsonGetter("exp_month")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public Integer getExpMonth() {
-        return expMonth;
-    }
-
-    /**
-     * Setter for ExpMonth.
-     * Card expiration month.
-     * @param expMonth Value for Integer
-     */
-    @JsonSetter("exp_month")
-    public void setExpMonth(Integer expMonth) {
-        this.expMonth = expMonth;
-    }
-
-    /**
-     * Getter for ExpYear.
-     * Card expiration year.
-     * @return Returns the Integer
-     */
-    @JsonGetter("exp_year")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public Integer getExpYear() {
-        return expYear;
-    }
-
-    /**
-     * Setter for ExpYear.
-     * Card expiration year.
-     * @param expYear Value for Integer
-     */
-    @JsonSetter("exp_year")
-    public void setExpYear(Integer expYear) {
-        this.expYear = expYear;
     }
 
     /**
@@ -373,7 +298,6 @@ public class TransactionTokenUpdateRequestData {
     @Override
     public String toString() {
         return "TransactionTokenUpdateRequestData [" + "cvv=" + cvv + ", cardholder=" + cardholder
-                + ", cardNumber=" + cardNumber + ", expMonth=" + expMonth + ", expYear=" + expYear
                 + ", line1=" + line1 + ", line2=" + line2 + ", state=" + state + ", city=" + city
                 + ", country=" + country + ", zip=" + zip + ", phoneNumber=" + phoneNumber
                 + ", additionalProperties=" + additionalProperties + "]";
@@ -388,9 +312,6 @@ public class TransactionTokenUpdateRequestData {
         Builder builder = new Builder()
                 .cvv(getCvv())
                 .cardholder(getCardholder())
-                .cardNumber(getCardNumber())
-                .expMonth(getExpMonth())
-                .expYear(getExpYear())
                 .line1(getLine1())
                 .line2(getLine2())
                 .state(getState())
@@ -408,9 +329,6 @@ public class TransactionTokenUpdateRequestData {
     public static class Builder {
         private String cvv;
         private String cardholder;
-        private String cardNumber;
-        private Integer expMonth;
-        private Integer expYear;
         private String line1;
         private String line2;
         private String state;
@@ -440,36 +358,6 @@ public class TransactionTokenUpdateRequestData {
          */
         public Builder cardholder(String cardholder) {
             this.cardholder = cardholder;
-            return this;
-        }
-
-        /**
-         * Setter for cardNumber.
-         * @param  cardNumber  String value for cardNumber.
-         * @return Builder
-         */
-        public Builder cardNumber(String cardNumber) {
-            this.cardNumber = cardNumber;
-            return this;
-        }
-
-        /**
-         * Setter for expMonth.
-         * @param  expMonth  Integer value for expMonth.
-         * @return Builder
-         */
-        public Builder expMonth(Integer expMonth) {
-            this.expMonth = expMonth;
-            return this;
-        }
-
-        /**
-         * Setter for expYear.
-         * @param  expYear  Integer value for expYear.
-         * @return Builder
-         */
-        public Builder expYear(Integer expYear) {
-            this.expYear = expYear;
             return this;
         }
 
@@ -560,8 +448,8 @@ public class TransactionTokenUpdateRequestData {
          */
         public TransactionTokenUpdateRequestData build() {
             TransactionTokenUpdateRequestData model =
-                    new TransactionTokenUpdateRequestData(cvv, cardholder, cardNumber, expMonth,
-                            expYear, line1, line2, state, city, country, zip, phoneNumber);
+                    new TransactionTokenUpdateRequestData(cvv, cardholder, line1, line2, state,
+                            city, country, zip, phoneNumber);
             model.additionalProperties = additionalProperties;
             return model;
         }

@@ -447,9 +447,7 @@ public class BankTransferStatusData {
 
     /**
      * Getter for TokenMetadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @return Returns the GenericMetadata
@@ -462,9 +460,7 @@ public class BankTransferStatusData {
 
     /**
      * Setter for TokenMetadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @param tokenMetadata Value for GenericMetadata
@@ -476,9 +472,7 @@ public class BankTransferStatusData {
 
     /**
      * Getter for ChargeMetadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @return Returns the GenericMetadata
@@ -491,9 +485,7 @@ public class BankTransferStatusData {
 
     /**
      * Setter for ChargeMetadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @param chargeMetadata Value for GenericMetadata

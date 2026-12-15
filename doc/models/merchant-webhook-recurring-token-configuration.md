@@ -14,7 +14,7 @@ Recurring token configuration inherited by the merchant.
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
 | `RecurringType` | `String` | Optional | Merchant recurring-token privilege. | String getRecurringType() | setRecurringType(String recurringType) |
-| `ChargeWaitPeriod` | `String` | Optional | ISO-8601 duration to wait before first recurring charge. | String getChargeWaitPeriod() | setChargeWaitPeriod(String chargeWaitPeriod) |
+| `ChargeWaitPeriod` | `String` | Optional | ISO-8601 interval after which a recurring token can be used again. | String getChargeWaitPeriod() | setChargeWaitPeriod(String chargeWaitPeriod) |
 | `CardChargeCvvConfirmation` | [`MerchantWebhookRecurringCvvConfirmationConfig`](../../doc/models/merchant-webhook-recurring-cvv-confirmation-config.md) | Optional | CVV confirmation rules for recurring token charges. | MerchantWebhookRecurringCvvConfirmationConfig getCardChargeCvvConfirmation() | setCardChargeCvvConfirmation(MerchantWebhookRecurringCvvConfirmationConfig cardChargeCvvConfirmation) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 

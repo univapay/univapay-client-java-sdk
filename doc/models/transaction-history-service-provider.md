@@ -19,14 +19,6 @@ The processor or service provider that handled the payment.
 | `ALIPAY` |
 | `WE_CHAT` |
 | `DOCOMO` |
-| `MERCARI` |
-| `AU` |
-| `RAKUTEN` |
-| `BARTONG` |
-| `JKOPAY` |
-| `GINKO_PAY` |
-| `AEON_PAY` |
-| `EROMNET` |
 | `TEST` |
 
 ## Example
@@ -34,6 +26,6 @@ The processor or service provider that handled the payment.
 ```java
 import com.univapay.api.models.TransactionHistoryServiceProvider;
 
-TransactionHistoryServiceProvider transactionHistoryServiceProvider = TransactionHistoryServiceProvider.MERCARI;
+TransactionHistoryServiceProvider transactionHistoryServiceProvider = TransactionHistoryServiceProvider.BANK_TRANSFER;
 ```
 

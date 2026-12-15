@@ -90,7 +90,8 @@ public class SubscriptionSimulationPlanSettings {
 
     /**
      * Getter for FixedCycleAmount.
-     * Total target amount for the fixed_cycle_amount plan. Must not exceed the requested amount.
+     * Amount charged in each cycle for the fixed_cycle_amount plan. Must not exceed `amount`, the
+     * plan total.
      * @return Returns the Integer
      */
     @JsonGetter("fixed_cycle_amount")
@@ -101,7 +102,8 @@ public class SubscriptionSimulationPlanSettings {
 
     /**
      * Setter for FixedCycleAmount.
-     * Total target amount for the fixed_cycle_amount plan. Must not exceed the requested amount.
+     * Amount charged in each cycle for the fixed_cycle_amount plan. Must not exceed `amount`, the
+     * plan total.
      * @param fixedCycleAmount Value for Integer
      */
     @JsonSetter("fixed_cycle_amount")

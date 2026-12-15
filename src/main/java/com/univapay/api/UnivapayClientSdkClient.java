@@ -37,9 +37,6 @@ import com.univapay.api.models.ChargeCaptureRequest;
 import com.univapay.api.models.ChargeMode;
 import com.univapay.api.models.ChargeUpdateRequest;
 import com.univapay.api.models.CursorDirectionQuery;
-import com.univapay.api.models.CustomsDeclarationCreateRequest;
-import com.univapay.api.models.CustomsDeclarationPatchRequest;
-import com.univapay.api.models.CustomsDeclarationWebhookData;
 import com.univapay.api.models.IssuerToken;
 import com.univapay.api.models.ModeQuery;
 import com.univapay.api.models.Refund;
@@ -62,7 +59,6 @@ import com.univapay.api.models.containers.TransactionToken;
 import com.univapay.api.models.BankTransferPaymentStatus;
 import com.univapay.api.models.CreateCustomerIdRequest;
 import com.univapay.api.models.CreateCustomerIdResponse;
-import com.univapay.api.models.EnableTokenThreeDsRequest;
 import com.univapay.api.models.TransactionHistoryList;
 import com.univapay.api.models.TransactionHistoryMode;
 import com.univapay.api.models.TransactionHistoryServiceProvider;
@@ -117,7 +113,7 @@ public final class UnivapayClientSdkClient implements Configuration {
 
     private static final CompatibilityFactory compatibilityFactory = new CompatibilityFactoryImpl();
 
-    private static String userAgent = "Java-SDK/1.2.4 (OS: {os-info}, Engine: {engine}/{engine-version})";
+    private static String userAgent = "Java-SDK/1.2.5 (OS: {os-info}, Engine: {engine}/{engine-version})";
 
     /**
      * Current API environment.
@@ -2391,155 +2387,6 @@ public final class UnivapayClientSdkClient implements Configuration {
         return getChargesApi().listBankTransferLedgersAsync(storeId, id);
     }
 
-    /**
-     * Files a customs declaration for a charge without being given a store id.
-     *
-     * <p>The endpoint is scoped to a store, which callers would otherwise have
-     * to persist -- but a store-level app token already carries one, so this
-     * reads it from the configured token and then behaves exactly like
-     * {@code getChargesApi().createCustomsDeclaration}.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the configured token carries no
-     *         {@code store_id} claim. Thrown before any request is built.
-     * @throws ApiException Represents error response from the server.
-     * @throws IOException Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<CustomsDeclarationWebhookData> createCustomsDeclaration(
-            final UUID chargeId,
-            final CustomsDeclarationCreateRequest body,
-            final String idempotencyKey)
-            throws ApiException, IOException {
-        // Guard first, controller second: Java evaluates the receiver before the
-        // arguments, so the inline form would build a controller even on the
-        // failure path.
-        final UUID storeId = requireStore(
-                "createCustomsDeclaration(chargeId, body)",
-                "createCustomsDeclaration(storeId, chargeId, body) on ChargesApi");
-        return getChargesApi().createCustomsDeclaration(storeId, chargeId, body, idempotencyKey);
-    }
-
-    /**
-     * Files a customs declaration for a charge without being given a store id. Asynchronous variant.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the configured token carries no
-     *         {@code store_id} claim. Thrown synchronously, before anything is
-     *         scheduled.
-     */
-    public CompletableFuture<ApiResponse<CustomsDeclarationWebhookData>> createCustomsDeclarationAsync(
-            final UUID chargeId,
-            final CustomsDeclarationCreateRequest body,
-            final String idempotencyKey) {
-        final UUID storeId = requireStore(
-                "createCustomsDeclaration(chargeId, body)",
-                "createCustomsDeclaration(storeId, chargeId, body) on ChargesApi");
-        return getChargesApi().createCustomsDeclarationAsync(
-                storeId,
-                chargeId,
-                body,
-                idempotencyKey);
-    }
-
-    /**
-     * Retrieves a customs declaration without being given a store id.
-     *
-     * <p>The endpoint is scoped to a store, which callers would otherwise have
-     * to persist -- but a store-level app token already carries one, so this
-     * reads it from the configured token and then behaves exactly like
-     * {@code getChargesApi().getCustomsDeclaration}.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the configured token carries no
-     *         {@code store_id} claim. Thrown before any request is built.
-     * @throws ApiException Represents error response from the server.
-     * @throws IOException Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<CustomsDeclarationWebhookData> getCustomsDeclaration(
-            final UUID chargeId,
-            final UUID id,
-            final Boolean polling)
-            throws ApiException, IOException {
-        // Guard first, controller second: Java evaluates the receiver before the
-        // arguments, so the inline form would build a controller even on the
-        // failure path.
-        final UUID storeId = requireStore(
-                "getCustomsDeclaration(chargeId, id)",
-                "getCustomsDeclaration(storeId, chargeId, id) on ChargesApi");
-        return getChargesApi().getCustomsDeclaration(storeId, chargeId, id, polling);
-    }
-
-    /**
-     * Retrieves a customs declaration without being given a store id. Asynchronous variant.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the configured token carries no
-     *         {@code store_id} claim. Thrown synchronously, before anything is
-     *         scheduled.
-     */
-    public CompletableFuture<ApiResponse<CustomsDeclarationWebhookData>> getCustomsDeclarationAsync(
-            final UUID chargeId,
-            final UUID id,
-            final Boolean polling) {
-        final UUID storeId = requireStore(
-                "getCustomsDeclaration(chargeId, id)",
-                "getCustomsDeclaration(storeId, chargeId, id) on ChargesApi");
-        return getChargesApi().getCustomsDeclarationAsync(storeId, chargeId, id, polling);
-    }
-
-    /**
-     * Updates a customs declaration without being given a store id.
-     *
-     * <p>The endpoint is scoped to a store, which callers would otherwise have
-     * to persist -- but a store-level app token already carries one, so this
-     * reads it from the configured token and then behaves exactly like
-     * {@code getChargesApi().patchCustomsDeclaration}.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the configured token carries no
-     *         {@code store_id} claim. Thrown before any request is built.
-     * @throws ApiException Represents error response from the server.
-     * @throws IOException Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<CustomsDeclarationWebhookData> patchCustomsDeclaration(
-            final UUID chargeId,
-            final UUID id,
-            final CustomsDeclarationPatchRequest body,
-            final String idempotencyKey)
-            throws ApiException, IOException {
-        // Guard first, controller second: Java evaluates the receiver before the
-        // arguments, so the inline form would build a controller even on the
-        // failure path.
-        final UUID storeId = requireStore(
-                "patchCustomsDeclaration(chargeId, id, body)",
-                "patchCustomsDeclaration(storeId, chargeId, id, body) on ChargesApi");
-        return getChargesApi().patchCustomsDeclaration(storeId, chargeId, id, body, idempotencyKey);
-    }
-
-    /**
-     * Updates a customs declaration without being given a store id. Asynchronous variant.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the configured token carries no
-     *         {@code store_id} claim. Thrown synchronously, before anything is
-     *         scheduled.
-     */
-    public CompletableFuture<ApiResponse<CustomsDeclarationWebhookData>> patchCustomsDeclarationAsync(
-            final UUID chargeId,
-            final UUID id,
-            final CustomsDeclarationPatchRequest body,
-            final String idempotencyKey) {
-        final UUID storeId = requireStore(
-                "patchCustomsDeclaration(chargeId, id, body)",
-                "patchCustomsDeclaration(storeId, chargeId, id, body) on ChargesApi");
-        return getChargesApi().patchCustomsDeclarationAsync(
-                storeId,
-                chargeId,
-                id,
-                body,
-                idempotencyKey);
-    }
-
 
     /**
      * Lists the store's transaction tokens without being given a store id.
@@ -2721,80 +2568,6 @@ public final class UnivapayClientSdkClient implements Configuration {
                 "deleteTransactionToken(id)",
                 "deleteTransactionToken(storeId, ...) on TransactionTokensApi");
         return getTransactionTokensApi().deleteTransactionTokenAsync(storeId, id);
-    }
-
-    /**
-     * Enables 3-D Secure on a transaction token without being given a store id.
-     *
-     * <p>Reads the store from the configured app token and then behaves exactly
-     * like {@code getTransactionTokensApi().enableTokenThreeDs}.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the token carries no store id.
-     * @throws ApiException Represents error response from the server.
-     * @throws IOException Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<TransactionToken> enableTokenThreeDs(
-            final UUID id,
-            final String idempotencyKey,
-            final EnableTokenThreeDsRequest body)
-            throws ApiException, IOException {
-        final UUID storeId = requireStore(
-                "enableTokenThreeDs(id, idempotencyKey)",
-                "enableTokenThreeDs(storeId, ...) on TransactionTokensApi");
-        return getTransactionTokensApi().enableTokenThreeDs(storeId, id, idempotencyKey, body);
-    }
-
-    /**
-     * Enables 3-D Secure on a transaction token without being given a store id. Asynchronous variant.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the token carries no store id. Thrown
-     *         synchronously, before anything is scheduled.
-     */
-    public CompletableFuture<ApiResponse<TransactionToken>> enableTokenThreeDsAsync(
-            final UUID id,
-            final String idempotencyKey,
-            final EnableTokenThreeDsRequest body) {
-        final UUID storeId = requireStore(
-                "enableTokenThreeDs(id, idempotencyKey)",
-                "enableTokenThreeDs(storeId, ...) on TransactionTokensApi");
-        return getTransactionTokensApi().enableTokenThreeDsAsync(storeId, id, idempotencyKey, body);
-    }
-
-    /**
-     * Disables 3-D Secure on a transaction token without being given a store id.
-     *
-     * <p>Reads the store from the configured app token and then behaves exactly
-     * like {@code getTransactionTokensApi().disableTokenThreeDs}.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the token carries no store id.
-     * @throws ApiException Represents error response from the server.
-     * @throws IOException Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<TransactionToken> disableTokenThreeDs(
-            final UUID id)
-            throws ApiException, IOException {
-        final UUID storeId = requireStore(
-                "disableTokenThreeDs(id)",
-                "disableTokenThreeDs(storeId, ...) on TransactionTokensApi");
-        return getTransactionTokensApi().disableTokenThreeDs(storeId, id);
-    }
-
-    /**
-     * Disables 3-D Secure on a transaction token without being given a store id. Asynchronous variant.
-     *
-     * @return The controller's response, untouched.
-     * @throws IllegalStateException When the token carries no store id. Thrown
-     *         synchronously, before anything is scheduled.
-     */
-    public CompletableFuture<ApiResponse<TransactionToken>> disableTokenThreeDsAsync(
-            final UUID id) {
-        final UUID storeId = requireStore(
-                "disableTokenThreeDs(id)",
-                "disableTokenThreeDs(storeId, ...) on TransactionTokensApi");
-        return getTransactionTokensApi().disableTokenThreeDsAsync(storeId, id);
     }
 
     /**

@@ -97,10 +97,8 @@ public class TokenCreateOnlineData {
 
     /**
      * Getter for Brand.
-     * Base Online Data Brand schema. `alipay_china`, `alipay_hk`, `gcash`, `dana`, `truemoney`,
-     * `kakaopay`, `tng`, `rabbit_line_pay`, `bpi`, `boost`, `tinaba`, `naver_pay`, `toss_pay`,
-     * `maya`, `grab_sg`, `kredivo_id`, `k_plus`, and `kaspi_kz` are Alipay+ regional wallets routed
-     * through the `alipay_plus_online` gateway family.
+     * Base Online Data Brand schema. `data.brand` also accepts Alipay+ regional wallets such as
+     * `gcash`, `dana` and `kakaopay`, routed through the `alipay_plus_online` gateway family.
      * @return Returns the BaseOnlineDataBrand
      */
     @JsonGetter("brand")
@@ -110,10 +108,8 @@ public class TokenCreateOnlineData {
 
     /**
      * Setter for Brand.
-     * Base Online Data Brand schema. `alipay_china`, `alipay_hk`, `gcash`, `dana`, `truemoney`,
-     * `kakaopay`, `tng`, `rabbit_line_pay`, `bpi`, `boost`, `tinaba`, `naver_pay`, `toss_pay`,
-     * `maya`, `grab_sg`, `kredivo_id`, `k_plus`, and `kaspi_kz` are Alipay+ regional wallets routed
-     * through the `alipay_plus_online` gateway family.
+     * Base Online Data Brand schema. `data.brand` also accepts Alipay+ regional wallets such as
+     * `gcash`, `dana` and `kakaopay`, routed through the `alipay_plus_online` gateway family.
      * @param brand Value for BaseOnlineDataBrand
      */
     @JsonSetter("brand")

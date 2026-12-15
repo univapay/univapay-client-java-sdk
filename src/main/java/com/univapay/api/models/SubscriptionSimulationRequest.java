@@ -76,7 +76,8 @@ public class SubscriptionSimulationRequest {
 
     /**
      * Getter for Amount.
-     * Amount to be charged in each cycle. Must be a positive integer.
+     * Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the
+     * plan's total amount. Must be a positive integer.
      * @return Returns the int
      */
     @JsonGetter("amount")
@@ -86,7 +87,8 @@ public class SubscriptionSimulationRequest {
 
     /**
      * Setter for Amount.
-     * Amount to be charged in each cycle. Must be a positive integer.
+     * Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the
+     * plan's total amount. Must be a positive integer.
      * @param amount Value for int
      */
     @JsonSetter("amount")

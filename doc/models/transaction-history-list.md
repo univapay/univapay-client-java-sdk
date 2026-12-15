@@ -33,7 +33,6 @@ import com.univapay.api.models.TransactionHistoryPaymentType;
 import com.univapay.api.models.TransactionHistoryRefund;
 import com.univapay.api.models.TransactionHistoryRefundReason;
 import com.univapay.api.models.TransactionHistoryRefundStatus;
-import com.univapay.api.models.TransactionHistoryServiceProvider;
 import com.univapay.api.models.TransactionHistoryStatus;
 import com.univapay.api.models.TransactionHistoryType;
 import com.univapay.api.models.TransactionHistoryUserData;
@@ -80,7 +79,7 @@ TransactionHistoryList transactionHistoryList = new TransactionHistoryList.Build
                 .customerName("customer_name8")
                 .brand("visa")
                 .gateway("test")
-                .serviceProvider(TransactionHistoryServiceProvider.CREDIT)
+                .serviceProvider("credit")
                 .refunds(Arrays.asList(
                     new TransactionHistoryRefund.Builder()
                         .refundId(UUID.fromString("11ef0000-0000-4000-8000-000000000010"))

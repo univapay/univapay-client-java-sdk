@@ -37,11 +37,6 @@ public enum WebhookTrigger {
     TOKEN_CVV_AUTH_UPDATED,
 
     /**
-     * `token_cvv_auth_check_updated` event.
-     */
-    TOKEN_CVV_AUTH_CHECK_UPDATED,
-
-    /**
      * `token_replaced` event.
      */
     TOKEN_REPLACED,
@@ -65,11 +60,6 @@ public enum WebhookTrigger {
      * `cancel_finished` event.
      */
     CANCEL_FINISHED,
-
-    /**
-     * `customs_declaration_finished` event.
-     */
-    CUSTOMS_DECLARATION_FINISHED,
 
     /**
      * `recurring_token_deleted` event.
@@ -119,13 +109,11 @@ public enum WebhookTrigger {
         TOKEN_UPDATED.value = "token_updated";
         TOKEN_THREE_D_S_UPDATED.value = "token_three_ds_updated";
         TOKEN_CVV_AUTH_UPDATED.value = "token_cvv_auth_updated";
-        TOKEN_CVV_AUTH_CHECK_UPDATED.value = "token_cvv_auth_check_updated";
         TOKEN_REPLACED.value = "token_replaced";
         CHARGE_UPDATED.value = "charge_updated";
         CHARGE_FINISHED.value = "charge_finished";
         REFUND_FINISHED.value = "refund_finished";
         CANCEL_FINISHED.value = "cancel_finished";
-        CUSTOMS_DECLARATION_FINISHED.value = "customs_declaration_finished";
         RECURRING_TOKEN_DELETED.value = "recurring_token_deleted";
         BANK_TRANSFER_STATUS_UPDATED.value = "bank_transfer_status_updated";
         SUBSCRIPTION_CREATED.value = "subscription_created";
@@ -139,13 +127,11 @@ public enum WebhookTrigger {
         valueMap.put("token_updated", TOKEN_UPDATED);
         valueMap.put("token_three_ds_updated", TOKEN_THREE_D_S_UPDATED);
         valueMap.put("token_cvv_auth_updated", TOKEN_CVV_AUTH_UPDATED);
-        valueMap.put("token_cvv_auth_check_updated", TOKEN_CVV_AUTH_CHECK_UPDATED);
         valueMap.put("token_replaced", TOKEN_REPLACED);
         valueMap.put("charge_updated", CHARGE_UPDATED);
         valueMap.put("charge_finished", CHARGE_FINISHED);
         valueMap.put("refund_finished", REFUND_FINISHED);
         valueMap.put("cancel_finished", CANCEL_FINISHED);
-        valueMap.put("customs_declaration_finished", CUSTOMS_DECLARATION_FINISHED);
         valueMap.put("recurring_token_deleted", RECURRING_TOKEN_DELETED);
         valueMap.put("bank_transfer_status_updated", BANK_TRANSFER_STATUS_UPDATED);
         valueMap.put("subscription_created", SUBSCRIPTION_CREATED);

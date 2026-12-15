@@ -22,8 +22,6 @@ import java.util.UUID;
 public class SubscriptionUpdateRequest {
     private UUID transactionTokenId;
     private Integer amount;
-    private SubscriptionPeriod period;
-    private String cyclicalPeriod;
     private Integer initialAmount;
     private SubscriptionPlanSettings subscriptionPlan;
     private SubscriptionInstallmentPlan installmentPlan;
@@ -44,8 +42,6 @@ public class SubscriptionUpdateRequest {
      * Initialization constructor.
      * @param  transactionTokenId  UUID value for transactionTokenId.
      * @param  amount  Integer value for amount.
-     * @param  period  SubscriptionPeriod value for period.
-     * @param  cyclicalPeriod  String value for cyclicalPeriod.
      * @param  initialAmount  Integer value for initialAmount.
      * @param  subscriptionPlan  SubscriptionPlanSettings value for subscriptionPlan.
      * @param  installmentPlan  SubscriptionInstallmentPlan value for installmentPlan.
@@ -57,8 +53,6 @@ public class SubscriptionUpdateRequest {
     public SubscriptionUpdateRequest(
             UUID transactionTokenId,
             Integer amount,
-            SubscriptionPeriod period,
-            String cyclicalPeriod,
             Integer initialAmount,
             SubscriptionPlanSettings subscriptionPlan,
             SubscriptionInstallmentPlan installmentPlan,
@@ -68,8 +62,6 @@ public class SubscriptionUpdateRequest {
             SubscriptionUpdateNextPayment nextPayment) {
         this.transactionTokenId = transactionTokenId;
         this.amount = amount;
-        this.period = period;
-        this.cyclicalPeriod = cyclicalPeriod;
         this.initialAmount = initialAmount;
         this.subscriptionPlan = subscriptionPlan;
         this.installmentPlan = installmentPlan;
@@ -127,50 +119,6 @@ public class SubscriptionUpdateRequest {
     @JsonSetter("amount")
     public void setAmount(Integer amount) {
         this.amount = amount;
-    }
-
-    /**
-     * Getter for Period.
-     * Subscription Period schema.
-     * @return Returns the SubscriptionPeriod
-     */
-    @JsonGetter("period")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public SubscriptionPeriod getPeriod() {
-        return period;
-    }
-
-    /**
-     * Setter for Period.
-     * Subscription Period schema.
-     * @param period Value for SubscriptionPeriod
-     */
-    @JsonSetter("period")
-    public void setPeriod(SubscriptionPeriod period) {
-        this.period = period;
-    }
-
-    /**
-     * Getter for CyclicalPeriod.
-     * ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used together with
-     * `period`. Only allowed before the subscription's first payment has been paid.
-     * @return Returns the String
-     */
-    @JsonGetter("cyclical_period")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getCyclicalPeriod() {
-        return cyclicalPeriod;
-    }
-
-    /**
-     * Setter for CyclicalPeriod.
-     * ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used together with
-     * `period`. Only allowed before the subscription's first payment has been paid.
-     * @param cyclicalPeriod Value for String
-     */
-    @JsonSetter("cyclical_period")
-    public void setCyclicalPeriod(String cyclicalPeriod) {
-        this.cyclicalPeriod = cyclicalPeriod;
     }
 
     /**
@@ -240,9 +188,7 @@ public class SubscriptionUpdateRequest {
 
     /**
      * Getter for Metadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @return Returns the GenericMetadata
@@ -255,9 +201,7 @@ public class SubscriptionUpdateRequest {
 
     /**
      * Setter for Metadata.
-     * A free-form dictionary for custom metadata (for example `order_id`). Reserved keys:
-     * `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed
-     * to payment processors that require them (e.g., konbini, bank transfer). Values that look like
+     * A free-form dictionary for custom metadata (for example `order_id`). Values that look like
      * numbers may be returned as numbers, even when sent as strings, so read every value as
      * `GenericMetadataValue`.
      * @param metadata Value for GenericMetadata
@@ -371,11 +315,11 @@ public class SubscriptionUpdateRequest {
     @Override
     public String toString() {
         return "SubscriptionUpdateRequest [" + "transactionTokenId=" + transactionTokenId
-                + ", amount=" + amount + ", period=" + period + ", cyclicalPeriod=" + cyclicalPeriod
-                + ", initialAmount=" + initialAmount + ", subscriptionPlan=" + subscriptionPlan
-                + ", installmentPlan=" + installmentPlan + ", metadata=" + metadata + ", status="
-                + status + ", scheduleSettings=" + scheduleSettings + ", nextPayment=" + nextPayment
-                + ", additionalProperties=" + additionalProperties + "]";
+                + ", amount=" + amount + ", initialAmount=" + initialAmount + ", subscriptionPlan="
+                + subscriptionPlan + ", installmentPlan=" + installmentPlan + ", metadata="
+                + metadata + ", status=" + status + ", scheduleSettings=" + scheduleSettings
+                + ", nextPayment=" + nextPayment + ", additionalProperties=" + additionalProperties
+                + "]";
     }
 
     /**
@@ -387,8 +331,6 @@ public class SubscriptionUpdateRequest {
         Builder builder = new Builder()
                 .transactionTokenId(getTransactionTokenId())
                 .amount(getAmount())
-                .period(getPeriod())
-                .cyclicalPeriod(getCyclicalPeriod())
                 .initialAmount(getInitialAmount())
                 .subscriptionPlan(getSubscriptionPlan())
                 .installmentPlan(getInstallmentPlan())
@@ -406,8 +348,6 @@ public class SubscriptionUpdateRequest {
     public static class Builder {
         private UUID transactionTokenId;
         private Integer amount;
-        private SubscriptionPeriod period;
-        private String cyclicalPeriod;
         private Integer initialAmount;
         private SubscriptionPlanSettings subscriptionPlan;
         private SubscriptionInstallmentPlan installmentPlan;
@@ -437,26 +377,6 @@ public class SubscriptionUpdateRequest {
          */
         public Builder amount(Integer amount) {
             this.amount = amount;
-            return this;
-        }
-
-        /**
-         * Setter for period.
-         * @param  period  SubscriptionPeriod value for period.
-         * @return Builder
-         */
-        public Builder period(SubscriptionPeriod period) {
-            this.period = period;
-            return this;
-        }
-
-        /**
-         * Setter for cyclicalPeriod.
-         * @param  cyclicalPeriod  String value for cyclicalPeriod.
-         * @return Builder
-         */
-        public Builder cyclicalPeriod(String cyclicalPeriod) {
-            this.cyclicalPeriod = cyclicalPeriod;
             return this;
         }
 
@@ -547,9 +467,9 @@ public class SubscriptionUpdateRequest {
          */
         public SubscriptionUpdateRequest build() {
             SubscriptionUpdateRequest model =
-                    new SubscriptionUpdateRequest(transactionTokenId, amount, period,
-                            cyclicalPeriod, initialAmount, subscriptionPlan, installmentPlan,
-                            metadata, status, scheduleSettings, nextPayment);
+                    new SubscriptionUpdateRequest(transactionTokenId, amount, initialAmount,
+                            subscriptionPlan, installmentPlan, metadata, status, scheduleSettings,
+                            nextPayment);
             model.additionalProperties = additionalProperties;
             return model;
         }

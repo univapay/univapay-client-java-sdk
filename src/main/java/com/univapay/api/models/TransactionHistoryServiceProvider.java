@@ -32,22 +32,6 @@ public enum TransactionHistoryServiceProvider {
 
     DOCOMO,
 
-    MERCARI,
-
-    AU,
-
-    RAKUTEN,
-
-    BARTONG,
-
-    JKOPAY,
-
-    GINKO_PAY,
-
-    AEON_PAY,
-
-    EROMNET,
-
     TEST;
 
     private static TreeMap<String, TransactionHistoryServiceProvider> valueMap = new TreeMap<>();
@@ -62,14 +46,6 @@ public enum TransactionHistoryServiceProvider {
         ALIPAY.value = "alipay";
         WE_CHAT.value = "we_chat";
         DOCOMO.value = "docomo";
-        MERCARI.value = "mercari";
-        AU.value = "au";
-        RAKUTEN.value = "rakuten";
-        BARTONG.value = "bartong";
-        JKOPAY.value = "jkopay";
-        GINKO_PAY.value = "ginko_pay";
-        AEON_PAY.value = "aeon_pay";
-        EROMNET.value = "eromnet";
         TEST.value = "test";
 
         valueMap.put("credit", CREDIT);
@@ -80,14 +56,6 @@ public enum TransactionHistoryServiceProvider {
         valueMap.put("alipay", ALIPAY);
         valueMap.put("we_chat", WE_CHAT);
         valueMap.put("docomo", DOCOMO);
-        valueMap.put("mercari", MERCARI);
-        valueMap.put("au", AU);
-        valueMap.put("rakuten", RAKUTEN);
-        valueMap.put("bartong", BARTONG);
-        valueMap.put("jkopay", JKOPAY);
-        valueMap.put("ginko_pay", GINKO_PAY);
-        valueMap.put("aeon_pay", AEON_PAY);
-        valueMap.put("eromnet", EROMNET);
         valueMap.put("test", TEST);
     }
 

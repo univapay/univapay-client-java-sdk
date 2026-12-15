@@ -39,12 +39,12 @@ Install the SDK by adding the following dependency in your project's pom.xml fil
 <dependency>
   <groupId>com.univapay</groupId>
   <artifactId>univapay-client-sdk</artifactId>
-  <version>1.2.4</version>
+  <version>1.2.5</version>
 </dependency>
 ```
 
 You can also view the package at:
-https://central.sonatype.com/artifact/com.univapay/univapay-client-sdk/1.2.4
+https://central.sonatype.com/artifact/com.univapay/univapay-client-sdk/1.2.5
 
 ## Test the SDK
 
@@ -141,7 +141,6 @@ This API uses the following authentication schemes.
 * [Cancel](doc/events/webhooks/cancel-handler.md)
 * [Subscription](doc/events/webhooks/subscription-handler.md)
 * [Bank-Transfer](doc/events/webhooks/bank-transfer-handler.md)
-* [Customs](doc/events/webhooks/customs-handler.md)
 
 ## SDK Infrastructure
 

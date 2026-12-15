@@ -21,7 +21,7 @@ Payment-type-specific details for this row. This is a single flat object coverin
 | `ConvenienceStore` | `String` | Optional | Legacy duplicate of `brand`. Present for `konbini` rows only. | String getConvenienceStore() | setConvenienceStore(String convenienceStore) |
 | `Brand` | `String` | Optional | Raw brand identifier for the payment method. Present for every payment type; the value set is payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for the other types. | String getBrand() | setBrand(String brand) |
 | `Gateway` | `String` | Optional | Raw gateway identifier that processed the payment. Present for every payment type. | String getGateway() | setGateway(String gateway) |
-| `ServiceProvider` | [`TransactionHistoryServiceProvider`](../../doc/models/transaction-history-service-provider.md) | Optional | Service provider, or `null` when not reported. | TransactionHistoryServiceProvider getServiceProvider() | setServiceProvider(TransactionHistoryServiceProvider serviceProvider) |
+| `ServiceProvider` | `String` | Optional | The processor or service provider that handled the payment (for example `credit`), or `null` when not reported. | String getServiceProvider() | setServiceProvider(String serviceProvider) |
 | `Refunds` | [`List<TransactionHistoryRefund>`](../../doc/models/transaction-history-refund.md) | Optional | Refunds issued against this charge. Present for charge rows only (`type: charge`); absent for refund rows. | List<TransactionHistoryRefund> getRefunds() | setRefunds(List<TransactionHistoryRefund> refunds) |
 | `Reason` | [`TransactionHistoryRefundReason`](../../doc/models/transaction-history-refund-reason.md) | Optional | Refund reason, or `null` when unset. | TransactionHistoryRefundReason getReason() | setReason(TransactionHistoryRefundReason reason) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
@@ -31,7 +31,6 @@ Payment-type-specific details for this row. This is a single flat object coverin
 ```java
 import com.univapay.api.models.TransactionHistoryRefund;
 import com.univapay.api.models.TransactionHistoryRefundStatus;
-import com.univapay.api.models.TransactionHistoryServiceProvider;
 import com.univapay.api.models.TransactionHistoryType;
 import com.univapay.api.models.TransactionHistoryUserData;
 import java.util.Arrays;
@@ -43,7 +42,7 @@ TransactionHistoryUserData transactionHistoryUserData = new TransactionHistoryUs
     .cardholderEmailAddress("test4@univapay.com")
     .brand("visa")
     .gateway("test")
-    .serviceProvider(TransactionHistoryServiceProvider.CREDIT)
+    .serviceProvider("credit")
     .refunds(Arrays.asList(
         new TransactionHistoryRefund.Builder()
             .refundId(UUID.fromString("11ef0000-0000-4000-8000-000000000010"))

@@ -30,7 +30,7 @@ public class TransactionHistoryUserData {
     private String convenienceStore;
     private OptionalNullable<String> brand;
     private OptionalNullable<String> gateway;
-    private OptionalNullable<TransactionHistoryServiceProvider> serviceProvider;
+    private OptionalNullable<String> serviceProvider;
     private List<TransactionHistoryRefund> refunds;
     private OptionalNullable<TransactionHistoryRefundReason> reason;
     private AdditionalProperties<Object> additionalProperties = 
@@ -52,7 +52,7 @@ public class TransactionHistoryUserData {
      * @param  convenienceStore  String value for convenienceStore.
      * @param  brand  String value for brand.
      * @param  gateway  String value for gateway.
-     * @param  serviceProvider  TransactionHistoryServiceProvider value for serviceProvider.
+     * @param  serviceProvider  String value for serviceProvider.
      * @param  refunds  List of TransactionHistoryRefund value for refunds.
      * @param  reason  TransactionHistoryRefundReason value for reason.
      */
@@ -65,7 +65,7 @@ public class TransactionHistoryUserData {
             String convenienceStore,
             String brand,
             String gateway,
-            TransactionHistoryServiceProvider serviceProvider,
+            String serviceProvider,
             List<TransactionHistoryRefund> refunds,
             TransactionHistoryRefundReason reason) {
         this.type = type;
@@ -91,7 +91,7 @@ public class TransactionHistoryUserData {
      * @param  convenienceStore  String value for convenienceStore.
      * @param  brand  String value for brand.
      * @param  gateway  String value for gateway.
-     * @param  serviceProvider  TransactionHistoryServiceProvider value for serviceProvider.
+     * @param  serviceProvider  String value for serviceProvider.
      * @param  refunds  List of TransactionHistoryRefund value for refunds.
      * @param  reason  TransactionHistoryRefundReason value for reason.
      */
@@ -100,8 +100,7 @@ public class TransactionHistoryUserData {
             OptionalNullable<String> cardholderEmailAddress,
             OptionalNullable<String> cardholderPhoneNumber, String customerName,
             String convenienceStore, OptionalNullable<String> brand,
-            OptionalNullable<String> gateway,
-            OptionalNullable<TransactionHistoryServiceProvider> serviceProvider,
+            OptionalNullable<String> gateway, OptionalNullable<String> serviceProvider,
             List<TransactionHistoryRefund> refunds,
             OptionalNullable<TransactionHistoryRefundReason> reason) {
         this.type = type;
@@ -381,38 +380,42 @@ public class TransactionHistoryUserData {
 
     /**
      * Internal Getter for ServiceProvider.
-     * Service provider, or `null` when not reported.
-     * @return Returns the Internal TransactionHistoryServiceProvider
+     * The processor or service provider that handled the payment (for example `credit`), or `null`
+     * when not reported.
+     * @return Returns the Internal String
      */
     @JsonGetter("service_provider")
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonSerialize(using = OptionalNullable.Serializer.class)
-    protected OptionalNullable<TransactionHistoryServiceProvider> internalGetServiceProvider() {
+    protected OptionalNullable<String> internalGetServiceProvider() {
         return this.serviceProvider;
     }
 
     /**
      * Getter for ServiceProvider.
-     * Service provider, or `null` when not reported.
-     * @return Returns the TransactionHistoryServiceProvider
+     * The processor or service provider that handled the payment (for example `credit`), or `null`
+     * when not reported.
+     * @return Returns the String
      */
-    public TransactionHistoryServiceProvider getServiceProvider() {
+    public String getServiceProvider() {
         return OptionalNullable.getFrom(serviceProvider);
     }
 
     /**
      * Setter for ServiceProvider.
-     * Service provider, or `null` when not reported.
-     * @param serviceProvider Value for TransactionHistoryServiceProvider
+     * The processor or service provider that handled the payment (for example `credit`), or `null`
+     * when not reported.
+     * @param serviceProvider Value for String
      */
     @JsonSetter("service_provider")
-    public void setServiceProvider(TransactionHistoryServiceProvider serviceProvider) {
+    public void setServiceProvider(String serviceProvider) {
         this.serviceProvider = OptionalNullable.of(serviceProvider);
     }
 
     /**
      * UnSetter for ServiceProvider.
-     * Service provider, or `null` when not reported.
+     * The processor or service provider that handled the payment (for example `credit`), or `null`
+     * when not reported.
      */
     public void unsetServiceProvider() {
         serviceProvider = null;
@@ -561,7 +564,7 @@ public class TransactionHistoryUserData {
         private String convenienceStore;
         private OptionalNullable<String> brand;
         private OptionalNullable<String> gateway;
-        private OptionalNullable<TransactionHistoryServiceProvider> serviceProvider;
+        private OptionalNullable<String> serviceProvider;
         private List<TransactionHistoryRefund> refunds;
         private OptionalNullable<TransactionHistoryRefundReason> reason;
         private AdditionalProperties<Object> additionalProperties =
@@ -687,10 +690,10 @@ public class TransactionHistoryUserData {
 
         /**
          * Setter for serviceProvider.
-         * @param  serviceProvider  TransactionHistoryServiceProvider value for serviceProvider.
+         * @param  serviceProvider  String value for serviceProvider.
          * @return Builder
          */
-        public Builder serviceProvider(TransactionHistoryServiceProvider serviceProvider) {
+        public Builder serviceProvider(String serviceProvider) {
             this.serviceProvider = OptionalNullable.of(serviceProvider);
             return this;
         }

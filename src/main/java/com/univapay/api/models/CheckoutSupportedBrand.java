@@ -266,7 +266,7 @@ public class CheckoutSupportedBrand {
 
     /**
      * Getter for DynamicInfo.
-     * Whether the brand's supported feature set is resolved dynamically.
+     * Whether the brand's payment-screen display information must be fetched separately.
      * @return Returns the Boolean
      */
     @JsonGetter("dynamic_info")
@@ -277,7 +277,7 @@ public class CheckoutSupportedBrand {
 
     /**
      * Setter for DynamicInfo.
-     * Whether the brand's supported feature set is resolved dynamically.
+     * Whether the brand's payment-screen display information must be fetched separately.
      * @param dynamicInfo Value for Boolean
      */
     @JsonSetter("dynamic_info")

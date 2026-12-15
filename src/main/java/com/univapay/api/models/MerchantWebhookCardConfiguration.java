@@ -472,7 +472,7 @@ public class MerchantWebhookCardConfiguration {
 
     /**
      * Internal Getter for FailOnNewEmail.
-     * Rejects card charges from previously unseen customer email addresses.
+     * Rejects a card charge when the same card was previously used with a different email address.
      * @return Returns the Internal Boolean
      */
     @JsonGetter("fail_on_new_email")
@@ -484,7 +484,7 @@ public class MerchantWebhookCardConfiguration {
 
     /**
      * Getter for FailOnNewEmail.
-     * Rejects card charges from previously unseen customer email addresses.
+     * Rejects a card charge when the same card was previously used with a different email address.
      * @return Returns the Boolean
      */
     public Boolean getFailOnNewEmail() {
@@ -493,7 +493,7 @@ public class MerchantWebhookCardConfiguration {
 
     /**
      * Setter for FailOnNewEmail.
-     * Rejects card charges from previously unseen customer email addresses.
+     * Rejects a card charge when the same card was previously used with a different email address.
      * @param failOnNewEmail Value for Boolean
      */
     @JsonSetter("fail_on_new_email")
@@ -503,7 +503,7 @@ public class MerchantWebhookCardConfiguration {
 
     /**
      * UnSetter for FailOnNewEmail.
-     * Rejects card charges from previously unseen customer email addresses.
+     * Rejects a card charge when the same card was previously used with a different email address.
      */
     public void unsetFailOnNewEmail() {
         failOnNewEmail = null;

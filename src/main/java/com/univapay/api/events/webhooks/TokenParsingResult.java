@@ -72,17 +72,6 @@ public abstract class TokenParsingResult {
     }
 
     /**
-     * Fired when the CVV auth check status for a token changes. The `data` field contains the full
-     * TransactionToken object.
-     * @param tokenCvvAuthCheckUpdated TokenWebhookEvent value for tokenCvvAuthCheckUpdated.
-     * @return The TokenCvvAuthCheckUpdatedCase object.
-     */
-    public static TokenParsingResult fromTokenCvvAuthCheckUpdated(
-            TokenWebhookEvent tokenCvvAuthCheckUpdated) {
-        return tokenCvvAuthCheckUpdated == null ? null : new TokenCvvAuthCheckUpdatedCase(tokenCvvAuthCheckUpdated);
-    }
-
-    /**
      * Fired when a transaction token is replaced by a new token (e.g., after card update). The
      * `data` field contains the replacement TransactionToken object.
      * @param tokenReplaced TokenWebhookEvent value for tokenReplaced.
@@ -149,11 +138,6 @@ public abstract class TokenParsingResult {
             }
 
             @Override
-            public R tokenCvvAuthCheckUpdated(TokenWebhookEvent tokenCvvAuthCheckUpdated) {
-                return someCases.tokenCvvAuthCheckUpdated(tokenCvvAuthCheckUpdated);
-            }
-
-            @Override
             public R tokenReplaced(TokenWebhookEvent tokenReplaced) {
                 return someCases.tokenReplaced(tokenReplaced);
             }
@@ -183,8 +167,6 @@ public abstract class TokenParsingResult {
 
         R tokenCvvAuthUpdated(TokenWebhookEvent tokenCvvAuthUpdated);
 
-        R tokenCvvAuthCheckUpdated(TokenWebhookEvent tokenCvvAuthCheckUpdated);
-
         R tokenReplaced(TokenWebhookEvent tokenReplaced);
 
         R recurringTokenDeleted(TokenWebhookEvent recurringTokenDeleted);
@@ -204,8 +186,6 @@ public abstract class TokenParsingResult {
         default R tokenThreeDsUpdated(TokenWebhookEvent tokenThreeDsUpdated) { return null; }
 
         default R tokenCvvAuthUpdated(TokenWebhookEvent tokenCvvAuthUpdated) { return null; }
-
-        default R tokenCvvAuthCheckUpdated(TokenWebhookEvent tokenCvvAuthCheckUpdated) { return null; }
 
         default R tokenReplaced(TokenWebhookEvent tokenReplaced) { return null; }
 
@@ -339,37 +319,6 @@ public abstract class TokenParsingResult {
     }
 
     /**
-     * This is a implementation class for TokenCvvAuthCheckUpdatedCase.
-     */
-    @JsonDeserialize(using = JsonDeserializer.None.class)
-    @TypeCombinatorCase(type = "TokenWebhookEvent")
-    private static class TokenCvvAuthCheckUpdatedCase extends TokenParsingResult {
-
-        @JsonValue
-        private TokenWebhookEvent tokenCvvAuthCheckUpdated;
-
-        TokenCvvAuthCheckUpdatedCase(TokenWebhookEvent tokenCvvAuthCheckUpdated) {
-            this.tokenCvvAuthCheckUpdated = tokenCvvAuthCheckUpdated;
-        }
-
-        @Override
-        public <R> R match(Cases<R> cases) {
-            return cases.tokenCvvAuthCheckUpdated(this.tokenCvvAuthCheckUpdated);
-        }
-
-        @JsonCreator
-        private TokenCvvAuthCheckUpdatedCase(JsonNode jsonNode) throws IOException {
-            this.tokenCvvAuthCheckUpdated = ApiHelper.deserialize(jsonNode,
-                TokenWebhookEvent.class);
-        }
-
-        @Override
-        public String toString() {
-            return tokenCvvAuthCheckUpdated.toString();
-        }
-    }
-
-    /**
      * This is a implementation class for TokenReplacedCase.
      */
     @JsonDeserialize(using = JsonDeserializer.None.class)
@@ -455,7 +404,6 @@ public abstract class TokenParsingResult {
                         Collections.singletonMap("token_updated", TokenUpdatedCase.class),
                         Collections.singletonMap("token_three_ds_updated", TokenThreeDsUpdatedCase.class),
                         Collections.singletonMap("token_cvv_auth_updated", TokenCvvAuthUpdatedCase.class),
-                        Collections.singletonMap("token_cvv_auth_check_updated", TokenCvvAuthCheckUpdatedCase.class),
                         Collections.singletonMap("token_replaced", TokenReplacedCase.class),
                         Collections.singletonMap("recurring_token_deleted", RecurringTokenDeletedCase.class));
 

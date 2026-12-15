@@ -106,7 +106,7 @@ public class MerchantWebhookRecurringTokenConfiguration {
 
     /**
      * Internal Getter for ChargeWaitPeriod.
-     * ISO-8601 duration to wait before first recurring charge.
+     * ISO-8601 interval after which a recurring token can be used again.
      * @return Returns the Internal String
      */
     @JsonGetter("charge_wait_period")
@@ -118,7 +118,7 @@ public class MerchantWebhookRecurringTokenConfiguration {
 
     /**
      * Getter for ChargeWaitPeriod.
-     * ISO-8601 duration to wait before first recurring charge.
+     * ISO-8601 interval after which a recurring token can be used again.
      * @return Returns the String
      */
     public String getChargeWaitPeriod() {
@@ -127,7 +127,7 @@ public class MerchantWebhookRecurringTokenConfiguration {
 
     /**
      * Setter for ChargeWaitPeriod.
-     * ISO-8601 duration to wait before first recurring charge.
+     * ISO-8601 interval after which a recurring token can be used again.
      * @param chargeWaitPeriod Value for String
      */
     @JsonSetter("charge_wait_period")
@@ -137,7 +137,7 @@ public class MerchantWebhookRecurringTokenConfiguration {
 
     /**
      * UnSetter for ChargeWaitPeriod.
-     * ISO-8601 duration to wait before first recurring charge.
+     * ISO-8601 interval after which a recurring token can be used again.
      */
     public void unsetChargeWaitPeriod() {
         chargeWaitPeriod = null;

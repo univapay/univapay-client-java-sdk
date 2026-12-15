@@ -1,7 +1,7 @@
 
 # Token Webhook Event
 
-Webhook envelope for transaction token lifecycle events. Fired as `token_created` when a token is created, `token_updated` on metadata changes, `token_three_ds_updated` on 3-D Secure data changes, `token_cvv_auth_updated` on CVV authorization changes, `token_cvv_auth_check_updated` on CVV auth check changes, `token_replaced` when a token is replaced by a new one (e.g., after a card update), and `recurring_token_deleted` when a recurring token is deleted. The `data` field contains the full TransactionToken object at the time of the event.
+Webhook envelope for transaction token lifecycle events. Fired as `token_created` when a token is created, `token_updated` on metadata changes, `token_three_ds_updated` on 3-D Secure data changes, `token_cvv_auth_updated` on CVV authorization changes, `token_replaced` when a token is replaced by a new one (e.g., after a card update), and `recurring_token_deleted` when a recurring token is deleted. The `data` field contains the full TransactionToken object at the time of the event.
 
 *This model accepts additional fields of type Object.*
 
@@ -14,7 +14,7 @@ Webhook envelope for transaction token lifecycle events. Fired as `token_created
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
 | `Id` | `UUID` | Optional | Unique ID of this webhook delivery. | UUID getId() | setId(UUID id) |
-| `Event` | [`TokenEvent`](../../doc/models/token-event.md) | Required | Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`, `token_cvv_auth_updated`, `token_cvv_auth_check_updated`, `token_replaced`, or `recurring_token_deleted`. | TokenEvent getEvent() | setEvent(TokenEvent event) |
+| `Event` | [`TokenEvent`](../../doc/models/token-event.md) | Required | Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`, `token_cvv_auth_updated`, `token_replaced`, or `recurring_token_deleted`. | TokenEvent getEvent() | setEvent(TokenEvent event) |
 | `Data` | [`TransactionToken`](../../doc/models/containers/transaction-token.md) | Optional | Stored transaction token resource. `payment_type` discriminates which variant applies — and therefore the concrete shape of `data` — per the mapping above. | TransactionToken getData() | setData(TransactionToken data) |
 | `CreatedOn` | `LocalDateTime` | Optional | Timestamp when the event was fired. | LocalDateTime getCreatedOn() | setCreatedOn(LocalDateTime createdOn) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |

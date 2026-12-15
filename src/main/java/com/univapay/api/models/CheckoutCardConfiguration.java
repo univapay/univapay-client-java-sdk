@@ -397,8 +397,8 @@ public class CheckoutCardConfiguration {
 
     /**
      * Internal Getter for FailOnNewEmail.
-     * Whether to reject card charges from previously unseen customer email addresses. `null` when
-     * not configured.
+     * Whether to reject a card charge when the same card was previously used with a different email
+     * address. `null` when not configured.
      * @return Returns the Internal Boolean
      */
     @JsonGetter("fail_on_new_email")
@@ -410,8 +410,8 @@ public class CheckoutCardConfiguration {
 
     /**
      * Getter for FailOnNewEmail.
-     * Whether to reject card charges from previously unseen customer email addresses. `null` when
-     * not configured.
+     * Whether to reject a card charge when the same card was previously used with a different email
+     * address. `null` when not configured.
      * @return Returns the Boolean
      */
     public Boolean getFailOnNewEmail() {
@@ -420,8 +420,8 @@ public class CheckoutCardConfiguration {
 
     /**
      * Setter for FailOnNewEmail.
-     * Whether to reject card charges from previously unseen customer email addresses. `null` when
-     * not configured.
+     * Whether to reject a card charge when the same card was previously used with a different email
+     * address. `null` when not configured.
      * @param failOnNewEmail Value for Boolean
      */
     @JsonSetter("fail_on_new_email")
@@ -431,8 +431,8 @@ public class CheckoutCardConfiguration {
 
     /**
      * UnSetter for FailOnNewEmail.
-     * Whether to reject card charges from previously unseen customer email addresses. `null` when
-     * not configured.
+     * Whether to reject a card charge when the same card was previously used with a different email
+     * address. `null` when not configured.
      */
     public void unsetFailOnNewEmail() {
         failOnNewEmail = null;

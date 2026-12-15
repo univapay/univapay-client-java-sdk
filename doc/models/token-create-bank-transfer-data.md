@@ -16,7 +16,6 @@ Token Create Bank Transfer Data schema.
 | `Brand` | `String` | Required | The bank brand identifier (e.g., 'aozora_bank'). | String getBrand() | setBrand(String brand) |
 | `ExpirationPeriod` | `String` | Optional | ISO 8601 duration format (e.g., 'PT168H'). | String getExpirationPeriod() | setExpirationPeriod(String expirationPeriod) |
 | `ExpirationTimeShift` | `String` | Optional | Time shift applied to the expiration, typically pushing it to the end of the day  in a specific timezone (e.g., '23:59:59+09:00'). | String getExpirationTimeShift() | setExpirationTimeShift(String expirationTimeShift) |
-| `Name` | `String` | Optional | The name of the customer initiating the transfer. | String getName() | setName(String name) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 
 ## Example
@@ -29,7 +28,6 @@ TokenCreateBankTransferData tokenCreateBankTransferData = new TokenCreateBankTra
 )
 .expirationPeriod("PT168H")
 .expirationTimeShift("23:59:59+09:00")
-.name("Taro Yamada")
 .build();
 ```
 

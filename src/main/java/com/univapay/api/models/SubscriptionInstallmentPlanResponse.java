@@ -125,8 +125,8 @@ public class SubscriptionInstallmentPlanResponse {
 
     /**
      * Internal Getter for FixedCyclesAmount.
-     * Total target amount for the fixed_cycle_amount plan type, in the smallest currency unit.
-     * Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
+     * Amount charged in each cycle for the fixed_cycle_amount plan type, in the smallest currency
+     * unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
      * differs from `subscription_plan`'s singular `fixed_cycle_amount`.
      * @return Returns the Internal Integer
      */
@@ -139,8 +139,8 @@ public class SubscriptionInstallmentPlanResponse {
 
     /**
      * Getter for FixedCyclesAmount.
-     * Total target amount for the fixed_cycle_amount plan type, in the smallest currency unit.
-     * Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
+     * Amount charged in each cycle for the fixed_cycle_amount plan type, in the smallest currency
+     * unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
      * differs from `subscription_plan`'s singular `fixed_cycle_amount`.
      * @return Returns the Integer
      */
@@ -150,8 +150,8 @@ public class SubscriptionInstallmentPlanResponse {
 
     /**
      * Setter for FixedCyclesAmount.
-     * Total target amount for the fixed_cycle_amount plan type, in the smallest currency unit.
-     * Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
+     * Amount charged in each cycle for the fixed_cycle_amount plan type, in the smallest currency
+     * unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
      * differs from `subscription_plan`'s singular `fixed_cycle_amount`.
      * @param fixedCyclesAmount Value for Integer
      */
@@ -162,8 +162,8 @@ public class SubscriptionInstallmentPlanResponse {
 
     /**
      * UnSetter for FixedCyclesAmount.
-     * Total target amount for the fixed_cycle_amount plan type, in the smallest currency unit.
-     * Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
+     * Amount charged in each cycle for the fixed_cycle_amount plan type, in the smallest currency
+     * unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key
      * differs from `subscription_plan`'s singular `fixed_cycle_amount`.
      */
     public void unsetFixedCyclesAmount() {

@@ -13,7 +13,6 @@ import com.univapay.api.exceptions.ApiException;
 import com.univapay.api.http.request.HttpMethod;
 import com.univapay.api.http.response.ApiResponse;
 import com.univapay.api.models.CursorDirectionQuery;
-import com.univapay.api.models.EnableTokenThreeDsRequest;
 import com.univapay.api.models.ModeQuery;
 import com.univapay.api.models.ThreeDsIssuerToken;
 import com.univapay.api.models.TransactionTokenActiveFilter;
@@ -145,8 +144,7 @@ public final class TransactionTokensApi extends BaseApi {
      * @param  search  Optional parameter: Case-insensitive free-text search.
      * @param  customerId  Optional parameter: Filter by customer ID.
      * @param  type  Optional parameter: Filter by token type. `one_time` tokens are excluded from
-     *         listings and cannot be filtered on; filtering to `recurring` requires the App Token
-     *         Secret.
+     *         listings and cannot be filtered on.
      * @param  mode  Optional parameter: Filter by environment mode.
      * @param  active  Optional parameter: Filter recurring tokens by whether they are still active.
      * @param  limit  Optional parameter: Maximum number of resources to return in one page.
@@ -176,8 +174,7 @@ public final class TransactionTokensApi extends BaseApi {
      * @param  search  Optional parameter: Case-insensitive free-text search.
      * @param  customerId  Optional parameter: Filter by customer ID.
      * @param  type  Optional parameter: Filter by token type. `one_time` tokens are excluded from
-     *         listings and cannot be filtered on; filtering to `recurring` requires the App Token
-     *         Secret.
+     *         listings and cannot be filtered on.
      * @param  mode  Optional parameter: Filter by environment mode.
      * @param  active  Optional parameter: Filter recurring tokens by whether they are still active.
      * @param  limit  Optional parameter: Maximum number of resources to return in one page.
@@ -287,8 +284,7 @@ public final class TransactionTokensApi extends BaseApi {
      * @param  search  Optional parameter: Case-insensitive free-text search.
      * @param  customerId  Optional parameter: Filter by customer ID.
      * @param  type  Optional parameter: Filter by token type. `one_time` tokens are excluded from
-     *         listings and cannot be filtered on; filtering to `recurring` requires the App Token
-     *         Secret.
+     *         listings and cannot be filtered on.
      * @param  mode  Optional parameter: Filter by environment mode.
      * @param  active  Optional parameter: Filter recurring tokens by whether they are still active.
      * @param  limit  Optional parameter: Maximum number of resources to return in one page.
@@ -320,8 +316,7 @@ public final class TransactionTokensApi extends BaseApi {
      * @param  search  Optional parameter: Case-insensitive free-text search.
      * @param  customerId  Optional parameter: Filter by customer ID.
      * @param  type  Optional parameter: Filter by token type. `one_time` tokens are excluded from
-     *         listings and cannot be filtered on; filtering to `recurring` requires the App Token
-     *         Secret.
+     *         listings and cannot be filtered on.
      * @param  mode  Optional parameter: Filter by environment mode.
      * @param  active  Optional parameter: Filter recurring tokens by whether they are still active.
      * @param  limit  Optional parameter: Maximum number of resources to return in one page.
@@ -537,8 +532,9 @@ public final class TransactionTokensApi extends BaseApi {
      * practice to create an entirely new transaction token using Univapay's frontend integrations
      * (**Link Form**, **Widget**, or **Inline Form**). This allows Univapay to securely handle the
      * customer's payment data without it ever touching your servers. --- **Legacy Usage:** Updates
-     * CVV, Address, Email, or Card Details. *Note: If updating only the CVV to resolve a
-     * `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not required.*.
+     * the CVV, cardholder name, billing address, phone number, email, or metadata. *Note: If
+     * updating only the CVV to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application
+     * token secret is not required.*.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  id  Required parameter: The unique identifier of the resource.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
@@ -564,8 +560,9 @@ public final class TransactionTokensApi extends BaseApi {
      * practice to create an entirely new transaction token using Univapay's frontend integrations
      * (**Link Form**, **Widget**, or **Inline Form**). This allows Univapay to securely handle the
      * customer's payment data without it ever touching your servers. --- **Legacy Usage:** Updates
-     * CVV, Address, Email, or Card Details. *Note: If updating only the CVV to resolve a
-     * `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not required.*.
+     * the CVV, cardholder name, billing address, phone number, email, or metadata. *Note: If
+     * updating only the CVV to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application
+     * token secret is not required.*.
      * @param  storeId  Required parameter: The unique identifier of the store.
      * @param  id  Required parameter: The unique identifier of the resource.
      * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
@@ -707,212 +704,6 @@ public final class TransactionTokensApi extends BaseApi {
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
-                        .nullify404(false)
-                        .localErrorCase("400",
-                                 ErrorCase.setTemplate("HTTP 400 Bad Request: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("401",
-                                 ErrorCase.setTemplate("HTTP 401 Unauthorized: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("403",
-                                 ErrorCase.setTemplate("HTTP 403 Forbidden: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("404",
-                                 ErrorCase.setTemplate("HTTP 404 Not Found: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("429",
-                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("409",
-                                 ErrorCase.setTemplate("HTTP 409 Conflict: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("500",
-                                 ErrorCase.setTemplate("HTTP 500 Server Error: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("503",
-                                 ErrorCase.setTemplate("HTTP 503 Unavailable: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("504",
-                                 ErrorCase.setTemplate("HTTP 504 Timeout: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase(ErrorCase.DEFAULT,
-                                 ErrorCase.setTemplate("HTTP {$statusCode}: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .globalErrorCase(GLOBAL_ERROR_CASES))
-                .build();
-    }
-
-    /**
-     * Enables 3-D Secure on an existing `recurring` transaction token that was created without it.
-     * Only applies to `recurring` tokens; returns an error if 3DS is already enabled. After calling
-     * this endpoint, poll the token until `data.three_ds.status` becomes `awaiting`, then use the
-     * token 3DS issuer token endpoint to complete authentication.
-     * @param  storeId  Required parameter: The unique identifier of the store.
-     * @param  id  Required parameter: The unique identifier of the resource.
-     * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
-     *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
-     * @param  body  Optional parameter: Optional request payload. Omit entirely, or omit
-     *         `redirect_endpoint`, if no redirect is needed.
-     * @return    Returns the TransactionToken wrapped in ApiResponse response from the API call
-     * @throws    ApiException    Represents error response from the server.
-     * @throws    IOException    Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<TransactionToken> enableTokenThreeDs(
-            final UUID storeId,
-            final UUID id,
-            final String idempotencyKey,
-            final EnableTokenThreeDsRequest body) throws ApiException, IOException {
-        return prepareEnableTokenThreeDsRequest(storeId, id, idempotencyKey, body).execute();
-    }
-
-    /**
-     * Enables 3-D Secure on an existing `recurring` transaction token that was created without it.
-     * Only applies to `recurring` tokens; returns an error if 3DS is already enabled. After calling
-     * this endpoint, poll the token until `data.three_ds.status` becomes `awaiting`, then use the
-     * token 3DS issuer token endpoint to complete authentication.
-     * @param  storeId  Required parameter: The unique identifier of the store.
-     * @param  id  Required parameter: The unique identifier of the resource.
-     * @param  idempotencyKey  Optional parameter: An optional idempotency key to prevent double
-     *         charges and duplicate operations. We recommend a randomly generated UUID (v4).
-     * @param  body  Optional parameter: Optional request payload. Omit entirely, or omit
-     *         `redirect_endpoint`, if no redirect is needed.
-     * @return    Returns the TransactionToken wrapped in ApiResponse response from the API call
-     */
-    public CompletableFuture<ApiResponse<TransactionToken>> enableTokenThreeDsAsync(
-            final UUID storeId,
-            final UUID id,
-            final String idempotencyKey,
-            final EnableTokenThreeDsRequest body) {
-        try {
-            return prepareEnableTokenThreeDsRequest(storeId, id, idempotencyKey, body).executeAsync();
-        } catch (Exception e) {
-            throw new CompletionException(e);
-        }
-    }
-
-    /**
-     * Builds the ApiCall object for enableTokenThreeDs.
-     */
-    private ApiCall<ApiResponse<TransactionToken>, ApiException> prepareEnableTokenThreeDsRequest(
-            final UUID storeId,
-            final UUID id,
-            final String idempotencyKey,
-            final EnableTokenThreeDsRequest body) {
-        return new ApiCall.Builder<ApiResponse<TransactionToken>, ApiException>()
-                .globalConfig(getGlobalConfiguration())
-                .requestBuilder(requestBuilder -> requestBuilder
-                        .server(Server.ENUM_DEFAULT.value())
-                        .path("/stores/{storeId}/tokens/{id}/three_ds")
-                        .bodyParam(param -> param.value(body).isRequired(false))
-                        .bodySerializer(() ->  ApiHelper.serialize(body))
-                        .templateParam(param -> param.key("storeId").value(storeId)
-                                .shouldEncode(true))
-                        .templateParam(param -> param.key("id").value(id)
-                                .shouldEncode(true))
-                        .headerParam(param -> param.key("Content-Type")
-                                .value("application/json").isRequired(false))
-                        .headerParam(param -> param.key("Idempotency-Key")
-                                .value(idempotencyKey).isRequired(false))
-                        .headerParam(param -> param.key("accept").value("application/json"))
-                        .withAuth(auth -> auth
-                                .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
-                        .httpMethod(HttpMethod.POST))
-                .responseHandler(responseHandler -> responseHandler
-                        .responseClassType(ResponseClassType.API_RESPONSE)
-                        .apiResponseDeserializer(
-                                response -> ApiHelper.deserialize(response, TransactionToken.class))
-                        .nullify404(false)
-                        .localErrorCase("400",
-                                 ErrorCase.setTemplate("HTTP 400 Bad Request: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("401",
-                                 ErrorCase.setTemplate("HTTP 401 Unauthorized: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("403",
-                                 ErrorCase.setTemplate("HTTP 403 Forbidden: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("404",
-                                 ErrorCase.setTemplate("HTTP 404 Not Found: {$response.body#/code}",
-                                (reason, context) -> new ApiErrorException(reason, context)))
-                        .localErrorCase("429",
-                                 ErrorCase.setTemplate("HTTP 429 Rate Limited: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("409",
-                                 ErrorCase.setTemplate("HTTP 409 Conflict: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("500",
-                                 ErrorCase.setTemplate("HTTP 500 Server Error: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("503",
-                                 ErrorCase.setTemplate("HTTP 503 Unavailable: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase("504",
-                                 ErrorCase.setTemplate("HTTP 504 Timeout: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .localErrorCase(ErrorCase.DEFAULT,
-                                 ErrorCase.setTemplate("HTTP {$statusCode}: {$response.body#/code}",
-                                (reason, context) -> new ApiException(reason, context)))
-                        .globalErrorCase(GLOBAL_ERROR_CASES))
-                .build();
-    }
-
-    /**
-     * Disables 3-D Secure on an existing `recurring` transaction token. Only applies to `recurring`
-     * tokens.
-     * @param  storeId  Required parameter: The unique identifier of the store.
-     * @param  id  Required parameter: The unique identifier of the resource.
-     * @return    Returns the TransactionToken wrapped in ApiResponse response from the API call
-     * @throws    ApiException    Represents error response from the server.
-     * @throws    IOException    Signals that an I/O exception of some sort has occurred.
-     */
-    public ApiResponse<TransactionToken> disableTokenThreeDs(
-            final UUID storeId,
-            final UUID id) throws ApiException, IOException {
-        return prepareDisableTokenThreeDsRequest(storeId, id).execute();
-    }
-
-    /**
-     * Disables 3-D Secure on an existing `recurring` transaction token. Only applies to `recurring`
-     * tokens.
-     * @param  storeId  Required parameter: The unique identifier of the store.
-     * @param  id  Required parameter: The unique identifier of the resource.
-     * @return    Returns the TransactionToken wrapped in ApiResponse response from the API call
-     */
-    public CompletableFuture<ApiResponse<TransactionToken>> disableTokenThreeDsAsync(
-            final UUID storeId,
-            final UUID id) {
-        try {
-            return prepareDisableTokenThreeDsRequest(storeId, id).executeAsync();
-        } catch (Exception e) {
-            throw new CompletionException(e);
-        }
-    }
-
-    /**
-     * Builds the ApiCall object for disableTokenThreeDs.
-     */
-    private ApiCall<ApiResponse<TransactionToken>, ApiException> prepareDisableTokenThreeDsRequest(
-            final UUID storeId,
-            final UUID id) {
-        return new ApiCall.Builder<ApiResponse<TransactionToken>, ApiException>()
-                .globalConfig(getGlobalConfiguration())
-                .requestBuilder(requestBuilder -> requestBuilder
-                        .server(Server.ENUM_DEFAULT.value())
-                        .path("/stores/{storeId}/tokens/{id}/three_ds")
-                        .templateParam(param -> param.key("storeId").value(storeId)
-                                .shouldEncode(true))
-                        .templateParam(param -> param.key("id").value(id)
-                                .shouldEncode(true))
-                        .headerParam(param -> param.key("accept").value("application/json"))
-                        .withAuth(auth -> auth
-                                .add("JWT_TOKEN"))
-                        .arraySerializationFormat(ArraySerializationFormat.PLAIN)
-                        .httpMethod(HttpMethod.DELETE))
-                .responseHandler(responseHandler -> responseHandler
-                        .responseClassType(ResponseClassType.API_RESPONSE)
-                        .apiResponseDeserializer(
-                                response -> ApiHelper.deserialize(response, TransactionToken.class))
                         .nullify404(false)
                         .localErrorCase("400",
                                  ErrorCase.setTemplate("HTTP 400 Bad Request: {$response.body#/code}",

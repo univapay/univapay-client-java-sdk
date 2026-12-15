@@ -90,7 +90,8 @@ public class SubscriptionPlanSettings {
 
     /**
      * Getter for FixedCycleAmount.
-     * Total target amount for fixed_cycle_amount plan.
+     * Amount charged in each cycle for the fixed_cycle_amount plan. The subscription `amount` is
+     * the plan total.
      * @return Returns the Integer
      */
     @JsonGetter("fixed_cycle_amount")
@@ -101,7 +102,8 @@ public class SubscriptionPlanSettings {
 
     /**
      * Setter for FixedCycleAmount.
-     * Total target amount for fixed_cycle_amount plan.
+     * Amount charged in each cycle for the fixed_cycle_amount plan. The subscription `amount` is
+     * the plan total.
      * @param fixedCycleAmount Value for Integer
      */
     @JsonSetter("fixed_cycle_amount")

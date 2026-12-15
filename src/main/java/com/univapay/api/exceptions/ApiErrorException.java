@@ -93,33 +93,33 @@ public class ApiErrorException extends ApiException {
      * NON_SUBSCRIPTION_PAYMENT | Please specify a one-time token or recurring token to create a
      * charge. | | 400 | NOT_ONE_TIME_TOKEN | Only one-time tokens are supported. | | 400 |
      * NOT_SUBSCRIPTION_TOKEN | Please specify a subscription or recurring token. | | 400 |
-     * PARTIAL_CAPTURE_NOT_ALLOWED | Partial capture is not enabled for this payment method. Capture
-     * the full authorized amount instead. | | 400 | PARTIAL_CAPTURE_NOT_SUPPORTED | Partial capture
-     * is not supported. | | 400 | PAYMENT_EXPIRATION_EXCEEDS_PERIOD | Payment expiration date
-     * exceeds the allowed cycle. | | 400 | PAYMENT_TYPE_NOT_ALLOWED | The payment method of the
-     * transaction token cannot be used for this operation (for example, a bank transfer token on a
-     * subscription). | | 400 | PROCESSING_MODE_MISMATCH | Application token and transaction token
-     * modes do not match (e.g., live vs. test). | | 400 | QR_PROCESSING_DISABLED | QR processing is
-     * disabled for this payment method. | | 400 | RECURRING_TOKEN_DISABLED | Transaction token is
-     * disabled or the account lacks permission to use recurring tokens. | | 400 |
-     * RECURRING_USAGE_LIMIT_REQUIRED | The `usage_limit` parameter is required. | | 400 |
-     * RECURRING_USAGE_REQUIRES_CVV | CVV is required for recurring usage. | | 400 |
-     * REFUND_EXCEEDS_CHARGE_AMOUNT | The refund amount exceeds the charge amount. | | 400 |
-     * REFUND_NOT_ALLOWED | The payment method does not support refunds, or the refund was declined.
-     * | | 400 | REFUND_EXCEEDS_SALES | The refund amount exceeds the merchant's available balance
-     * limit. | | 400 | REFUND_NOT_WITHIN_BOUNDS | The combined partial refund amounts exceed the
-     * total charge amount. | | 400 | RESOURCE_LIMIT_REACHED | Resource limit reached. | | 400 |
-     * SUBSCRIPTION_ALREADY_ENDED | The subscription has already ended. | | 400 |
-     * SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN | The payment method is not allowed for this
-     * subscription plan. | | 400 | TOKEN_FOR_WRONG_STORE | The transaction token's store differs
-     * from the subscription's store. | | 400 | TRANSACTION_ALREADY_PROCESSED | Used transaction
-     * tokens cannot be specified again. | | 400 | TRANSACTION_TOKEN_EXPIRED | The transaction token
-     * has expired. | | 400 | USAGE_LIMIT_NOT_APPLICABLE | `usage_limit` cannot be specified here. |
-     * | 400 | VALIDATION_ERROR | There is a validation error in the request parameters. Check
-     * `errors` for details. | | 400 | CHARGE_AMOUNT_TOO_HIGH | The charge amount exceeds the
-     * maximum allowed limit. | | 400 | NOT_SUPPORTED_BY_PROCESSOR | The gateway does not support
-     * this request. | | 401 | AUTH_HEADER_MISSING | The `Authorization` header is missing. | | 401
-     * | EXPIRED_LOGIN_TOKEN | The login token has expired. | | 401 | INVALID_APP_TOKEN | The
+     * PARTIAL_CAPTURE_NOT_ALLOWED | Partial capture is not available. Capture the full authorized
+     * amount instead. | | 400 | PARTIAL_CAPTURE_NOT_SUPPORTED | Partial capture is not supported. |
+     * | 400 | PAYMENT_EXPIRATION_EXCEEDS_PERIOD | Payment expiration date exceeds the allowed
+     * cycle. | | 400 | PAYMENT_TYPE_NOT_ALLOWED | The payment method of the transaction token
+     * cannot be used for this operation (for example, a bank transfer token on a subscription). | |
+     * 400 | PROCESSING_MODE_MISMATCH | Application token and transaction token modes do not match
+     * (e.g., live vs. test). | | 400 | QR_PROCESSING_DISABLED | QR processing is disabled for this
+     * payment method. | | 400 | RECURRING_TOKEN_DISABLED | Transaction token is disabled or the
+     * account lacks permission to use recurring tokens. | | 400 | RECURRING_USAGE_LIMIT_REQUIRED |
+     * The `usage_limit` parameter is required. | | 400 | RECURRING_USAGE_REQUIRES_CVV | CVV is
+     * required for recurring usage. | | 400 | REFUND_EXCEEDS_CHARGE_AMOUNT | The refund amount
+     * exceeds the charge amount. | | 400 | REFUND_NOT_ALLOWED | The payment method does not support
+     * refunds, or the refund was declined. | | 400 | REFUND_EXCEEDS_SALES | The refund amount
+     * exceeds the merchant's available balance limit. | | 400 | REFUND_NOT_WITHIN_BOUNDS | The
+     * combined partial refund amounts exceed the total charge amount. | | 400 |
+     * RESOURCE_LIMIT_REACHED | Resource limit reached. | | 400 | SUBSCRIPTION_ALREADY_ENDED | The
+     * subscription has already ended. | | 400 | SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN |
+     * The payment method is not allowed for this subscription plan. | | 400 | TOKEN_FOR_WRONG_STORE
+     * | The transaction token's store differs from the subscription's store. | | 400 |
+     * TRANSACTION_ALREADY_PROCESSED | Used transaction tokens cannot be specified again. | | 400 |
+     * TRANSACTION_TOKEN_EXPIRED | The transaction token has expired. | | 400 |
+     * USAGE_LIMIT_NOT_APPLICABLE | `usage_limit` cannot be specified here. | | 400 |
+     * VALIDATION_ERROR | There is a validation error in the request parameters. Check `errors` for
+     * details. | | 400 | CHARGE_AMOUNT_TOO_HIGH | The charge amount exceeds the maximum allowed
+     * limit. | | 400 | NOT_SUPPORTED_BY_PROCESSOR | The gateway does not support this request. | |
+     * 401 | AUTH_HEADER_MISSING | The `Authorization` header is missing. | | 401 |
+     * EXPIRED_LOGIN_TOKEN | The login token has expired. | | 401 | INVALID_APP_TOKEN | The
      * specified application token is invalid. | | 401 | INVALID_CREDENTIALS | Authentication
      * credentials are invalid. | | 401 | INVALID_DOMAIN | The requested `Origin` domain is not
      * registered for the specified application token. | | 401 | INVALID_LOGIN_TOKEN | The login
@@ -192,33 +192,33 @@ public class ApiErrorException extends ApiException {
      * NON_SUBSCRIPTION_PAYMENT | Please specify a one-time token or recurring token to create a
      * charge. | | 400 | NOT_ONE_TIME_TOKEN | Only one-time tokens are supported. | | 400 |
      * NOT_SUBSCRIPTION_TOKEN | Please specify a subscription or recurring token. | | 400 |
-     * PARTIAL_CAPTURE_NOT_ALLOWED | Partial capture is not enabled for this payment method. Capture
-     * the full authorized amount instead. | | 400 | PARTIAL_CAPTURE_NOT_SUPPORTED | Partial capture
-     * is not supported. | | 400 | PAYMENT_EXPIRATION_EXCEEDS_PERIOD | Payment expiration date
-     * exceeds the allowed cycle. | | 400 | PAYMENT_TYPE_NOT_ALLOWED | The payment method of the
-     * transaction token cannot be used for this operation (for example, a bank transfer token on a
-     * subscription). | | 400 | PROCESSING_MODE_MISMATCH | Application token and transaction token
-     * modes do not match (e.g., live vs. test). | | 400 | QR_PROCESSING_DISABLED | QR processing is
-     * disabled for this payment method. | | 400 | RECURRING_TOKEN_DISABLED | Transaction token is
-     * disabled or the account lacks permission to use recurring tokens. | | 400 |
-     * RECURRING_USAGE_LIMIT_REQUIRED | The `usage_limit` parameter is required. | | 400 |
-     * RECURRING_USAGE_REQUIRES_CVV | CVV is required for recurring usage. | | 400 |
-     * REFUND_EXCEEDS_CHARGE_AMOUNT | The refund amount exceeds the charge amount. | | 400 |
-     * REFUND_NOT_ALLOWED | The payment method does not support refunds, or the refund was declined.
-     * | | 400 | REFUND_EXCEEDS_SALES | The refund amount exceeds the merchant's available balance
-     * limit. | | 400 | REFUND_NOT_WITHIN_BOUNDS | The combined partial refund amounts exceed the
-     * total charge amount. | | 400 | RESOURCE_LIMIT_REACHED | Resource limit reached. | | 400 |
-     * SUBSCRIPTION_ALREADY_ENDED | The subscription has already ended. | | 400 |
-     * SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN | The payment method is not allowed for this
-     * subscription plan. | | 400 | TOKEN_FOR_WRONG_STORE | The transaction token's store differs
-     * from the subscription's store. | | 400 | TRANSACTION_ALREADY_PROCESSED | Used transaction
-     * tokens cannot be specified again. | | 400 | TRANSACTION_TOKEN_EXPIRED | The transaction token
-     * has expired. | | 400 | USAGE_LIMIT_NOT_APPLICABLE | `usage_limit` cannot be specified here. |
-     * | 400 | VALIDATION_ERROR | There is a validation error in the request parameters. Check
-     * `errors` for details. | | 400 | CHARGE_AMOUNT_TOO_HIGH | The charge amount exceeds the
-     * maximum allowed limit. | | 400 | NOT_SUPPORTED_BY_PROCESSOR | The gateway does not support
-     * this request. | | 401 | AUTH_HEADER_MISSING | The `Authorization` header is missing. | | 401
-     * | EXPIRED_LOGIN_TOKEN | The login token has expired. | | 401 | INVALID_APP_TOKEN | The
+     * PARTIAL_CAPTURE_NOT_ALLOWED | Partial capture is not available. Capture the full authorized
+     * amount instead. | | 400 | PARTIAL_CAPTURE_NOT_SUPPORTED | Partial capture is not supported. |
+     * | 400 | PAYMENT_EXPIRATION_EXCEEDS_PERIOD | Payment expiration date exceeds the allowed
+     * cycle. | | 400 | PAYMENT_TYPE_NOT_ALLOWED | The payment method of the transaction token
+     * cannot be used for this operation (for example, a bank transfer token on a subscription). | |
+     * 400 | PROCESSING_MODE_MISMATCH | Application token and transaction token modes do not match
+     * (e.g., live vs. test). | | 400 | QR_PROCESSING_DISABLED | QR processing is disabled for this
+     * payment method. | | 400 | RECURRING_TOKEN_DISABLED | Transaction token is disabled or the
+     * account lacks permission to use recurring tokens. | | 400 | RECURRING_USAGE_LIMIT_REQUIRED |
+     * The `usage_limit` parameter is required. | | 400 | RECURRING_USAGE_REQUIRES_CVV | CVV is
+     * required for recurring usage. | | 400 | REFUND_EXCEEDS_CHARGE_AMOUNT | The refund amount
+     * exceeds the charge amount. | | 400 | REFUND_NOT_ALLOWED | The payment method does not support
+     * refunds, or the refund was declined. | | 400 | REFUND_EXCEEDS_SALES | The refund amount
+     * exceeds the merchant's available balance limit. | | 400 | REFUND_NOT_WITHIN_BOUNDS | The
+     * combined partial refund amounts exceed the total charge amount. | | 400 |
+     * RESOURCE_LIMIT_REACHED | Resource limit reached. | | 400 | SUBSCRIPTION_ALREADY_ENDED | The
+     * subscription has already ended. | | 400 | SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN |
+     * The payment method is not allowed for this subscription plan. | | 400 | TOKEN_FOR_WRONG_STORE
+     * | The transaction token's store differs from the subscription's store. | | 400 |
+     * TRANSACTION_ALREADY_PROCESSED | Used transaction tokens cannot be specified again. | | 400 |
+     * TRANSACTION_TOKEN_EXPIRED | The transaction token has expired. | | 400 |
+     * USAGE_LIMIT_NOT_APPLICABLE | `usage_limit` cannot be specified here. | | 400 |
+     * VALIDATION_ERROR | There is a validation error in the request parameters. Check `errors` for
+     * details. | | 400 | CHARGE_AMOUNT_TOO_HIGH | The charge amount exceeds the maximum allowed
+     * limit. | | 400 | NOT_SUPPORTED_BY_PROCESSOR | The gateway does not support this request. | |
+     * 401 | AUTH_HEADER_MISSING | The `Authorization` header is missing. | | 401 |
+     * EXPIRED_LOGIN_TOKEN | The login token has expired. | | 401 | INVALID_APP_TOKEN | The
      * specified application token is invalid. | | 401 | INVALID_CREDENTIALS | Authentication
      * credentials are invalid. | | 401 | INVALID_DOMAIN | The requested `Origin` domain is not
      * registered for the specified application token. | | 401 | INVALID_LOGIN_TOKEN | The login

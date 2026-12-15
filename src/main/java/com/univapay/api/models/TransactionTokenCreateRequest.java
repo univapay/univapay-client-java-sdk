@@ -85,10 +85,9 @@ public class TransactionTokenCreateRequest {
 
     /**
      * Getter for Type.
-     * Token type to create. The allowed values depend on `payment_type`: `card` and `konbini`
-     * accept all three types; `bank_transfer` accepts `one_time` and `recurring` only; `online`,
-     * `qr_scan` and `qr_merchant` accept `one_time` only. Any other combination is rejected with
-     * `INVALID_TOKEN_TYPE` on the `type` field.
+     * Token type to create. The allowed values depend on `payment_type`: `card` accepts all three
+     * types; `bank_transfer` accepts `one_time` and `recurring`; `konbini` and `online` accept
+     * `one_time`. Other combinations are rejected with `INVALID_TOKEN_TYPE` on the `type` field.
      * @return Returns the TransactionTokenCreateRequestType
      */
     @JsonGetter("type")
@@ -98,10 +97,9 @@ public class TransactionTokenCreateRequest {
 
     /**
      * Setter for Type.
-     * Token type to create. The allowed values depend on `payment_type`: `card` and `konbini`
-     * accept all three types; `bank_transfer` accepts `one_time` and `recurring` only; `online`,
-     * `qr_scan` and `qr_merchant` accept `one_time` only. Any other combination is rejected with
-     * `INVALID_TOKEN_TYPE` on the `type` field.
+     * Token type to create. The allowed values depend on `payment_type`: `card` accepts all three
+     * types; `bank_transfer` accepts `one_time` and `recurring`; `konbini` and `online` accept
+     * `one_time`. Other combinations are rejected with `INVALID_TOKEN_TYPE` on the `type` field.
      * @param type Value for TransactionTokenCreateRequestType
      */
     @JsonSetter("type")
@@ -111,7 +109,7 @@ public class TransactionTokenCreateRequest {
 
     /**
      * Getter for Email.
-     * Customer email address.
+     * Customer email address. Required when `payment_type` is `card`, `konbini` or `bank_transfer`.
      * @return Returns the String
      */
     @JsonGetter("email")
@@ -122,7 +120,7 @@ public class TransactionTokenCreateRequest {
 
     /**
      * Setter for Email.
-     * Customer email address.
+     * Customer email address. Required when `payment_type` is `card`, `konbini` or `bank_transfer`.
      * @param email Value for String
      */
     @JsonSetter("email")

@@ -30,10 +30,9 @@ import java.util.Map;
 public abstract class BankTransferParsingResult {
     
     /**
-     * Fired when the payment status of a bank transfer charge changes (e.g., when a deposit is
-     * received and matched against the expected amount). The `data` field contains a
-     * `BankTransferStatusData` object with the extension record, deposit amounts, and originating
-     * charge/token metadata.
+     * Fired when the deposit status of a bank transfer charge changes to `insufficient` (short
+     * deposit). The `data` field contains a `BankTransferStatusData` object with the extension
+     * record, deposit amounts, and originating charge/token metadata.
      * @param bankTransferStatusUpdated BankTransferStatusWebhookCallback value for bankTransferStatusUpdated.
      * @return The BankTransferStatusUpdatedCase object.
      */

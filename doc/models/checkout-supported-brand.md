@@ -18,7 +18,7 @@ Feature support and capability flags for a single payment-type / brand combinati
 | `CardBrand` | `String` | Optional | Legacy alias of `brand`. Present only when `payment_type` is `card` or `apple_pay`. | String getCardBrand() | setCardBrand(String cardBrand) |
 | `QrBrand` | `String` | Optional | Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`. | String getQrBrand() | setQrBrand(String qrBrand) |
 | `OnlineBrand` | `String` | Optional | Legacy alias of `brand`. Present only when `payment_type` is `online`. | String getOnlineBrand() | setOnlineBrand(String onlineBrand) |
-| `DynamicInfo` | `Boolean` | Optional | Whether the brand's supported feature set is resolved dynamically. | Boolean getDynamicInfo() | setDynamicInfo(Boolean dynamicInfo) |
+| `DynamicInfo` | `Boolean` | Optional | Whether the brand's payment-screen display information must be fetched separately. | Boolean getDynamicInfo() | setDynamicInfo(Boolean dynamicInfo) |
 | `SupportAuthCapture` | `Boolean` | Optional | Whether the brand supports separate authorization and capture. | Boolean getSupportAuthCapture() | setSupportAuthCapture(Boolean supportAuthCapture) |
 | `RequiresFullName` | `Boolean` | Optional | Whether the brand requires the cardholder's full name. | Boolean getRequiresFullName() | setRequiresFullName(Boolean requiresFullName) |
 | `RequiresCvv` | `Boolean` | Optional | Whether the brand requires a CVV. | Boolean getRequiresCvv() | setRequiresCvv(Boolean requiresCvv) |

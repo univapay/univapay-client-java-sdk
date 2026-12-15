@@ -15,8 +15,6 @@ Transaction Token Create Request Data schema.
 | [`TokenCreateKonbiniData`](../../../doc/models/token-create-konbini-data.md) | TransactionTokenCreateRequestData.fromTokenCreateKonbiniData(TokenCreateKonbiniData tokenCreateKonbiniData) |
 | [`TokenCreateOnlineData`](../../../doc/models/token-create-online-data.md) | TransactionTokenCreateRequestData.fromTokenCreateOnlineData(TokenCreateOnlineData tokenCreateOnlineData) |
 | [`TokenCreateBankTransferData`](../../../doc/models/token-create-bank-transfer-data.md) | TransactionTokenCreateRequestData.fromTokenCreateBankTransferData(TokenCreateBankTransferData tokenCreateBankTransferData) |
-| [`TokenCreateQrScanData`](../../../doc/models/token-create-qr-scan-data.md) | TransactionTokenCreateRequestData.fromTokenCreateQrScanData(TokenCreateQrScanData tokenCreateQrScanData) |
-| [`TokenCreateQrMerchantData`](../../../doc/models/token-create-qr-merchant-data.md) | TransactionTokenCreateRequestData.fromTokenCreateQrMerchantData(TokenCreateQrMerchantData tokenCreateQrMerchantData) |
 
 ## TokenCreateCardData
 
@@ -27,9 +25,11 @@ Transaction Token Create Request Data schema.
 ```java
 TransactionTokenCreateRequestData.fromTokenCreateCardData(
         new TokenCreateCardData.Builder(
+            "TARO YAMADA",
             "4242424242424242",
             "12",
-            "2026"
+            "2026",
+            "123"
         )
         .build()
     )
@@ -88,37 +88,6 @@ TransactionTokenCreateRequestData.fromTokenCreateBankTransferData(
         )
         .expirationPeriod("PT168H")
         .expirationTimeShift("23:59:59+09:00")
-        .name("Taro Yamada")
-        .build()
-    )
-```
-
-## TokenCreateQrScanData
-
-### Initialization Code
-
-#### Example
-
-```java
-TransactionTokenCreateRequestData.fromTokenCreateQrScanData(
-        new TokenCreateQrScanData.Builder(
-            "091234567890123456789012345"
-        )
-        .build()
-    )
-```
-
-## TokenCreateQrMerchantData
-
-### Initialization Code
-
-#### Example
-
-```java
-TransactionTokenCreateRequestData.fromTokenCreateQrMerchantData(
-        new TokenCreateQrMerchantData.Builder(
-            "pay_pay_merchant"
-        )
         .build()
     )
 ```

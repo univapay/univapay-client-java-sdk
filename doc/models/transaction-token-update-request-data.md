@@ -15,9 +15,6 @@ Transaction Token Update Request Data schema.
 |  --- | --- | --- | --- | --- | --- |
 | `Cvv` | `String` | Optional | Update if RECURRING_USAGE_REQUIRES_CVV error occurs. | String getCvv() | setCvv(String cvv) |
 | `Cardholder` | `String` | Optional | Cardholder name. | String getCardholder() | setCardholder(String cardholder) |
-| `CardNumber` | `String` | Optional | Card number. | String getCardNumber() | setCardNumber(String cardNumber) |
-| `ExpMonth` | `Integer` | Optional | Card expiration month. | Integer getExpMonth() | setExpMonth(Integer expMonth) |
-| `ExpYear` | `Integer` | Optional | Card expiration year. | Integer getExpYear() | setExpYear(Integer expYear) |
 | `Line1` | `String` | Optional | Primary street address line. | String getLine1() | setLine1(String line1) |
 | `Line2` | `String` | Optional | Secondary street address line. | String getLine2() | setLine2(String line2) |
 | `State` | `String` | Optional | State or prefecture. | String getState() | setState(String state) |
@@ -36,9 +33,6 @@ import com.univapay.api.models.TransactionTokenUpdateRequestDataPhoneNumber;
 TransactionTokenUpdateRequestData transactionTokenUpdateRequestData = new TransactionTokenUpdateRequestData.Builder()
     .cvv("123")
     .cardholder("TARO YAMADA")
-    .cardNumber("4242424242424242")
-    .expMonth(12)
-    .expYear(2026)
     .line1("1-1-1")
     .line2("Shibakoen")
     .state("Tokyo")

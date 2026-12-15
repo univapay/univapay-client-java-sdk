@@ -13,11 +13,11 @@ Token Create Card Data schema.
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `Cardholder` | `String` | Optional | Cardholder name. | String getCardholder() | setCardholder(String cardholder) |
+| `Cardholder` | `String` | Required | Cardholder name. | String getCardholder() | setCardholder(String cardholder) |
 | `CardNumber` | `String` | Required | Card number. | String getCardNumber() | setCardNumber(String cardNumber) |
 | `ExpMonth` | `String` | Required | Card expiration month. | String getExpMonth() | setExpMonth(String expMonth) |
 | `ExpYear` | `String` | Required | Card expiration year. | String getExpYear() | setExpYear(String expYear) |
-| `Cvv` | `String` | Optional | Card security code. | String getCvv() | setCvv(String cvv) |
+| `Cvv` | `String` | Required | Card security code. Required unless the store's `allow_empty_cvv` setting is enabled. | String getCvv() | setCvv(String cvv) |
 | `Line1` | `String` | Optional | Primary street address line. | String getLine1() | setLine1(String line1) |
 | `Line2` | `String` | Optional | Secondary street address line. | String getLine2() | setLine2(String line2) |
 | `State` | `String` | Optional | State or prefecture. | String getState() | setState(String state) |
@@ -35,9 +35,11 @@ Token Create Card Data schema.
 import com.univapay.api.models.TokenCreateCardData;
 
 TokenCreateCardData tokenCreateCardData = new TokenCreateCardData.Builder(
+    "TARO YAMADA",
     "4242424242424242",
     "12",
-    "2026"
+    "2026",
+    "123"
 )
 .build();
 ```
