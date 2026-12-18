@@ -25,7 +25,6 @@ public class CheckoutSupportedBrand {
     private CheckoutPaymentType paymentType;
     private String brand;
     private String cardBrand;
-    private String qrBrand;
     private String onlineBrand;
     private Boolean dynamicInfo;
     private Boolean supportAuthCapture;
@@ -51,7 +50,6 @@ public class CheckoutSupportedBrand {
      * @param  paymentType  CheckoutPaymentType value for paymentType.
      * @param  brand  String value for brand.
      * @param  cardBrand  String value for cardBrand.
-     * @param  qrBrand  String value for qrBrand.
      * @param  onlineBrand  String value for onlineBrand.
      * @param  dynamicInfo  Boolean value for dynamicInfo.
      * @param  supportAuthCapture  Boolean value for supportAuthCapture.
@@ -68,7 +66,6 @@ public class CheckoutSupportedBrand {
             CheckoutPaymentType paymentType,
             String brand,
             String cardBrand,
-            String qrBrand,
             String onlineBrand,
             Boolean dynamicInfo,
             Boolean supportAuthCapture,
@@ -83,7 +80,6 @@ public class CheckoutSupportedBrand {
         this.paymentType = paymentType;
         this.brand = brand;
         this.cardBrand = cardBrand;
-        this.qrBrand = qrBrand;
         this.onlineBrand = onlineBrand;
         this.dynamicInfo = dynamicInfo;
         this.supportAuthCapture = supportAuthCapture;
@@ -102,7 +98,6 @@ public class CheckoutSupportedBrand {
      * @param  paymentType  CheckoutPaymentType value for paymentType.
      * @param  brand  String value for brand.
      * @param  cardBrand  String value for cardBrand.
-     * @param  qrBrand  String value for qrBrand.
      * @param  onlineBrand  String value for onlineBrand.
      * @param  dynamicInfo  Boolean value for dynamicInfo.
      * @param  supportAuthCapture  Boolean value for supportAuthCapture.
@@ -117,15 +112,14 @@ public class CheckoutSupportedBrand {
      */
 
     protected CheckoutSupportedBrand(CheckoutPaymentType paymentType, String brand,
-            String cardBrand, String qrBrand, String onlineBrand, Boolean dynamicInfo,
-            Boolean supportAuthCapture, Boolean requiresFullName, Boolean requiresCvv,
+            String cardBrand, String onlineBrand, Boolean dynamicInfo, Boolean supportAuthCapture,
+            Boolean requiresFullName, Boolean requiresCvv,
             OptionalNullable<List<String>> countriesAllowed,
             OptionalNullable<List<String>> supportedCurrencies, Boolean cvvAuth,
             Boolean installmentCapable, Boolean mcpCapable, Boolean mcpOnly) {
         this.paymentType = paymentType;
         this.brand = brand;
         this.cardBrand = cardBrand;
-        this.qrBrand = qrBrand;
         this.onlineBrand = onlineBrand;
         this.dynamicInfo = dynamicInfo;
         this.supportAuthCapture = supportAuthCapture;
@@ -165,10 +159,7 @@ public class CheckoutSupportedBrand {
      * Brand identifier for `payment_type`. For `card` and `apple_pay`, one of the common
      * `CardBrand` values (`visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`,
      * `diners_club`, `private_label`, `unionpay`) or an `unmapped_&lt;raw value&gt;` fallback. For
-     * `qr_scan`, a QR-CPM brand (e.g. `pay_pay`, `we_chat`, `qq`, `line_pay`, `au_pay`,
-     * `alipay_china`). For `qr_merchant`, a QR-MPM brand (e.g. `rakuten_pay_merchant`,
-     * `alipay_merchant_qr`, `pay_pay_merchant`, `d_barai_mpm`, `we_chat_mpm`). For `online`, an
-     * online-redirect brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`,
+     * `online`, an online-redirect brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`,
      * `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand (e.g. `seven_eleven`,
      * `family_mart`, `lawson`). For `paidy` and `bank_transfer`, the payment type's own identifier.
      * The full brand catalogue is large and gateway-dependent — treat this as an open string, not a
@@ -186,10 +177,7 @@ public class CheckoutSupportedBrand {
      * Brand identifier for `payment_type`. For `card` and `apple_pay`, one of the common
      * `CardBrand` values (`visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`,
      * `diners_club`, `private_label`, `unionpay`) or an `unmapped_&lt;raw value&gt;` fallback. For
-     * `qr_scan`, a QR-CPM brand (e.g. `pay_pay`, `we_chat`, `qq`, `line_pay`, `au_pay`,
-     * `alipay_china`). For `qr_merchant`, a QR-MPM brand (e.g. `rakuten_pay_merchant`,
-     * `alipay_merchant_qr`, `pay_pay_merchant`, `d_barai_mpm`, `we_chat_mpm`). For `online`, an
-     * online-redirect brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`,
+     * `online`, an online-redirect brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`,
      * `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand (e.g. `seven_eleven`,
      * `family_mart`, `lawson`). For `paidy` and `bank_transfer`, the payment type's own identifier.
      * The full brand catalogue is large and gateway-dependent — treat this as an open string, not a
@@ -220,27 +208,6 @@ public class CheckoutSupportedBrand {
     @JsonSetter("card_brand")
     public void setCardBrand(String cardBrand) {
         this.cardBrand = cardBrand;
-    }
-
-    /**
-     * Getter for QrBrand.
-     * Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`.
-     * @return Returns the String
-     */
-    @JsonGetter("qr_brand")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public String getQrBrand() {
-        return qrBrand;
-    }
-
-    /**
-     * Setter for QrBrand.
-     * Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`.
-     * @param qrBrand Value for String
-     */
-    @JsonSetter("qr_brand")
-    public void setQrBrand(String qrBrand) {
-        this.qrBrand = qrBrand;
     }
 
     /**
@@ -549,13 +516,13 @@ public class CheckoutSupportedBrand {
     @Override
     public String toString() {
         return "CheckoutSupportedBrand [" + "paymentType=" + paymentType + ", brand=" + brand
-                + ", cardBrand=" + cardBrand + ", qrBrand=" + qrBrand + ", onlineBrand="
-                + onlineBrand + ", dynamicInfo=" + dynamicInfo + ", supportAuthCapture="
-                + supportAuthCapture + ", requiresFullName=" + requiresFullName + ", requiresCvv="
-                + requiresCvv + ", countriesAllowed=" + countriesAllowed + ", supportedCurrencies="
-                + supportedCurrencies + ", cvvAuth=" + cvvAuth + ", installmentCapable="
-                + installmentCapable + ", mcpCapable=" + mcpCapable + ", mcpOnly=" + mcpOnly
-                + ", additionalProperties=" + additionalProperties + "]";
+                + ", cardBrand=" + cardBrand + ", onlineBrand=" + onlineBrand + ", dynamicInfo="
+                + dynamicInfo + ", supportAuthCapture=" + supportAuthCapture + ", requiresFullName="
+                + requiresFullName + ", requiresCvv=" + requiresCvv + ", countriesAllowed="
+                + countriesAllowed + ", supportedCurrencies=" + supportedCurrencies + ", cvvAuth="
+                + cvvAuth + ", installmentCapable=" + installmentCapable + ", mcpCapable="
+                + mcpCapable + ", mcpOnly=" + mcpOnly + ", additionalProperties="
+                + additionalProperties + "]";
     }
 
     /**
@@ -568,7 +535,6 @@ public class CheckoutSupportedBrand {
                 .paymentType(getPaymentType())
                 .brand(getBrand())
                 .cardBrand(getCardBrand())
-                .qrBrand(getQrBrand())
                 .onlineBrand(getOnlineBrand())
                 .dynamicInfo(getDynamicInfo())
                 .supportAuthCapture(getSupportAuthCapture())
@@ -591,7 +557,6 @@ public class CheckoutSupportedBrand {
         private CheckoutPaymentType paymentType;
         private String brand;
         private String cardBrand;
-        private String qrBrand;
         private String onlineBrand;
         private Boolean dynamicInfo;
         private Boolean supportAuthCapture;
@@ -635,16 +600,6 @@ public class CheckoutSupportedBrand {
          */
         public Builder cardBrand(String cardBrand) {
             this.cardBrand = cardBrand;
-            return this;
-        }
-
-        /**
-         * Setter for qrBrand.
-         * @param  qrBrand  String value for qrBrand.
-         * @return Builder
-         */
-        public Builder qrBrand(String qrBrand) {
-            this.qrBrand = qrBrand;
             return this;
         }
 
@@ -793,7 +748,7 @@ public class CheckoutSupportedBrand {
          */
         public CheckoutSupportedBrand build() {
             CheckoutSupportedBrand model =
-                    new CheckoutSupportedBrand(paymentType, brand, cardBrand, qrBrand, onlineBrand,
+                    new CheckoutSupportedBrand(paymentType, brand, cardBrand, onlineBrand,
                             dynamicInfo, supportAuthCapture, requiresFullName, requiresCvv,
                             countriesAllowed, supportedCurrencies, cvvAuth, installmentCapable,
                             mcpCapable, mcpOnly);

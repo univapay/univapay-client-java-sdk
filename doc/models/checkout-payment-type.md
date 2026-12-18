@@ -12,8 +12,6 @@ Payment type identifier used throughout the checkout configuration.
 | Name |
 |  --- |
 | `CARD` |
-| `QR_SCAN` |
-| `QR_MERCHANT` |
 | `KONBINI` |
 | `APPLE_PAY` |
 | `PAIDY` |
@@ -25,6 +23,6 @@ Payment type identifier used throughout the checkout configuration.
 ```java
 import com.univapay.api.models.CheckoutPaymentType;
 
-CheckoutPaymentType checkoutPaymentType = CheckoutPaymentType.APPLE_PAY;
+CheckoutPaymentType checkoutPaymentType = CheckoutPaymentType.ONLINE;
 ```
 

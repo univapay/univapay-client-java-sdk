@@ -37,7 +37,6 @@ public class CheckoutCardConfiguration {
     private Boolean allowDirectTokenCreation;
     private Boolean threeDsRequired;
     private Boolean threeDsAddressRequired;
-    private Boolean threeDsSkipEnabled;
     private Boolean threeDsPhoneNumberRequired;
     private AdditionalProperties<Object> additionalProperties = 
             new AdditionalProperties<Object>(this.getClass());
@@ -65,7 +64,6 @@ public class CheckoutCardConfiguration {
      * @param  allowDirectTokenCreation  Boolean value for allowDirectTokenCreation.
      * @param  threeDsRequired  Boolean value for threeDsRequired.
      * @param  threeDsAddressRequired  Boolean value for threeDsAddressRequired.
-     * @param  threeDsSkipEnabled  Boolean value for threeDsSkipEnabled.
      * @param  threeDsPhoneNumberRequired  Boolean value for threeDsPhoneNumberRequired.
      */
     public CheckoutCardConfiguration(
@@ -84,7 +82,6 @@ public class CheckoutCardConfiguration {
             Boolean allowDirectTokenCreation,
             Boolean threeDsRequired,
             Boolean threeDsAddressRequired,
-            Boolean threeDsSkipEnabled,
             Boolean threeDsPhoneNumberRequired) {
         this.enabled = enabled;
         this.debitEnabled = debitEnabled;
@@ -101,7 +98,6 @@ public class CheckoutCardConfiguration {
         this.allowDirectTokenCreation = allowDirectTokenCreation;
         this.threeDsRequired = threeDsRequired;
         this.threeDsAddressRequired = threeDsAddressRequired;
-        this.threeDsSkipEnabled = threeDsSkipEnabled;
         this.threeDsPhoneNumberRequired = threeDsPhoneNumberRequired;
     }
 
@@ -122,7 +118,6 @@ public class CheckoutCardConfiguration {
      * @param  allowDirectTokenCreation  Boolean value for allowDirectTokenCreation.
      * @param  threeDsRequired  Boolean value for threeDsRequired.
      * @param  threeDsAddressRequired  Boolean value for threeDsAddressRequired.
-     * @param  threeDsSkipEnabled  Boolean value for threeDsSkipEnabled.
      * @param  threeDsPhoneNumberRequired  Boolean value for threeDsPhoneNumberRequired.
      */
 
@@ -133,7 +128,7 @@ public class CheckoutCardConfiguration {
             OptionalNullable<List<String>> allowedCountriesByIp, Boolean foreignCardsAllowed,
             OptionalNullable<Boolean> failOnNewEmail, OptionalNullable<CardLimit> cardLimit,
             OptionalNullable<Boolean> allowEmptyCvv, Boolean allowDirectTokenCreation,
-            Boolean threeDsRequired, Boolean threeDsAddressRequired, Boolean threeDsSkipEnabled,
+            Boolean threeDsRequired, Boolean threeDsAddressRequired,
             Boolean threeDsPhoneNumberRequired) {
         this.enabled = enabled;
         this.debitEnabled = debitEnabled;
@@ -150,7 +145,6 @@ public class CheckoutCardConfiguration {
         this.allowDirectTokenCreation = allowDirectTokenCreation;
         this.threeDsRequired = threeDsRequired;
         this.threeDsAddressRequired = threeDsAddressRequired;
-        this.threeDsSkipEnabled = threeDsSkipEnabled;
         this.threeDsPhoneNumberRequired = threeDsPhoneNumberRequired;
     }
 
@@ -580,27 +574,6 @@ public class CheckoutCardConfiguration {
     }
 
     /**
-     * Getter for ThreeDsSkipEnabled.
-     * Whether privileged callers may request a 3-D Secure skip.
-     * @return Returns the Boolean
-     */
-    @JsonGetter("three_ds_skip_enabled")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public Boolean getThreeDsSkipEnabled() {
-        return threeDsSkipEnabled;
-    }
-
-    /**
-     * Setter for ThreeDsSkipEnabled.
-     * Whether privileged callers may request a 3-D Secure skip.
-     * @param threeDsSkipEnabled Value for Boolean
-     */
-    @JsonSetter("three_ds_skip_enabled")
-    public void setThreeDsSkipEnabled(Boolean threeDsSkipEnabled) {
-        this.threeDsSkipEnabled = threeDsSkipEnabled;
-    }
-
-    /**
      * Getter for ThreeDsPhoneNumberRequired.
      * Whether a phone number is required when running 3-D Secure.
      * @return Returns the Boolean
@@ -669,9 +642,8 @@ public class CheckoutCardConfiguration {
                 + failOnNewEmail + ", cardLimit=" + cardLimit + ", allowEmptyCvv=" + allowEmptyCvv
                 + ", allowDirectTokenCreation=" + allowDirectTokenCreation + ", threeDsRequired="
                 + threeDsRequired + ", threeDsAddressRequired=" + threeDsAddressRequired
-                + ", threeDsSkipEnabled=" + threeDsSkipEnabled + ", threeDsPhoneNumberRequired="
-                + threeDsPhoneNumberRequired + ", additionalProperties=" + additionalProperties
-                + "]";
+                + ", threeDsPhoneNumberRequired=" + threeDsPhoneNumberRequired
+                + ", additionalProperties=" + additionalProperties + "]";
     }
 
     /**
@@ -691,7 +663,6 @@ public class CheckoutCardConfiguration {
                 .allowDirectTokenCreation(getAllowDirectTokenCreation())
                 .threeDsRequired(getThreeDsRequired())
                 .threeDsAddressRequired(getThreeDsAddressRequired())
-                .threeDsSkipEnabled(getThreeDsSkipEnabled())
                 .threeDsPhoneNumberRequired(getThreeDsPhoneNumberRequired());
         builder.forbiddenCardBrands = internalGetForbiddenCardBrands();
         builder.allowedCountriesByIp = internalGetAllowedCountriesByIp();
@@ -721,7 +692,6 @@ public class CheckoutCardConfiguration {
         private Boolean allowDirectTokenCreation;
         private Boolean threeDsRequired;
         private Boolean threeDsAddressRequired;
-        private Boolean threeDsSkipEnabled;
         private Boolean threeDsPhoneNumberRequired;
         private AdditionalProperties<Object> additionalProperties =
                 new AdditionalProperties<Object>();
@@ -924,16 +894,6 @@ public class CheckoutCardConfiguration {
         }
 
         /**
-         * Setter for threeDsSkipEnabled.
-         * @param  threeDsSkipEnabled  Boolean value for threeDsSkipEnabled.
-         * @return Builder
-         */
-        public Builder threeDsSkipEnabled(Boolean threeDsSkipEnabled) {
-            this.threeDsSkipEnabled = threeDsSkipEnabled;
-            return this;
-        }
-
-        /**
          * Setter for threeDsPhoneNumberRequired.
          * @param  threeDsPhoneNumberRequired  Boolean value for threeDsPhoneNumberRequired.
          * @return Builder
@@ -965,7 +925,7 @@ public class CheckoutCardConfiguration {
                             onlyDirectCurrency, forbiddenCardBrands, allowedCountriesByIp,
                             foreignCardsAllowed, failOnNewEmail, cardLimit, allowEmptyCvv,
                             allowDirectTokenCreation, threeDsRequired, threeDsAddressRequired,
-                            threeDsSkipEnabled, threeDsPhoneNumberRequired);
+                            threeDsPhoneNumberRequired);
             model.additionalProperties = additionalProperties;
             return model;
         }

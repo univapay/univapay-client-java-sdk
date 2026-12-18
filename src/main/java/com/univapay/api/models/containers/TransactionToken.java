@@ -20,8 +20,6 @@ import com.univapay.api.models.CardTransactionToken;
 import com.univapay.api.models.KonbiniTransactionToken;
 import com.univapay.api.models.OnlineTransactionToken;
 import com.univapay.api.models.PaidyTransactionToken;
-import com.univapay.api.models.QrMerchantTransactionToken;
-import com.univapay.api.models.QrScanTransactionToken;
 import io.apimatic.core.annotations.TypeCombinator.TypeCombinatorCase;
 import java.io.IOException;
 import java.util.Arrays;
@@ -86,26 +84,6 @@ public abstract class TransactionToken {
     }
 
     /**
-     * This is QrScanTransactionToken case.
-     * @param qrScanTransactionToken QrScanTransactionToken value for qrScanTransactionToken.
-     * @return The QrScanTransactionTokenCase object.
-     */
-    public static TransactionToken fromQrScanTransactionToken(
-            QrScanTransactionToken qrScanTransactionToken) {
-        return qrScanTransactionToken == null ? null : new QrScanTransactionTokenCase(qrScanTransactionToken);
-    }
-
-    /**
-     * This is QrMerchantTransactionToken case.
-     * @param qrMerchantTransactionToken QrMerchantTransactionToken value for qrMerchantTransactionToken.
-     * @return The QrMerchantTransactionTokenCase object.
-     */
-    public static TransactionToken fromQrMerchantTransactionToken(
-            QrMerchantTransactionToken qrMerchantTransactionToken) {
-        return qrMerchantTransactionToken == null ? null : new QrMerchantTransactionTokenCase(qrMerchantTransactionToken);
-    }
-
-    /**
      * Method to match from the provided one-of cases.
      * @param <R> The type to return after applying callback.
      * @param cases The one-of type cases callback.
@@ -127,10 +105,6 @@ public abstract class TransactionToken {
         R bankTransferTransactionToken(BankTransferTransactionToken bankTransferTransactionToken);
 
         R paidyTransactionToken(PaidyTransactionToken paidyTransactionToken);
-
-        R qrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken);
-
-        R qrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken);
     }
 
     /**
@@ -289,68 +263,6 @@ public abstract class TransactionToken {
     }
 
     /**
-     * This is a implementation class for QrScanTransactionTokenCase.
-     */
-    @JsonDeserialize(using = JsonDeserializer.None.class)
-    @TypeCombinatorCase(type = "QrScanTransactionToken")
-    private static class QrScanTransactionTokenCase extends TransactionToken {
-
-        @JsonValue
-        private QrScanTransactionToken qrScanTransactionToken;
-
-        QrScanTransactionTokenCase(QrScanTransactionToken qrScanTransactionToken) {
-            this.qrScanTransactionToken = qrScanTransactionToken;
-        }
-
-        @Override
-        public <R> R match(Cases<R> cases) {
-            return cases.qrScanTransactionToken(this.qrScanTransactionToken);
-        }
-
-        @JsonCreator
-        private QrScanTransactionTokenCase(JsonNode jsonNode) throws IOException {
-            this.qrScanTransactionToken = ApiHelper.deserialize(jsonNode,
-                QrScanTransactionToken.class);
-        }
-
-        @Override
-        public String toString() {
-            return qrScanTransactionToken.toString();
-        }
-    }
-
-    /**
-     * This is a implementation class for QrMerchantTransactionTokenCase.
-     */
-    @JsonDeserialize(using = JsonDeserializer.None.class)
-    @TypeCombinatorCase(type = "QrMerchantTransactionToken")
-    private static class QrMerchantTransactionTokenCase extends TransactionToken {
-
-        @JsonValue
-        private QrMerchantTransactionToken qrMerchantTransactionToken;
-
-        QrMerchantTransactionTokenCase(QrMerchantTransactionToken qrMerchantTransactionToken) {
-            this.qrMerchantTransactionToken = qrMerchantTransactionToken;
-        }
-
-        @Override
-        public <R> R match(Cases<R> cases) {
-            return cases.qrMerchantTransactionToken(this.qrMerchantTransactionToken);
-        }
-
-        @JsonCreator
-        private QrMerchantTransactionTokenCase(JsonNode jsonNode) throws IOException {
-            this.qrMerchantTransactionToken = ApiHelper.deserialize(jsonNode,
-                QrMerchantTransactionToken.class);
-        }
-
-        @Override
-        public String toString() {
-            return qrMerchantTransactionToken.toString();
-        }
-    }
-
-    /**
      * This is a custom deserializer class for TransactionToken.
      */
     protected static class TransactionTokenDeserializer
@@ -362,9 +274,7 @@ public abstract class TransactionToken {
                         Collections.singletonMap("konbini", KonbiniTransactionTokenCase.class),
                         Collections.singletonMap("online", OnlineTransactionTokenCase.class),
                         Collections.singletonMap("bank_transfer", BankTransferTransactionTokenCase.class),
-                        Collections.singletonMap("paidy", PaidyTransactionTokenCase.class),
-                        Collections.singletonMap("qr_scan", QrScanTransactionTokenCase.class),
-                        Collections.singletonMap("qr_merchant", QrMerchantTransactionTokenCase.class));
+                        Collections.singletonMap("paidy", PaidyTransactionTokenCase.class));
 
         @Override
         public TransactionToken deserialize(JsonParser jp, DeserializationContext ctxt)

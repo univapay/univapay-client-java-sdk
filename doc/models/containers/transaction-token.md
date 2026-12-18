@@ -16,8 +16,6 @@ Stored transaction token resource. `payment_type` discriminates which variant ap
 | [`OnlineTransactionToken`](../../../doc/models/online-transaction-token.md) | TransactionToken.fromOnlineTransactionToken(OnlineTransactionToken onlineTransactionToken) |
 | [`BankTransferTransactionToken`](../../../doc/models/bank-transfer-transaction-token.md) | TransactionToken.fromBankTransferTransactionToken(BankTransferTransactionToken bankTransferTransactionToken) |
 | [`PaidyTransactionToken`](../../../doc/models/paidy-transaction-token.md) | TransactionToken.fromPaidyTransactionToken(PaidyTransactionToken paidyTransactionToken) |
-| [`QrScanTransactionToken`](../../../doc/models/qr-scan-transaction-token.md) | TransactionToken.fromQrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken) |
-| [`QrMerchantTransactionToken`](../../../doc/models/qr-merchant-transaction-token.md) | TransactionToken.fromQrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken) |
 
 ## CardTransactionToken
 
@@ -236,77 +234,6 @@ TransactionToken.fromPaidyTransactionToken(
                     .city("Minato")
                     .state("Tokyo")
                     .build())
-            .build()
-        )
-        .id(UUID.fromString("6426bbd2-17bd-41bf-883b-1fe970db48ee"))
-        .storeId(UUID.fromString("fc264608-9a9e-495e-844e-a08129a81af4"))
-        .email("test@univapay.com")
-        .active(true)
-        .mode(TransactionTokenMode.LIVE)
-        .type(TransactionTokenType.ONE_TIME)
-        .usageLimit("example")
-        .confirmed(true)
-        .metadata(new LinkedHashMap<String, TransactionTokenMetadataAdditionalProperties>() {{
-                put("customer_id", TransactionTokenMetadataAdditionalProperties.fromString(
-                    "cust_12345"
-                ));
-            }})
-        .createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50Z"))
-        .updatedOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50Z"))
-        .lastUsedOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))
-        .build()
-    )
-```
-
-## QrScanTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```java
-TransactionToken.fromQrScanTransactionToken(
-        new QrScanTransactionToken.Builder(
-            "qr_scan",
-            new TokenResponseQrScanData.Builder(
-                "pay_pay"
-            )
-            .build()
-        )
-        .id(UUID.fromString("6426bbd2-17bd-41bf-883b-1fe970db48ee"))
-        .storeId(UUID.fromString("fc264608-9a9e-495e-844e-a08129a81af4"))
-        .email("test@univapay.com")
-        .active(true)
-        .mode(TransactionTokenMode.LIVE)
-        .type(TransactionTokenType.ONE_TIME)
-        .usageLimit("example")
-        .confirmed(true)
-        .metadata(new LinkedHashMap<String, TransactionTokenMetadataAdditionalProperties>() {{
-                put("customer_id", TransactionTokenMetadataAdditionalProperties.fromString(
-                    "cust_12345"
-                ));
-            }})
-        .createdOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50Z"))
-        .updatedOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50Z"))
-        .lastUsedOn(DateTimeHelper.fromRfc8601DateTime("2026-04-09T07:35:50.000000Z"))
-        .build()
-    )
-```
-
-## QrMerchantTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```java
-TransactionToken.fromQrMerchantTransactionToken(
-        new QrMerchantTransactionToken.Builder(
-            "qr_merchant",
-            new TokenResponseQrMerchantData.Builder(
-                "71001234567890202604141200450"
-            )
-            .brand("pay_pay_merchant")
             .build()
         )
         .id(UUID.fromString("6426bbd2-17bd-41bf-883b-1fe970db48ee"))

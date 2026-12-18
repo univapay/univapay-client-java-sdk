@@ -27,7 +27,6 @@ Card payment settings.
 | `OnlyDirectCurrency` | `Boolean` | Optional | Limits card processing to direct-settlement currencies only. | Boolean getOnlyDirectCurrency() | setOnlyDirectCurrency(Boolean onlyDirectCurrency) |
 | `ThreeDsRequired` | `Boolean` | Optional | Requires 3-D Secure for eligible card flows. | Boolean getThreeDsRequired() | setThreeDsRequired(Boolean threeDsRequired) |
 | `ThreeDsAddressRequired` | `Boolean` | Optional | Requires billing address data when running 3-D Secure. | Boolean getThreeDsAddressRequired() | setThreeDsAddressRequired(Boolean threeDsAddressRequired) |
-| `ThreeDsSkipEnabled` | `Boolean` | Optional | Allows privileged callers to request 3-D Secure skip mode. | Boolean getThreeDsSkipEnabled() | setThreeDsSkipEnabled(Boolean threeDsSkipEnabled) |
 | `AllowDirectTokenCreation` | `Boolean` | Optional | Allows direct card token creation without hosted capture flows. | Boolean getAllowDirectTokenCreation() | setAllowDirectTokenCreation(Boolean allowDirectTokenCreation) |
 | `ThreeDsPhoneNumberRequired` | `Boolean` | Optional | Requires a phone number when running 3-D Secure. | Boolean getThreeDsPhoneNumberRequired() | setThreeDsPhoneNumberRequired(Boolean threeDsPhoneNumberRequired) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |

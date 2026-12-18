@@ -114,18 +114,6 @@ transactionTokensApi.createTransactionTokenAsync(body, null).thenAccept(result -
             System.out.println(paidyTransactionToken);
             return null;
         }
-
-        @Override
-        public Void qrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken) {
-            System.out.println(qrScanTransactionToken);
-            return null;
-        }
-
-        @Override
-        public Void qrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken) {
-            System.out.println(qrMerchantTransactionToken);
-            return null;
-        }
     });
 }).exceptionally(exception -> {
     Throwable cause = exception.getCause();
@@ -581,18 +569,6 @@ transactionTokensApi.getTransactionTokenAsync(storeId, id, polling).thenAccept(r
             System.out.println(paidyTransactionToken);
             return null;
         }
-
-        @Override
-        public Void qrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken) {
-            System.out.println(qrScanTransactionToken);
-            return null;
-        }
-
-        @Override
-        public Void qrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken) {
-            System.out.println(qrMerchantTransactionToken);
-            return null;
-        }
     });
 }).exceptionally(exception -> {
     Throwable cause = exception.getCause();
@@ -784,18 +760,6 @@ transactionTokensApi.updateTransactionTokenAsync(storeId, id, null, body).thenAc
         @Override
         public Void paidyTransactionToken(PaidyTransactionToken paidyTransactionToken) {
             System.out.println(paidyTransactionToken);
-            return null;
-        }
-
-        @Override
-        public Void qrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken) {
-            System.out.println(qrScanTransactionToken);
-            return null;
-        }
-
-        @Override
-        public Void qrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken) {
-            System.out.println(qrMerchantTransactionToken);
             return null;
         }
     });

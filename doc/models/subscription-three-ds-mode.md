@@ -14,8 +14,6 @@
 | `NORMAL` |
 | `REQUIRE` |
 | `FORCE` |
-| `SKIP` |
-| `IF_AVAILABLE` |
 | `PROVIDED` |
 
 ## Example
@@ -23,6 +21,6 @@
 ```java
 import com.univapay.api.models.SubscriptionThreeDsMode;
 
-SubscriptionThreeDsMode subscriptionThreeDsMode = SubscriptionThreeDsMode.IF_AVAILABLE;
+SubscriptionThreeDsMode subscriptionThreeDsMode = SubscriptionThreeDsMode.FORCE;
 ```
 

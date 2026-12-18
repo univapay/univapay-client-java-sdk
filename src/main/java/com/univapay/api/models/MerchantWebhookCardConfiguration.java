@@ -36,7 +36,6 @@ public class MerchantWebhookCardConfiguration {
     private OptionalNullable<Boolean> onlyDirectCurrency;
     private OptionalNullable<Boolean> threeDsRequired;
     private OptionalNullable<Boolean> threeDsAddressRequired;
-    private OptionalNullable<Boolean> threeDsSkipEnabled;
     private OptionalNullable<Boolean> allowDirectTokenCreation;
     private OptionalNullable<Boolean> threeDsPhoneNumberRequired;
     private AdditionalProperties<Object> additionalProperties = 
@@ -64,7 +63,6 @@ public class MerchantWebhookCardConfiguration {
      * @param  onlyDirectCurrency  Boolean value for onlyDirectCurrency.
      * @param  threeDsRequired  Boolean value for threeDsRequired.
      * @param  threeDsAddressRequired  Boolean value for threeDsAddressRequired.
-     * @param  threeDsSkipEnabled  Boolean value for threeDsSkipEnabled.
      * @param  allowDirectTokenCreation  Boolean value for allowDirectTokenCreation.
      * @param  threeDsPhoneNumberRequired  Boolean value for threeDsPhoneNumberRequired.
      */
@@ -83,7 +81,6 @@ public class MerchantWebhookCardConfiguration {
             Boolean onlyDirectCurrency,
             Boolean threeDsRequired,
             Boolean threeDsAddressRequired,
-            Boolean threeDsSkipEnabled,
             Boolean allowDirectTokenCreation,
             Boolean threeDsPhoneNumberRequired) {
         this.enabled = OptionalNullable.of(enabled);
@@ -100,7 +97,6 @@ public class MerchantWebhookCardConfiguration {
         this.onlyDirectCurrency = OptionalNullable.of(onlyDirectCurrency);
         this.threeDsRequired = OptionalNullable.of(threeDsRequired);
         this.threeDsAddressRequired = OptionalNullable.of(threeDsAddressRequired);
-        this.threeDsSkipEnabled = OptionalNullable.of(threeDsSkipEnabled);
         this.allowDirectTokenCreation = OptionalNullable.of(allowDirectTokenCreation);
         this.threeDsPhoneNumberRequired = OptionalNullable.of(threeDsPhoneNumberRequired);
     }
@@ -121,7 +117,6 @@ public class MerchantWebhookCardConfiguration {
      * @param  onlyDirectCurrency  Boolean value for onlyDirectCurrency.
      * @param  threeDsRequired  Boolean value for threeDsRequired.
      * @param  threeDsAddressRequired  Boolean value for threeDsAddressRequired.
-     * @param  threeDsSkipEnabled  Boolean value for threeDsSkipEnabled.
      * @param  allowDirectTokenCreation  Boolean value for allowDirectTokenCreation.
      * @param  threeDsPhoneNumberRequired  Boolean value for threeDsPhoneNumberRequired.
      */
@@ -136,7 +131,6 @@ public class MerchantWebhookCardConfiguration {
             OptionalNullable<Integer> cardLimit, OptionalNullable<Boolean> allowEmptyCvv,
             OptionalNullable<Boolean> onlyDirectCurrency, OptionalNullable<Boolean> threeDsRequired,
             OptionalNullable<Boolean> threeDsAddressRequired,
-            OptionalNullable<Boolean> threeDsSkipEnabled,
             OptionalNullable<Boolean> allowDirectTokenCreation,
             OptionalNullable<Boolean> threeDsPhoneNumberRequired) {
         this.enabled = enabled;
@@ -153,7 +147,6 @@ public class MerchantWebhookCardConfiguration {
         this.onlyDirectCurrency = onlyDirectCurrency;
         this.threeDsRequired = threeDsRequired;
         this.threeDsAddressRequired = threeDsAddressRequired;
-        this.threeDsSkipEnabled = threeDsSkipEnabled;
         this.allowDirectTokenCreation = allowDirectTokenCreation;
         this.threeDsPhoneNumberRequired = threeDsPhoneNumberRequired;
     }
@@ -705,45 +698,6 @@ public class MerchantWebhookCardConfiguration {
     }
 
     /**
-     * Internal Getter for ThreeDsSkipEnabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     * @return Returns the Internal Boolean
-     */
-    @JsonGetter("three_ds_skip_enabled")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonSerialize(using = OptionalNullable.Serializer.class)
-    protected OptionalNullable<Boolean> internalGetThreeDsSkipEnabled() {
-        return this.threeDsSkipEnabled;
-    }
-
-    /**
-     * Getter for ThreeDsSkipEnabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     * @return Returns the Boolean
-     */
-    public Boolean getThreeDsSkipEnabled() {
-        return OptionalNullable.getFrom(threeDsSkipEnabled);
-    }
-
-    /**
-     * Setter for ThreeDsSkipEnabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     * @param threeDsSkipEnabled Value for Boolean
-     */
-    @JsonSetter("three_ds_skip_enabled")
-    public void setThreeDsSkipEnabled(Boolean threeDsSkipEnabled) {
-        this.threeDsSkipEnabled = OptionalNullable.of(threeDsSkipEnabled);
-    }
-
-    /**
-     * UnSetter for ThreeDsSkipEnabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     */
-    public void unsetThreeDsSkipEnabled() {
-        threeDsSkipEnabled = null;
-    }
-
-    /**
      * Internal Getter for AllowDirectTokenCreation.
      * Allows direct card token creation without hosted capture flows.
      * @return Returns the Internal Boolean
@@ -868,8 +822,7 @@ public class MerchantWebhookCardConfiguration {
                 + ", failOnNewEmail=" + failOnNewEmail + ", cardLimit=" + cardLimit
                 + ", allowEmptyCvv=" + allowEmptyCvv + ", onlyDirectCurrency=" + onlyDirectCurrency
                 + ", threeDsRequired=" + threeDsRequired + ", threeDsAddressRequired="
-                + threeDsAddressRequired + ", threeDsSkipEnabled=" + threeDsSkipEnabled
-                + ", allowDirectTokenCreation=" + allowDirectTokenCreation
+                + threeDsAddressRequired + ", allowDirectTokenCreation=" + allowDirectTokenCreation
                 + ", threeDsPhoneNumberRequired=" + threeDsPhoneNumberRequired
                 + ", additionalProperties=" + additionalProperties + "]";
     }
@@ -895,7 +848,6 @@ public class MerchantWebhookCardConfiguration {
         builder.onlyDirectCurrency = internalGetOnlyDirectCurrency();
         builder.threeDsRequired = internalGetThreeDsRequired();
         builder.threeDsAddressRequired = internalGetThreeDsAddressRequired();
-        builder.threeDsSkipEnabled = internalGetThreeDsSkipEnabled();
         builder.allowDirectTokenCreation = internalGetAllowDirectTokenCreation();
         builder.threeDsPhoneNumberRequired = internalGetThreeDsPhoneNumberRequired();
         builder.additionalProperties = additionalProperties;
@@ -920,7 +872,6 @@ public class MerchantWebhookCardConfiguration {
         private OptionalNullable<Boolean> onlyDirectCurrency;
         private OptionalNullable<Boolean> threeDsRequired;
         private OptionalNullable<Boolean> threeDsAddressRequired;
-        private OptionalNullable<Boolean> threeDsSkipEnabled;
         private OptionalNullable<Boolean> allowDirectTokenCreation;
         private OptionalNullable<Boolean> threeDsPhoneNumberRequired;
         private AdditionalProperties<Object> additionalProperties =
@@ -1195,25 +1146,6 @@ public class MerchantWebhookCardConfiguration {
         }
 
         /**
-         * Setter for threeDsSkipEnabled.
-         * @param  threeDsSkipEnabled  Boolean value for threeDsSkipEnabled.
-         * @return Builder
-         */
-        public Builder threeDsSkipEnabled(Boolean threeDsSkipEnabled) {
-            this.threeDsSkipEnabled = OptionalNullable.of(threeDsSkipEnabled);
-            return this;
-        }
-
-        /**
-         * UnSetter for threeDsSkipEnabled.
-         * @return Builder
-         */
-        public Builder unsetThreeDsSkipEnabled() {
-            threeDsSkipEnabled = null;
-            return this;
-        }
-
-        /**
          * Setter for allowDirectTokenCreation.
          * @param  allowDirectTokenCreation  Boolean value for allowDirectTokenCreation.
          * @return Builder
@@ -1272,8 +1204,8 @@ public class MerchantWebhookCardConfiguration {
                             debitAuthorizationEnabled, prepaidAuthorizationEnabled,
                             forbiddenCardBrands, allowedCountriesByIp, foreignCardsAllowed,
                             failOnNewEmail, cardLimit, allowEmptyCvv, onlyDirectCurrency,
-                            threeDsRequired, threeDsAddressRequired, threeDsSkipEnabled,
-                            allowDirectTokenCreation, threeDsPhoneNumberRequired);
+                            threeDsRequired, threeDsAddressRequired, allowDirectTokenCreation,
+                            threeDsPhoneNumberRequired);
             model.additionalProperties = additionalProperties;
             return model;
         }

@@ -40,7 +40,6 @@ import com.univapay.api.models.MerchantWebhookLimitRefundBySalesConfiguration;
 import com.univapay.api.models.MerchantWebhookMoneyAmount;
 import com.univapay.api.models.MerchantWebhookOnlineConfiguration;
 import com.univapay.api.models.MerchantWebhookPaidyConfiguration;
-import com.univapay.api.models.MerchantWebhookQrScanConfiguration;
 import com.univapay.api.models.MerchantWebhookRecurringCvvConfirmationConfig;
 import com.univapay.api.models.MerchantWebhookRecurringTokenConfiguration;
 import com.univapay.api.models.MerchantWebhookSecurityConfiguration;
@@ -128,12 +127,6 @@ Merchant merchant = new Merchant.Builder()
             .debitEnabled(true)
             .prepaidEnabled(false)
             .threeDsRequired(true)
-            .build())
-        .qrScanConfiguration(new MerchantWebhookQrScanConfiguration.Builder()
-            .enabled(true)
-            .forbiddenQrScanGateways(Arrays.asList(
-                "wechat"
-            ))
             .build())
         .convenienceConfiguration(new MerchantWebhookConvenienceConfiguration.Builder()
             .enabled(true)

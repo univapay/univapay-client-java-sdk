@@ -12,8 +12,6 @@ The payment method used for the underlying charge.
 | Name |
 |  --- |
 | `CARD` |
-| `QR_SCAN` |
-| `QR_MERCHANT` |
 | `KONBINI` |
 | `APPLE_PAY` |
 | `PAIDY` |
@@ -25,6 +23,6 @@ The payment method used for the underlying charge.
 ```java
 import com.univapay.api.models.TransactionHistoryPaymentType;
 
-TransactionHistoryPaymentType transactionHistoryPaymentType = TransactionHistoryPaymentType.QR_MERCHANT;
+TransactionHistoryPaymentType transactionHistoryPaymentType = TransactionHistoryPaymentType.APPLE_PAY;
 ```
 

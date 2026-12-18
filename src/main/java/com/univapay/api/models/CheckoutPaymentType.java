@@ -18,10 +18,6 @@ import java.util.TreeMap;
 public enum CheckoutPaymentType {
     CARD,
 
-    QR_SCAN,
-
-    QR_MERCHANT,
-
     KONBINI,
 
     APPLE_PAY,
@@ -37,8 +33,6 @@ public enum CheckoutPaymentType {
 
     static {
         CARD.value = "card";
-        QR_SCAN.value = "qr_scan";
-        QR_MERCHANT.value = "qr_merchant";
         KONBINI.value = "konbini";
         APPLE_PAY.value = "apple_pay";
         PAIDY.value = "paidy";
@@ -46,8 +40,6 @@ public enum CheckoutPaymentType {
         BANK_TRANSFER.value = "bank_transfer";
 
         valueMap.put("card", CARD);
-        valueMap.put("qr_scan", QR_SCAN);
-        valueMap.put("qr_merchant", QR_MERCHANT);
         valueMap.put("konbini", KONBINI);
         valueMap.put("apple_pay", APPLE_PAY);
         valueMap.put("paidy", PAIDY);

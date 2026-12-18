@@ -43,10 +43,8 @@ public class MerchantWebhookConfiguration {
     private MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration;
     private OptionalNullable<Boolean> descriptorProvidedConfiguration;
     private MerchantWebhookCardConfiguration cardConfiguration;
-    private MerchantWebhookQrScanConfiguration qrScanConfiguration;
     private MerchantWebhookConvenienceConfiguration convenienceConfiguration;
     private MerchantWebhookPaidyConfiguration paidyConfiguration;
-    private MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration;
     private MerchantWebhookOnlineConfiguration onlineConfiguration;
     private MerchantWebhookBankTransferConfiguration bankTransferConfiguration;
     private OptionalNullable<Boolean> platformCredentialsEnabled;
@@ -95,13 +93,9 @@ public class MerchantWebhookConfiguration {
      *         for customerManagementConfiguration.
      * @param  descriptorProvidedConfiguration  Boolean value for descriptorProvidedConfiguration.
      * @param  cardConfiguration  MerchantWebhookCardConfiguration value for cardConfiguration.
-     * @param  qrScanConfiguration  MerchantWebhookQrScanConfiguration value for
-     *         qrScanConfiguration.
      * @param  convenienceConfiguration  MerchantWebhookConvenienceConfiguration value for
      *         convenienceConfiguration.
      * @param  paidyConfiguration  MerchantWebhookPaidyConfiguration value for paidyConfiguration.
-     * @param  qrMerchantConfiguration  MerchantWebhookQrMerchantConfiguration value for
-     *         qrMerchantConfiguration.
      * @param  onlineConfiguration  MerchantWebhookOnlineConfiguration value for
      *         onlineConfiguration.
      * @param  bankTransferConfiguration  MerchantWebhookBankTransferConfiguration value for
@@ -131,10 +125,8 @@ public class MerchantWebhookConfiguration {
             MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration,
             Boolean descriptorProvidedConfiguration,
             MerchantWebhookCardConfiguration cardConfiguration,
-            MerchantWebhookQrScanConfiguration qrScanConfiguration,
             MerchantWebhookConvenienceConfiguration convenienceConfiguration,
             MerchantWebhookPaidyConfiguration paidyConfiguration,
-            MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration,
             MerchantWebhookOnlineConfiguration onlineConfiguration,
             MerchantWebhookBankTransferConfiguration bankTransferConfiguration,
             Boolean platformCredentialsEnabled,
@@ -160,10 +152,8 @@ public class MerchantWebhookConfiguration {
         this.customerManagementConfiguration = customerManagementConfiguration;
         this.descriptorProvidedConfiguration = OptionalNullable.of(descriptorProvidedConfiguration);
         this.cardConfiguration = cardConfiguration;
-        this.qrScanConfiguration = qrScanConfiguration;
         this.convenienceConfiguration = convenienceConfiguration;
         this.paidyConfiguration = paidyConfiguration;
-        this.qrMerchantConfiguration = qrMerchantConfiguration;
         this.onlineConfiguration = onlineConfiguration;
         this.bankTransferConfiguration = bankTransferConfiguration;
         this.platformCredentialsEnabled = OptionalNullable.of(platformCredentialsEnabled);
@@ -206,13 +196,9 @@ public class MerchantWebhookConfiguration {
      *         for customerManagementConfiguration.
      * @param  descriptorProvidedConfiguration  Boolean value for descriptorProvidedConfiguration.
      * @param  cardConfiguration  MerchantWebhookCardConfiguration value for cardConfiguration.
-     * @param  qrScanConfiguration  MerchantWebhookQrScanConfiguration value for
-     *         qrScanConfiguration.
      * @param  convenienceConfiguration  MerchantWebhookConvenienceConfiguration value for
      *         convenienceConfiguration.
      * @param  paidyConfiguration  MerchantWebhookPaidyConfiguration value for paidyConfiguration.
-     * @param  qrMerchantConfiguration  MerchantWebhookQrMerchantConfiguration value for
-     *         qrMerchantConfiguration.
      * @param  onlineConfiguration  MerchantWebhookOnlineConfiguration value for
      *         onlineConfiguration.
      * @param  bankTransferConfiguration  MerchantWebhookBankTransferConfiguration value for
@@ -239,10 +225,8 @@ public class MerchantWebhookConfiguration {
             MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration,
             OptionalNullable<Boolean> descriptorProvidedConfiguration,
             MerchantWebhookCardConfiguration cardConfiguration,
-            MerchantWebhookQrScanConfiguration qrScanConfiguration,
             MerchantWebhookConvenienceConfiguration convenienceConfiguration,
             MerchantWebhookPaidyConfiguration paidyConfiguration,
-            MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration,
             MerchantWebhookOnlineConfiguration onlineConfiguration,
             MerchantWebhookBankTransferConfiguration bankTransferConfiguration,
             OptionalNullable<Boolean> platformCredentialsEnabled,
@@ -268,10 +252,8 @@ public class MerchantWebhookConfiguration {
         this.customerManagementConfiguration = customerManagementConfiguration;
         this.descriptorProvidedConfiguration = descriptorProvidedConfiguration;
         this.cardConfiguration = cardConfiguration;
-        this.qrScanConfiguration = qrScanConfiguration;
         this.convenienceConfiguration = convenienceConfiguration;
         this.paidyConfiguration = paidyConfiguration;
-        this.qrMerchantConfiguration = qrMerchantConfiguration;
         this.onlineConfiguration = onlineConfiguration;
         this.bankTransferConfiguration = bankTransferConfiguration;
         this.platformCredentialsEnabled = platformCredentialsEnabled;
@@ -828,27 +810,6 @@ public class MerchantWebhookConfiguration {
     }
 
     /**
-     * Getter for QrScanConfiguration.
-     * QR scan payment settings.
-     * @return Returns the MerchantWebhookQrScanConfiguration
-     */
-    @JsonGetter("qr_scan_configuration")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public MerchantWebhookQrScanConfiguration getQrScanConfiguration() {
-        return qrScanConfiguration;
-    }
-
-    /**
-     * Setter for QrScanConfiguration.
-     * QR scan payment settings.
-     * @param qrScanConfiguration Value for MerchantWebhookQrScanConfiguration
-     */
-    @JsonSetter("qr_scan_configuration")
-    public void setQrScanConfiguration(MerchantWebhookQrScanConfiguration qrScanConfiguration) {
-        this.qrScanConfiguration = qrScanConfiguration;
-    }
-
-    /**
      * Getter for ConvenienceConfiguration.
      * Convenience-store payment settings.
      * @return Returns the MerchantWebhookConvenienceConfiguration
@@ -888,27 +849,6 @@ public class MerchantWebhookConfiguration {
     @JsonSetter("paidy_configuration")
     public void setPaidyConfiguration(MerchantWebhookPaidyConfiguration paidyConfiguration) {
         this.paidyConfiguration = paidyConfiguration;
-    }
-
-    /**
-     * Getter for QrMerchantConfiguration.
-     * QR merchant payment settings.
-     * @return Returns the MerchantWebhookQrMerchantConfiguration
-     */
-    @JsonGetter("qr_merchant_configuration")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public MerchantWebhookQrMerchantConfiguration getQrMerchantConfiguration() {
-        return qrMerchantConfiguration;
-    }
-
-    /**
-     * Setter for QrMerchantConfiguration.
-     * QR merchant payment settings.
-     * @param qrMerchantConfiguration Value for MerchantWebhookQrMerchantConfiguration
-     */
-    @JsonSetter("qr_merchant_configuration")
-    public void setQrMerchantConfiguration(MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration) {
-        this.qrMerchantConfiguration = qrMerchantConfiguration;
     }
 
     /**
@@ -1084,10 +1024,9 @@ public class MerchantWebhookConfiguration {
                 + subscriptionConfiguration + ", customerManagementConfiguration="
                 + customerManagementConfiguration + ", descriptorProvidedConfiguration="
                 + descriptorProvidedConfiguration + ", cardConfiguration=" + cardConfiguration
-                + ", qrScanConfiguration=" + qrScanConfiguration + ", convenienceConfiguration="
-                + convenienceConfiguration + ", paidyConfiguration=" + paidyConfiguration
-                + ", qrMerchantConfiguration=" + qrMerchantConfiguration + ", onlineConfiguration="
-                + onlineConfiguration + ", bankTransferConfiguration=" + bankTransferConfiguration
+                + ", convenienceConfiguration=" + convenienceConfiguration + ", paidyConfiguration="
+                + paidyConfiguration + ", onlineConfiguration=" + onlineConfiguration
+                + ", bankTransferConfiguration=" + bankTransferConfiguration
                 + ", platformCredentialsEnabled=" + platformCredentialsEnabled
                 + ", taggedPlatformCredentialsEnabled=" + taggedPlatformCredentialsEnabled
                 + ", additionalProperties=" + additionalProperties + "]";
@@ -1115,10 +1054,8 @@ public class MerchantWebhookConfiguration {
                 .subscriptionConfiguration(getSubscriptionConfiguration())
                 .customerManagementConfiguration(getCustomerManagementConfiguration())
                 .cardConfiguration(getCardConfiguration())
-                .qrScanConfiguration(getQrScanConfiguration())
                 .convenienceConfiguration(getConvenienceConfiguration())
                 .paidyConfiguration(getPaidyConfiguration())
-                .qrMerchantConfiguration(getQrMerchantConfiguration())
                 .onlineConfiguration(getOnlineConfiguration())
                 .bankTransferConfiguration(getBankTransferConfiguration());
         builder.percentFee = internalGetPercentFee();
@@ -1158,10 +1095,8 @@ public class MerchantWebhookConfiguration {
         private MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration;
         private OptionalNullable<Boolean> descriptorProvidedConfiguration;
         private MerchantWebhookCardConfiguration cardConfiguration;
-        private MerchantWebhookQrScanConfiguration qrScanConfiguration;
         private MerchantWebhookConvenienceConfiguration convenienceConfiguration;
         private MerchantWebhookPaidyConfiguration paidyConfiguration;
-        private MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration;
         private MerchantWebhookOnlineConfiguration onlineConfiguration;
         private MerchantWebhookBankTransferConfiguration bankTransferConfiguration;
         private OptionalNullable<Boolean> platformCredentialsEnabled;
@@ -1462,18 +1397,6 @@ public class MerchantWebhookConfiguration {
         }
 
         /**
-         * Setter for qrScanConfiguration.
-         * @param  qrScanConfiguration  MerchantWebhookQrScanConfiguration value for
-         *         qrScanConfiguration.
-         * @return Builder
-         */
-        public Builder qrScanConfiguration(
-                MerchantWebhookQrScanConfiguration qrScanConfiguration) {
-            this.qrScanConfiguration = qrScanConfiguration;
-            return this;
-        }
-
-        /**
          * Setter for convenienceConfiguration.
          * @param  convenienceConfiguration  MerchantWebhookConvenienceConfiguration value for
          *         convenienceConfiguration.
@@ -1493,18 +1416,6 @@ public class MerchantWebhookConfiguration {
          */
         public Builder paidyConfiguration(MerchantWebhookPaidyConfiguration paidyConfiguration) {
             this.paidyConfiguration = paidyConfiguration;
-            return this;
-        }
-
-        /**
-         * Setter for qrMerchantConfiguration.
-         * @param  qrMerchantConfiguration  MerchantWebhookQrMerchantConfiguration value for
-         *         qrMerchantConfiguration.
-         * @return Builder
-         */
-        public Builder qrMerchantConfiguration(
-                MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration) {
-            this.qrMerchantConfiguration = qrMerchantConfiguration;
             return this;
         }
 
@@ -1597,10 +1508,10 @@ public class MerchantWebhookConfiguration {
                             checkoutConfiguration, installmentsConfiguration,
                             subscriptionPlanConfiguration, cardBrandPercentFees,
                             subscriptionConfiguration, customerManagementConfiguration,
-                            descriptorProvidedConfiguration, cardConfiguration, qrScanConfiguration,
-                            convenienceConfiguration, paidyConfiguration, qrMerchantConfiguration,
-                            onlineConfiguration, bankTransferConfiguration,
-                            platformCredentialsEnabled, taggedPlatformCredentialsEnabled);
+                            descriptorProvidedConfiguration, cardConfiguration,
+                            convenienceConfiguration, paidyConfiguration, onlineConfiguration,
+                            bankTransferConfiguration, platformCredentialsEnabled,
+                            taggedPlatformCredentialsEnabled);
             model.additionalProperties = additionalProperties;
             return model;
         }

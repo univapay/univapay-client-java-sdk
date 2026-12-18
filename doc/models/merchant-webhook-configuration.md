@@ -34,10 +34,8 @@ Merchant configuration object as serialized by the backend.
 | `CustomerManagementConfiguration` | [`MerchantWebhookCustomerManagementConfiguration`](../../doc/models/merchant-webhook-customer-management-configuration.md) | Optional | Customer-management defaults. | MerchantWebhookCustomerManagementConfiguration getCustomerManagementConfiguration() | setCustomerManagementConfiguration(MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration) |
 | `DescriptorProvidedConfiguration` | `Boolean` | Optional | Whether statement descriptors can be provided by merchants. | Boolean getDescriptorProvidedConfiguration() | setDescriptorProvidedConfiguration(Boolean descriptorProvidedConfiguration) |
 | `CardConfiguration` | [`MerchantWebhookCardConfiguration`](../../doc/models/merchant-webhook-card-configuration.md) | Optional | Card payment settings. | MerchantWebhookCardConfiguration getCardConfiguration() | setCardConfiguration(MerchantWebhookCardConfiguration cardConfiguration) |
-| `QrScanConfiguration` | [`MerchantWebhookQrScanConfiguration`](../../doc/models/merchant-webhook-qr-scan-configuration.md) | Optional | QR scan payment settings. | MerchantWebhookQrScanConfiguration getQrScanConfiguration() | setQrScanConfiguration(MerchantWebhookQrScanConfiguration qrScanConfiguration) |
 | `ConvenienceConfiguration` | [`MerchantWebhookConvenienceConfiguration`](../../doc/models/merchant-webhook-convenience-configuration.md) | Optional | Convenience-store payment settings. | MerchantWebhookConvenienceConfiguration getConvenienceConfiguration() | setConvenienceConfiguration(MerchantWebhookConvenienceConfiguration convenienceConfiguration) |
 | `PaidyConfiguration` | [`MerchantWebhookPaidyConfiguration`](../../doc/models/merchant-webhook-paidy-configuration.md) | Optional | Paidy payment settings. | MerchantWebhookPaidyConfiguration getPaidyConfiguration() | setPaidyConfiguration(MerchantWebhookPaidyConfiguration paidyConfiguration) |
-| `QrMerchantConfiguration` | [`MerchantWebhookQrMerchantConfiguration`](../../doc/models/merchant-webhook-qr-merchant-configuration.md) | Optional | QR merchant payment settings. | MerchantWebhookQrMerchantConfiguration getQrMerchantConfiguration() | setQrMerchantConfiguration(MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration) |
 | `OnlineConfiguration` | [`MerchantWebhookOnlineConfiguration`](../../doc/models/merchant-webhook-online-configuration.md) | Optional | Online payment settings. | MerchantWebhookOnlineConfiguration getOnlineConfiguration() | setOnlineConfiguration(MerchantWebhookOnlineConfiguration onlineConfiguration) |
 | `BankTransferConfiguration` | [`MerchantWebhookBankTransferConfiguration`](../../doc/models/merchant-webhook-bank-transfer-configuration.md) | Optional | Bank transfer payment settings. | MerchantWebhookBankTransferConfiguration getBankTransferConfiguration() | setBankTransferConfiguration(MerchantWebhookBankTransferConfiguration bankTransferConfiguration) |
 | `PlatformCredentialsEnabled` | `Boolean` | Optional | Whether platform credentials are enabled. | Boolean getPlatformCredentialsEnabled() | setPlatformCredentialsEnabled(Boolean platformCredentialsEnabled) |
@@ -61,8 +59,6 @@ import com.univapay.api.models.MerchantWebhookLimitRefundBySalesConfiguration;
 import com.univapay.api.models.MerchantWebhookMoneyAmount;
 import com.univapay.api.models.MerchantWebhookOnlineConfiguration;
 import com.univapay.api.models.MerchantWebhookPaidyConfiguration;
-import com.univapay.api.models.MerchantWebhookQrMerchantConfiguration;
-import com.univapay.api.models.MerchantWebhookQrScanConfiguration;
 import com.univapay.api.models.MerchantWebhookRecurringCvvConfirmationConfig;
 import com.univapay.api.models.MerchantWebhookRecurringTokenConfiguration;
 import com.univapay.api.models.MerchantWebhookSecurityConfiguration;
@@ -203,20 +199,11 @@ MerchantWebhookConfiguration merchantWebhookConfiguration = new MerchantWebhookC
         .threeDsRequired(true)
         .allowDirectTokenCreation(false)
         .build())
-    .qrScanConfiguration(new MerchantWebhookQrScanConfiguration.Builder()
-        .enabled(true)
-        .forbiddenQrScanGateways(Arrays.asList(
-            "wechat"
-        ))
-        .build())
     .convenienceConfiguration(new MerchantWebhookConvenienceConfiguration.Builder()
         .enabled(true)
         .expiration("P3D")
         .build())
     .paidyConfiguration(new MerchantWebhookPaidyConfiguration.Builder()
-        .enabled(false)
-        .build())
-    .qrMerchantConfiguration(new MerchantWebhookQrMerchantConfiguration.Builder()
         .enabled(false)
         .build())
     .onlineConfiguration(new MerchantWebhookOnlineConfiguration.Builder()

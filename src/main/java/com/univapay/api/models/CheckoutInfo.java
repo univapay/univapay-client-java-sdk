@@ -30,7 +30,6 @@ public class CheckoutInfo {
     private CheckoutInstallmentsConfiguration installmentsConfiguration;
     private CheckoutSubscriptionPlanConfiguration subscriptionPlanConfiguration;
     private CheckoutEcConfiguration checkoutConfiguration;
-    private CheckoutQrScanConfiguration qrScanConfiguration;
     private CheckoutConvenienceConfiguration convenienceConfiguration;
     private CheckoutPaidyConfiguration paidyConfiguration;
     private OptionalNullable<String> paidyPublicKey;
@@ -63,7 +62,6 @@ public class CheckoutInfo {
      * @param  subscriptionPlanConfiguration  CheckoutSubscriptionPlanConfiguration value for
      *         subscriptionPlanConfiguration.
      * @param  checkoutConfiguration  CheckoutEcConfiguration value for checkoutConfiguration.
-     * @param  qrScanConfiguration  CheckoutQrScanConfiguration value for qrScanConfiguration.
      * @param  convenienceConfiguration  CheckoutConvenienceConfiguration value for
      *         convenienceConfiguration.
      * @param  paidyConfiguration  CheckoutPaidyConfiguration value for paidyConfiguration.
@@ -86,7 +84,6 @@ public class CheckoutInfo {
             CheckoutInstallmentsConfiguration installmentsConfiguration,
             CheckoutSubscriptionPlanConfiguration subscriptionPlanConfiguration,
             CheckoutEcConfiguration checkoutConfiguration,
-            CheckoutQrScanConfiguration qrScanConfiguration,
             CheckoutConvenienceConfiguration convenienceConfiguration,
             CheckoutPaidyConfiguration paidyConfiguration,
             String paidyPublicKey,
@@ -104,7 +101,6 @@ public class CheckoutInfo {
         this.installmentsConfiguration = installmentsConfiguration;
         this.subscriptionPlanConfiguration = subscriptionPlanConfiguration;
         this.checkoutConfiguration = checkoutConfiguration;
-        this.qrScanConfiguration = qrScanConfiguration;
         this.convenienceConfiguration = convenienceConfiguration;
         this.paidyConfiguration = paidyConfiguration;
         this.paidyPublicKey = OptionalNullable.of(paidyPublicKey);
@@ -130,7 +126,6 @@ public class CheckoutInfo {
      * @param  subscriptionPlanConfiguration  CheckoutSubscriptionPlanConfiguration value for
      *         subscriptionPlanConfiguration.
      * @param  checkoutConfiguration  CheckoutEcConfiguration value for checkoutConfiguration.
-     * @param  qrScanConfiguration  CheckoutQrScanConfiguration value for qrScanConfiguration.
      * @param  convenienceConfiguration  CheckoutConvenienceConfiguration value for
      *         convenienceConfiguration.
      * @param  paidyConfiguration  CheckoutPaidyConfiguration value for paidyConfiguration.
@@ -152,7 +147,6 @@ public class CheckoutInfo {
             CheckoutInstallmentsConfiguration installmentsConfiguration,
             CheckoutSubscriptionPlanConfiguration subscriptionPlanConfiguration,
             CheckoutEcConfiguration checkoutConfiguration,
-            CheckoutQrScanConfiguration qrScanConfiguration,
             CheckoutConvenienceConfiguration convenienceConfiguration,
             CheckoutPaidyConfiguration paidyConfiguration, OptionalNullable<String> paidyPublicKey,
             OptionalNullable<String> logoImage, CheckoutTheme theme,
@@ -168,7 +162,6 @@ public class CheckoutInfo {
         this.installmentsConfiguration = installmentsConfiguration;
         this.subscriptionPlanConfiguration = subscriptionPlanConfiguration;
         this.checkoutConfiguration = checkoutConfiguration;
-        this.qrScanConfiguration = qrScanConfiguration;
         this.convenienceConfiguration = convenienceConfiguration;
         this.paidyConfiguration = paidyConfiguration;
         this.paidyPublicKey = paidyPublicKey;
@@ -354,27 +347,6 @@ public class CheckoutInfo {
     @JsonSetter("checkout_configuration")
     public void setCheckoutConfiguration(CheckoutEcConfiguration checkoutConfiguration) {
         this.checkoutConfiguration = checkoutConfiguration;
-    }
-
-    /**
-     * Getter for QrScanConfiguration.
-     * QR-scan (CPM) payment settings applied to checkout.
-     * @return Returns the CheckoutQrScanConfiguration
-     */
-    @JsonGetter("qr_scan_configuration")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    public CheckoutQrScanConfiguration getQrScanConfiguration() {
-        return qrScanConfiguration;
-    }
-
-    /**
-     * Setter for QrScanConfiguration.
-     * QR-scan (CPM) payment settings applied to checkout.
-     * @param qrScanConfiguration Value for CheckoutQrScanConfiguration
-     */
-    @JsonSetter("qr_scan_configuration")
-    public void setQrScanConfiguration(CheckoutQrScanConfiguration qrScanConfiguration) {
-        this.qrScanConfiguration = qrScanConfiguration;
     }
 
     /**
@@ -661,14 +633,14 @@ public class CheckoutInfo {
                 + cardConfiguration + ", subscriptionConfiguration=" + subscriptionConfiguration
                 + ", installmentsConfiguration=" + installmentsConfiguration
                 + ", subscriptionPlanConfiguration=" + subscriptionPlanConfiguration
-                + ", checkoutConfiguration=" + checkoutConfiguration + ", qrScanConfiguration="
-                + qrScanConfiguration + ", convenienceConfiguration=" + convenienceConfiguration
-                + ", paidyConfiguration=" + paidyConfiguration + ", paidyPublicKey="
-                + paidyPublicKey + ", logoImage=" + logoImage + ", theme=" + theme
-                + ", recurringCardChargeCvvConfirmation=" + recurringCardChargeCvvConfirmation
-                + ", onlineConfiguration=" + onlineConfiguration + ", bankTransferConfiguration="
-                + bankTransferConfiguration + ", supportedBrands=" + supportedBrands
-                + ", additionalProperties=" + additionalProperties + "]";
+                + ", checkoutConfiguration=" + checkoutConfiguration + ", convenienceConfiguration="
+                + convenienceConfiguration + ", paidyConfiguration=" + paidyConfiguration
+                + ", paidyPublicKey=" + paidyPublicKey + ", logoImage=" + logoImage + ", theme="
+                + theme + ", recurringCardChargeCvvConfirmation="
+                + recurringCardChargeCvvConfirmation + ", onlineConfiguration="
+                + onlineConfiguration + ", bankTransferConfiguration=" + bankTransferConfiguration
+                + ", supportedBrands=" + supportedBrands + ", additionalProperties="
+                + additionalProperties + "]";
     }
 
     /**
@@ -686,7 +658,6 @@ public class CheckoutInfo {
                 .installmentsConfiguration(getInstallmentsConfiguration())
                 .subscriptionPlanConfiguration(getSubscriptionPlanConfiguration())
                 .checkoutConfiguration(getCheckoutConfiguration())
-                .qrScanConfiguration(getQrScanConfiguration())
                 .convenienceConfiguration(getConvenienceConfiguration())
                 .paidyConfiguration(getPaidyConfiguration())
                 .theme(getTheme())
@@ -712,7 +683,6 @@ public class CheckoutInfo {
         private CheckoutInstallmentsConfiguration installmentsConfiguration;
         private CheckoutSubscriptionPlanConfiguration subscriptionPlanConfiguration;
         private CheckoutEcConfiguration checkoutConfiguration;
-        private CheckoutQrScanConfiguration qrScanConfiguration;
         private CheckoutConvenienceConfiguration convenienceConfiguration;
         private CheckoutPaidyConfiguration paidyConfiguration;
         private OptionalNullable<String> paidyPublicKey;
@@ -812,16 +782,6 @@ public class CheckoutInfo {
          */
         public Builder checkoutConfiguration(CheckoutEcConfiguration checkoutConfiguration) {
             this.checkoutConfiguration = checkoutConfiguration;
-            return this;
-        }
-
-        /**
-         * Setter for qrScanConfiguration.
-         * @param  qrScanConfiguration  CheckoutQrScanConfiguration value for qrScanConfiguration.
-         * @return Builder
-         */
-        public Builder qrScanConfiguration(CheckoutQrScanConfiguration qrScanConfiguration) {
-            this.qrScanConfiguration = qrScanConfiguration;
             return this;
         }
 
@@ -959,9 +919,9 @@ public class CheckoutInfo {
                     new CheckoutInfo(mode, recurringTokenPrivilege, name, cardConfiguration,
                             subscriptionConfiguration, installmentsConfiguration,
                             subscriptionPlanConfiguration, checkoutConfiguration,
-                            qrScanConfiguration, convenienceConfiguration, paidyConfiguration,
-                            paidyPublicKey, logoImage, theme, recurringCardChargeCvvConfirmation,
-                            onlineConfiguration, bankTransferConfiguration, supportedBrands);
+                            convenienceConfiguration, paidyConfiguration, paidyPublicKey, logoImage,
+                            theme, recurringCardChargeCvvConfirmation, onlineConfiguration,
+                            bankTransferConfiguration, supportedBrands);
             model.additionalProperties = additionalProperties;
             return model;
         }

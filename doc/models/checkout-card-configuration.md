@@ -28,7 +28,6 @@ Card payment settings applied to checkout.
 | `AllowDirectTokenCreation` | `Boolean` | Optional | Whether direct card token creation is allowed without a hosted capture flow. | Boolean getAllowDirectTokenCreation() | setAllowDirectTokenCreation(Boolean allowDirectTokenCreation) |
 | `ThreeDsRequired` | `Boolean` | Optional | Whether 3-D Secure is required for eligible card flows. | Boolean getThreeDsRequired() | setThreeDsRequired(Boolean threeDsRequired) |
 | `ThreeDsAddressRequired` | `Boolean` | Optional | Whether billing address data is required when running 3-D Secure. | Boolean getThreeDsAddressRequired() | setThreeDsAddressRequired(Boolean threeDsAddressRequired) |
-| `ThreeDsSkipEnabled` | `Boolean` | Optional | Whether privileged callers may request a 3-D Secure skip. | Boolean getThreeDsSkipEnabled() | setThreeDsSkipEnabled(Boolean threeDsSkipEnabled) |
 | `ThreeDsPhoneNumberRequired` | `Boolean` | Optional | Whether a phone number is required when running 3-D Secure. | Boolean getThreeDsPhoneNumberRequired() | setThreeDsPhoneNumberRequired(Boolean threeDsPhoneNumberRequired) |
 | `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
 
@@ -50,7 +49,6 @@ CheckoutCardConfiguration checkoutCardConfiguration = new CheckoutCardConfigurat
     .allowDirectTokenCreation(true)
     .threeDsRequired(false)
     .threeDsAddressRequired(false)
-    .threeDsSkipEnabled(false)
     .threeDsPhoneNumberRequired(true)
 .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
     .build();
